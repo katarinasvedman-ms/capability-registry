@@ -1,4 +1,4 @@
-# Toolbox integration
+# Agent Boundary Toolbox conventions
 
 ## Explicit pins
 

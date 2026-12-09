@@ -1,4 +1,4 @@
-# Capability contract
+# Agent Boundary capability contract
 
 `contracts/capability.schema.json` describes skills, tools, agents and workflows
 without requiring a particular consumer runtime.

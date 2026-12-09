@@ -1,4 +1,4 @@
-name: Validate capability registry
+name: Validate Agent Boundary
 
 on:
   push:

@@ -1,4 +1,4 @@
-# Governed Capability Registry
+# Agent Boundary
 
 A Python solution accelerator for discovering and safely consuming reusable
 tools, skills, agents and workflows through a shared capability contract.

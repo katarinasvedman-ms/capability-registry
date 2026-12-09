@@ -3,9 +3,9 @@ requires = ["hatchling==1.29.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "capability-registry"
+name = "agent-boundary"
 version = "0.1.0"
-description = "Governed capability registry, selection and runtime adapters"
+description = "Agent Boundary: governed capability selection and execution boundaries"
 requires-python = ">=3.11"
 dependencies = [
   "jsonschema==4.26.0",
@@ -37,7 +37,7 @@ governance = [
 dev = ["pytest==9.2.0", "pytest-asyncio==1.4.1.post1", "ruff==0.17.3"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["adapters", "selection", "tools", "mocks", "governance", "gateway", "consumer"]
+packages = ["capability_registry", "adapters", "selection", "tools", "mocks", "governance", "gateway", "consumer"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
