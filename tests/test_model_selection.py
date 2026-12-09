@@ -67,3 +67,16 @@ async def test_zero_overlap_can_be_judged_only_within_metadata_shortlist(importe
     assert (await choose(context, imported_catalog, policy, mode="model", model=model))["ids"] == [
         "operations.hardware.write"
     ]
+
+
+async def test_static_consumer_retains_structured_tiebreak_rationale(imported_catalog):
+    base = next(row for row in imported_catalog if row["id"] == "operations.build-status.read")
+    rows = [{**base, "scope": scope} for scope in ("global", "se")]
+    result = await choose(
+        {"goal": base["name"], "permissions": [], "scopes": ["se", "global"]},
+        rows,
+        {},
+        mode="static",
+    )
+    assert result["keys"] == [(base["id"], "se", base["version"])]
+    assert result["rationale"]["tie_broken_by"][0]["field"] == "scope"

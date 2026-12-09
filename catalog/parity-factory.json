@@ -1,0 +1,139 @@
+{
+  "supported": true,
+  "ordered_equal": true,
+  "case_count": 12,
+  "cases": [
+    {
+      "case": "provider-coder",
+      "source": [
+        "dotnet-development",
+        "test-strategy"
+      ],
+      "actual": [
+        "dotnet-development",
+        "test-strategy"
+      ]
+    },
+    {
+      "case": "bridge-coder-normal",
+      "source": {
+        "ids": [
+          "dotnet-development",
+          "test-strategy"
+        ]
+      },
+      "actual": {
+        "ids": [
+          "dotnet-development",
+          "test-strategy"
+        ]
+      }
+    },
+    {
+      "case": "bridge-coder-unmet-prerequisite",
+      "source": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true
+      }
+    },
+    {
+      "case": "bridge-coder-missing-runtime",
+      "source": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true
+      }
+    },
+    {
+      "case": "bridge-coder-one-incompatible",
+      "source": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true
+      }
+    },
+    {
+      "case": "bridge-coder-unknown-stack",
+      "source": {
+        "ids": [
+          "test-strategy"
+        ]
+      },
+      "actual": {
+        "ids": [
+          "test-strategy"
+        ]
+      }
+    },
+    {
+      "case": "provider-tester",
+      "source": [
+        "dotnet-development",
+        "test-strategy"
+      ],
+      "actual": [
+        "dotnet-development",
+        "test-strategy"
+      ]
+    },
+    {
+      "case": "bridge-tester-normal",
+      "source": {
+        "ids": [
+          "dotnet-development",
+          "test-strategy"
+        ]
+      },
+      "actual": {
+        "ids": [
+          "dotnet-development",
+          "test-strategy"
+        ]
+      }
+    },
+    {
+      "case": "bridge-tester-unmet-prerequisite",
+      "source": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true
+      }
+    },
+    {
+      "case": "bridge-tester-missing-runtime",
+      "source": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true
+      }
+    },
+    {
+      "case": "bridge-tester-one-incompatible",
+      "source": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true
+      }
+    },
+    {
+      "case": "bridge-tester-unknown-stack",
+      "source": {
+        "ids": [
+          "test-strategy"
+        ]
+      },
+      "actual": {
+        "ids": [
+          "test-strategy"
+        ]
+      }
+    }
+  ]
+}

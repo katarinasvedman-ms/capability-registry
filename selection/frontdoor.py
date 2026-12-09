@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 
-from capability_registry import visible_index
+from .tiebreak import order_scored, visible
 
 STOP = {"a", "an", "the", "is", "my", "our", "for", "in", "to", "of", "and", "i", "me"}
 
@@ -22,12 +22,14 @@ def discovery_matches(context, entry, policy=None):
     )
 
 
-def rank(context, catalog, policy=None):
+def rank(context, catalog, policy=None, *, explain=False):
     """Source-equivalent metadata ranking; callers must apply governance first."""
     tokens = set(re.findall(r"[a-z0-9]+", context["goal"].lower())) - STOP
     permissions = set(context["permissions"])
     ranked = []
-    for entry in visible_index(catalog, context).values():
+    for entry in catalog:
+        if not visible(context, entry):
+            continue
         if not set(entry["permissions"]) <= permissions:
             continue
         if not discovery_matches(context, entry, policy):
@@ -44,12 +46,15 @@ def rank(context, catalog, policy=None):
             for text, weight in fields
         )
         if score >= 3:
-            ranked.append((score, entry["id"]))
-    ranked.sort(key=lambda row: (-row[0], row[1]))
-    return [name for _, name in ranked[: context.get("max_results", 4)]]
+            ranked.append((score, entry))
+    ordered, events = order_scored(ranked)
+    entries = [entry for _, entry in ordered[: context.get("max_results", 4)]]
+    if explain:
+        return entries, events
+    return [entry["id"] for entry in entries]
 
 
-def search(context, catalog, policy=None):
+def search(context, catalog, policy=None, *, explain=False):
     policy = policy or {}
     eligible = [
         entry
@@ -58,4 +63,4 @@ def search(context, catalog, policy=None):
         and entry["permissions"] is not None
         and entry["risk_tier"] in policy.get("risk_tiers", ["general"])
     ]
-    return rank(context, eligible, policy)
+    return rank(context, eligible, policy, explain=explain)

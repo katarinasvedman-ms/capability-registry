@@ -1,10 +1,12 @@
 # Agent Boundary phase 1: rename, re-key, scope
 
-**Status: stopped at the parity gate. Sections 1-3 are committed; CR001-CR010
-implementation and final acceptance remain incomplete.**
+**Status: migration accepted; explicit selector tiebreak and final acceptance
+are in progress.**
 
 The original domain/protocol stop was resolved by the user's revised
-constraints. This report supersedes the earlier blocked preflight in place.
+constraints. The user subsequently accepted migration set parity and the
+arbitrary ID-order finding in case 566. This report supersedes the earlier
+blocked preflights in place.
 
 ## Starting point and preservation
 
@@ -118,9 +120,15 @@ The minimal reproducible counterexample is committed as
 not a claim that draft entries are executable. Excluding drafts from the
 comparison would weaken the existing full-metadata parity requirement.
 
-**The explicit "parity diverges after migration" stop condition applies.**
-No tie-break modification, remapping to fit the observation or weakened
-comparison was attempted after the first counterexample.
+Parity holds on set equality in case 566; order changed because the selector
+broke an exact tie on ID string order, which is an arbitrary rule. The user
+accepted this migration finding and authorized an explicit metadata tiebreak.
+No migration mapping is changed in response.
+
+For the later A/B/C design, a frontier profile choosing directly from the
+permitted set does not observe a retrieval-order tie; the ranked small-model
+profile needs the tiebreak at its ranking/shortlist boundary. This is a design
+distinction, not a measured claim about either model's decisions.
 
 ## Checks and remaining work
 

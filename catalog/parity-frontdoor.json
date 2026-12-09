@@ -1,0 +1,692 @@
+{
+  "supported": true,
+  "source_case_count": 5600,
+  "comparisons": 11200,
+  "accepted_migration_revision": "14ed1f6",
+  "ordered_equal_to_accepted": true,
+  "source_set_equal": false,
+  "source_tie_cutoff_changes": 1,
+  "source_score_sequences_equal": true,
+  "accepted_order_sha256": "bf82c90358a4389b405f7b56414d00a2c1f6eb21c1bfa963c22ffc5bfd511bbf",
+  "actual_order_sha256": "bf82c90358a4389b405f7b56414d00a2c1f6eb21c1bfa963c22ffc5bfd511bbf",
+  "accepted_migration_order_exceptions": [
+    {
+      "case": 566,
+      "context": {
+        "goal": "Ask Employee Self-Service about HR leave policy",
+        "domain": "Operations",
+        "permissions": [
+          "knowledge.read",
+          "leave.read",
+          "leave.write",
+          "operations.admin",
+          "operations.read",
+          "operations.write",
+          "supply.read"
+        ],
+        "max_results": 5
+      },
+      "source": [
+        "operations.create_service_request",
+        "operations.get_case"
+      ],
+      "actual_roundtripped": [
+        "operations.get_case",
+        "operations.create_service_request"
+      ],
+      "field": "id",
+      "category": "accepted-migration-exact-tie",
+      "set_equal": true,
+      "scores": [
+        6,
+        6
+      ]
+    },
+    {
+      "case": 2382,
+      "context": {
+        "goal": "Employee Self-Service (simulated)",
+        "domain": null,
+        "permissions": [
+          "knowledge.read",
+          "leave.read",
+          "leave.write",
+          "operations.admin",
+          "operations.read",
+          "operations.write",
+          "supply.read"
+        ],
+        "max_results": 5
+      },
+      "source": [
+        "people.employee_self_service",
+        "operations.create_service_request",
+        "operations.get_case"
+      ],
+      "actual_roundtripped": [
+        "people.employee_self_service",
+        "operations.get_case",
+        "operations.create_service_request"
+      ],
+      "field": "id",
+      "category": "accepted-migration-exact-tie",
+      "set_equal": true,
+      "scores": [
+        22,
+        6,
+        6
+      ]
+    },
+    {
+      "case": 2386,
+      "context": {
+        "goal": "Employee Self-Service (simulated)",
+        "domain": "Operations",
+        "permissions": [
+          "knowledge.read",
+          "leave.read",
+          "leave.write",
+          "operations.admin",
+          "operations.read",
+          "operations.write",
+          "supply.read"
+        ],
+        "max_results": 5
+      },
+      "source": [
+        "operations.create_service_request",
+        "operations.get_case"
+      ],
+      "actual_roundtripped": [
+        "operations.get_case",
+        "operations.create_service_request"
+      ],
+      "field": "id",
+      "category": "accepted-migration-exact-tie",
+      "set_equal": true,
+      "scores": [
+        6,
+        6
+      ]
+    },
+    {
+      "case": 4342,
+      "context": {
+        "goal": "Request a laptop",
+        "domain": null,
+        "permissions": [
+          "knowledge.read",
+          "leave.read",
+          "leave.write",
+          "operations.admin",
+          "operations.read",
+          "operations.write",
+          "supply.read"
+        ],
+        "max_results": 5
+      },
+      "source": [
+        "operations.order_hardware",
+        "people.get_leave_request",
+        "operations.create_service_request",
+        "operations.get_case",
+        "operations.get_hardware_order"
+      ],
+      "actual_roundtripped": [
+        "operations.order_hardware",
+        "people.get_leave_request",
+        "operations.get_case",
+        "operations.create_service_request",
+        "operations.get_hardware_order"
+      ],
+      "field": "id",
+      "category": "accepted-migration-exact-tie",
+      "set_equal": true,
+      "scores": [
+        9,
+        9,
+        6,
+        6,
+        5
+      ]
+    },
+    {
+      "case": 4346,
+      "context": {
+        "goal": "Request a laptop",
+        "domain": "Operations",
+        "permissions": [
+          "knowledge.read",
+          "leave.read",
+          "leave.write",
+          "operations.admin",
+          "operations.read",
+          "operations.write",
+          "supply.read"
+        ],
+        "max_results": 5
+      },
+      "source": [
+        "operations.order_hardware",
+        "operations.create_service_request",
+        "operations.get_case",
+        "operations.get_hardware_order"
+      ],
+      "actual_roundtripped": [
+        "operations.order_hardware",
+        "operations.get_case",
+        "operations.create_service_request",
+        "operations.get_hardware_order"
+      ],
+      "field": "id",
+      "category": "accepted-migration-exact-tie",
+      "set_equal": true,
+      "scores": [
+        9,
+        6,
+        6,
+        5
+      ]
+    },
+    {
+      "case": 4482,
+      "context": {
+        "goal": "Request annual leave",
+        "domain": null,
+        "permissions": [
+          "knowledge.read",
+          "leave.read",
+          "leave.write",
+          "operations.admin",
+          "operations.read",
+          "operations.write",
+          "supply.read"
+        ],
+        "max_results": 5
+      },
+      "source": [
+        "people.get_leave_request",
+        "people.request_leave",
+        "people.leave_policy",
+        "people.leave_balance",
+        "operations.create_service_request"
+      ],
+      "actual_roundtripped": [
+        "people.get_leave_request",
+        "people.request_leave",
+        "people.leave_policy",
+        "people.leave_balance",
+        "operations.get_case"
+      ],
+      "field": "id",
+      "category": "accepted-migration-exact-tie",
+      "set_equal": false,
+      "scores": [
+        18,
+        17,
+        12,
+        7,
+        6
+      ]
+    },
+    {
+      "case": 4486,
+      "context": {
+        "goal": "Request annual leave",
+        "domain": "Operations",
+        "permissions": [
+          "knowledge.read",
+          "leave.read",
+          "leave.write",
+          "operations.admin",
+          "operations.read",
+          "operations.write",
+          "supply.read"
+        ],
+        "max_results": 5
+      },
+      "source": [
+        "operations.create_service_request",
+        "operations.get_case",
+        "operations.order_hardware"
+      ],
+      "actual_roundtripped": [
+        "operations.get_case",
+        "operations.create_service_request",
+        "operations.order_hardware"
+      ],
+      "field": "id",
+      "category": "accepted-migration-exact-tie",
+      "set_equal": true,
+      "scores": [
+        6,
+        6,
+        3
+      ]
+    }
+  ],
+  "selector_order_exceptions_on_frozen_matrix": [],
+  "explicit_tiebreak_cases": [
+    {
+      "case": "tiebreak-scope",
+      "context": {
+        "goal": "Get service request or case",
+        "permissions": [
+          "knowledge.read",
+          "leave.read",
+          "leave.write",
+          "operations.admin",
+          "operations.read",
+          "operations.write",
+          "supply.read"
+        ],
+        "scopes": [
+          "se",
+          "nordics",
+          "global"
+        ],
+        "max_results": 5
+      },
+      "entries": [
+        {
+          "id": "operations.a.read",
+          "type": "tool",
+          "kind": "action",
+          "scope": "global",
+          "domain": "operations",
+          "operation": "read",
+          "version": "1.0",
+          "status": "draft",
+          "lifecycle": "active",
+          "protocol": "mcp",
+          "invocation": {
+            "adapter": "mcp",
+            "tool": "operations_case_read"
+          },
+          "name": "Get service request or case",
+          "description": "Read a permitted internal case or a service request status.",
+          "examples": [
+            "Show case CASE-1042",
+            "Show the request",
+            "Check service request status"
+          ],
+          "tags": [
+            "ticket",
+            "status"
+          ],
+          "owner": "Operations",
+          "inputs": {
+            "type": "object",
+            "properties": {
+              "case_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "case_id"
+            ],
+            "additionalProperties": false
+          },
+          "roles": [],
+          "technologies": [],
+          "tasks": [],
+          "requires": [],
+          "risk_tier": null,
+          "permissions": [
+            "operations.read"
+          ],
+          "approval_required": false,
+          "reviewer": null,
+          "approved_at": null,
+          "approval_scope": null
+        },
+        {
+          "id": "operations.z.read",
+          "type": "tool",
+          "kind": "action",
+          "scope": "se",
+          "domain": "operations",
+          "operation": "read",
+          "version": "1.0",
+          "status": "draft",
+          "lifecycle": "active",
+          "protocol": "mcp",
+          "invocation": {
+            "adapter": "mcp",
+            "tool": "operations_case_read"
+          },
+          "name": "Get service request or case",
+          "description": "Read a permitted internal case or a service request status.",
+          "examples": [
+            "Show case CASE-1042",
+            "Show the request",
+            "Check service request status"
+          ],
+          "tags": [
+            "ticket",
+            "status"
+          ],
+          "owner": "Operations",
+          "inputs": {
+            "type": "object",
+            "properties": {
+              "case_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "case_id"
+            ],
+            "additionalProperties": false
+          },
+          "roles": [],
+          "technologies": [],
+          "tasks": [],
+          "requires": [],
+          "risk_tier": null,
+          "permissions": [
+            "operations.read"
+          ],
+          "approval_required": false,
+          "reviewer": null,
+          "approved_at": null,
+          "approval_scope": null
+        }
+      ],
+      "previous": [
+        "operations.a.read",
+        "operations.z.read"
+      ],
+      "actual": [
+        "operations.z.read",
+        "operations.a.read"
+      ],
+      "field": "scope"
+    },
+    {
+      "case": "tiebreak-lifecycle",
+      "context": {
+        "goal": "Get service request or case",
+        "permissions": [
+          "knowledge.read",
+          "leave.read",
+          "leave.write",
+          "operations.admin",
+          "operations.read",
+          "operations.write",
+          "supply.read"
+        ],
+        "scopes": [
+          "se",
+          "nordics",
+          "global"
+        ],
+        "max_results": 5
+      },
+      "entries": [
+        {
+          "id": "operations.a.read",
+          "type": "tool",
+          "kind": "action",
+          "scope": "global",
+          "domain": "operations",
+          "operation": "read",
+          "version": "1.0",
+          "status": "draft",
+          "lifecycle": "deprecated",
+          "protocol": "mcp",
+          "invocation": {
+            "adapter": "mcp",
+            "tool": "operations_case_read"
+          },
+          "name": "Get service request or case",
+          "description": "Read a permitted internal case or a service request status.",
+          "examples": [
+            "Show case CASE-1042",
+            "Show the request",
+            "Check service request status"
+          ],
+          "tags": [
+            "ticket",
+            "status"
+          ],
+          "owner": "Operations",
+          "inputs": {
+            "type": "object",
+            "properties": {
+              "case_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "case_id"
+            ],
+            "additionalProperties": false
+          },
+          "roles": [],
+          "technologies": [],
+          "tasks": [],
+          "requires": [],
+          "risk_tier": null,
+          "permissions": [
+            "operations.read"
+          ],
+          "approval_required": false,
+          "reviewer": null,
+          "approved_at": null,
+          "approval_scope": null
+        },
+        {
+          "id": "operations.z.read",
+          "type": "tool",
+          "kind": "action",
+          "scope": "global",
+          "domain": "operations",
+          "operation": "read",
+          "version": "1.0",
+          "status": "draft",
+          "lifecycle": "active",
+          "protocol": "mcp",
+          "invocation": {
+            "adapter": "mcp",
+            "tool": "operations_case_read"
+          },
+          "name": "Get service request or case",
+          "description": "Read a permitted internal case or a service request status.",
+          "examples": [
+            "Show case CASE-1042",
+            "Show the request",
+            "Check service request status"
+          ],
+          "tags": [
+            "ticket",
+            "status"
+          ],
+          "owner": "Operations",
+          "inputs": {
+            "type": "object",
+            "properties": {
+              "case_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "case_id"
+            ],
+            "additionalProperties": false
+          },
+          "roles": [],
+          "technologies": [],
+          "tasks": [],
+          "requires": [],
+          "risk_tier": null,
+          "permissions": [
+            "operations.read"
+          ],
+          "approval_required": false,
+          "reviewer": null,
+          "approved_at": null,
+          "approval_scope": null
+        }
+      ],
+      "previous": [
+        "operations.a.read",
+        "operations.z.read"
+      ],
+      "actual": [
+        "operations.z.read",
+        "operations.a.read"
+      ],
+      "field": "lifecycle"
+    },
+    {
+      "case": "tiebreak-version",
+      "context": {
+        "goal": "Get service request or case",
+        "permissions": [
+          "knowledge.read",
+          "leave.read",
+          "leave.write",
+          "operations.admin",
+          "operations.read",
+          "operations.write",
+          "supply.read"
+        ],
+        "scopes": [
+          "se",
+          "nordics",
+          "global"
+        ],
+        "max_results": 5
+      },
+      "entries": [
+        {
+          "id": "operations.a.read",
+          "type": "tool",
+          "kind": "action",
+          "scope": "global",
+          "domain": "operations",
+          "operation": "read",
+          "version": "1.0.9",
+          "status": "draft",
+          "lifecycle": "active",
+          "protocol": "mcp",
+          "invocation": {
+            "adapter": "mcp",
+            "tool": "operations_case_read"
+          },
+          "name": "Get service request or case",
+          "description": "Read a permitted internal case or a service request status.",
+          "examples": [
+            "Show case CASE-1042",
+            "Show the request",
+            "Check service request status"
+          ],
+          "tags": [
+            "ticket",
+            "status"
+          ],
+          "owner": "Operations",
+          "inputs": {
+            "type": "object",
+            "properties": {
+              "case_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "case_id"
+            ],
+            "additionalProperties": false
+          },
+          "roles": [],
+          "technologies": [],
+          "tasks": [],
+          "requires": [],
+          "risk_tier": null,
+          "permissions": [
+            "operations.read"
+          ],
+          "approval_required": false,
+          "reviewer": null,
+          "approved_at": null,
+          "approval_scope": null
+        },
+        {
+          "id": "operations.z.read",
+          "type": "tool",
+          "kind": "action",
+          "scope": "global",
+          "domain": "operations",
+          "operation": "read",
+          "version": "1.0.10",
+          "status": "draft",
+          "lifecycle": "active",
+          "protocol": "mcp",
+          "invocation": {
+            "adapter": "mcp",
+            "tool": "operations_case_read"
+          },
+          "name": "Get service request or case",
+          "description": "Read a permitted internal case or a service request status.",
+          "examples": [
+            "Show case CASE-1042",
+            "Show the request",
+            "Check service request status"
+          ],
+          "tags": [
+            "ticket",
+            "status"
+          ],
+          "owner": "Operations",
+          "inputs": {
+            "type": "object",
+            "properties": {
+              "case_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "case_id"
+            ],
+            "additionalProperties": false
+          },
+          "roles": [],
+          "technologies": [],
+          "tasks": [],
+          "requires": [],
+          "risk_tier": null,
+          "permissions": [
+            "operations.read"
+          ],
+          "approval_required": false,
+          "reviewer": null,
+          "approved_at": null,
+          "approval_scope": null
+        }
+      ],
+      "previous": [
+        "operations.a.read",
+        "operations.z.read"
+      ],
+      "actual": [
+        "operations.z.read",
+        "operations.a.read"
+      ],
+      "field": "version"
+    }
+  ],
+  "cloud_calls": 0
+}

@@ -32,8 +32,9 @@ migration records source spelling changes without reassigning business domains.
 
 Scopes such as `global`, `nordics` and `se` are required platform metadata.
 Siblings share an ID and differ in scope. An ID-only lookup is permitted only
-when unambiguous. Callers must select scope and version explicitly when needed;
-there is no implicit latest version or geographic fallback.
+when unambiguous. Registry lookup never infers a scope or latest version.
+Selection resolves eligible variants using the documented tiebreak and returns
+explicit `candidate_keys` alongside IDs, for exact registry resolution.
 
 The logical tool binding is derived by replacing dots with underscores:
 `people.leave.request` becomes `people_leave_request`. This is a binding
@@ -51,6 +52,30 @@ Discovery requires exact membership in a caller's trusted `scopes`; no
 hierarchy or wildcard is implied. Omitted scopes mean `["global"]` for
 compatibility. An explicit empty list sees nothing. Selection never grants
 execution access.
+
+## Selection tiebreak
+
+Static discovery orders by descending lexical score. Exact score ties use,
+in order: explicit caller scope before `nordics` before `global`; active
+lifecycle before any other lifecycle; newer numeric semantic version; then
+ID ascending as the final deterministic fallback. Versions compare numerically,
+so `1.0.10` is newer than `1.0.9`; `1.0` and `1.0.0` are equivalent.
+Role selection has no relevance score, so its selected entries use the same
+ordering as an equal-score group.
+
+Only scopes explicitly present in trusted `scopes` are eligible. Ordering never
+adds regional/global access, revives retired entries, bypasses approval or
+widens permissions. Deprecated entries are eligible only under the existing
+explicit policy. Multiple eligible variants of one ID resolve after scoring,
+and the selected composite keys must be used for execution. Equally specific
+variants with identical remaining priorities require explicit scope/version
+selection rather than an undocumented geographic fallback.
+
+The structured selection rationale contains `tie_broken_by`: an empty list
+when no tie occurs, otherwise score, winning/other composite keys and deciding
+field (`scope`, `lifecycle`, `version` or `id`). Static consumer selection logs
+retain this rationale, and core audit preserves it as `selection_rationale`.
+This change does not alter BM25 scoring or model behavior.
 
 `technologies` accepts string alternatives and constrained objects. A string
 `"*"` applies to any stack; an object such as

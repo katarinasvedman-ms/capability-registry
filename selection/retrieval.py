@@ -12,9 +12,9 @@ from .static import SelectionError, select
 from .technologies import constraints_met
 
 
-def eligible(context, catalog, policy):
+def eligible(context, catalog, policy, *, resolve_variants=True):
     try:
-        variants = list(visible_index(catalog, context).values())
+        variants = list(visible_index(catalog, context).values()) if resolve_variants else catalog
     except ValueError as error:
         raise SelectionError(str(error)) from error
     if context.get("role"):
@@ -87,14 +87,18 @@ async def choose(context, catalog, policy, *, mode="bm25", model=None, settings=
     if mode not in {"static", "bm25", "model"}:
         raise SelectionError("Unknown selector mode")
     started = time.perf_counter()
-    candidates = eligible(context, catalog, policy)
+    candidates = eligible(context, catalog, policy, resolve_variants=mode != "static")
     if mode == "static":
-        ids = select(context, catalog if context.get("role") else candidates, policy).candidate_ids
+        result = select(context, catalog if context.get("role") else candidates, policy)
+        ids = result.candidate_ids
+        keys = result.candidate_keys
         if not context.get("role"):
             ids = ids[:1]
+            keys = keys[:1]
         return {
             "ids": ids,
-            "rationale": "Existing same-policy static selector",
+            "keys": keys,
+            "rationale": result.rationale,
             "elapsed_ms": (time.perf_counter() - started) * 1000,
         }
     ranked = bm25(
