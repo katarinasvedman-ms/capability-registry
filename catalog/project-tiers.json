@@ -1,0 +1,4 @@
+{
+  "general": ["https://example.services.ai.azure.com/api/projects/general"],
+  "privileged": ["https://example.services.ai.azure.com/api/projects/privileged"]
+}

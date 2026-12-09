@@ -1,0 +1,23 @@
+{
+  "tenant": "00000000-0000-0000-0000-000000000000",
+  "gateway_oid": "00000000-0000-0000-0000-000000000001",
+  "trusted_upstreams": ["00000000-0000-0000-0000-000000000002"],
+  "callers": {
+    "00000000-0000-0000-0000-000000000003": {
+      "permissions": ["operations.write"],
+      "risk_tiers": ["general"],
+      "scopes": ["global"]
+    }
+  },
+  "key_id": "https://example.vault.azure.net/keys/lease-signing/replace-with-key-version",
+  "table_url": "https://example.table.core.windows.net/LeaseReplay",
+  "insights_connection": "InstrumentationKey=00000000-0000-0000-0000-000000000000",
+  "catalog_path": "catalog/catalog.json",
+  "bindings_path": "catalog/bindings.json",
+  "gateway_url": "https://gateway.example.com",
+  "consumer_url": "https://consumer.example.com",
+  "provider_gateway_urls": {
+    "general": "https://gateway.example.com/default/toolservers/general/mcp",
+    "privileged": "https://gateway.example.com/default/toolservers/privileged/mcp"
+  }
+}

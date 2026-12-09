@@ -1,0 +1,100 @@
+# Governed Capability Registry
+
+A Python solution accelerator for discovering and safely consuming reusable
+tools, skills, agents and workflows through a shared capability contract.
+
+The registry answers three separate questions:
+
+- **What is available?** Contract metadata describes capabilities, ownership,
+  applicability, lifecycle and approval.
+- **What may this caller select?** Deterministic policy filters precede static
+  selection, BM25 ranking or an explicitly configured decision model.
+- **May this exact call execute?** Signed, short-lived, single-use leases bind
+  side-effecting calls to a capability, version, caller, task and inputs.
+
+## Components
+
+| Directory | Responsibility |
+| --- | --- |
+| `contracts` | JSON Schema for the common capability contract |
+| `catalog` | Synthetic sample capabilities and placeholder pinned bindings |
+| `selection` | Policy-first static selection, BM25 and optional model selection |
+| `adapters` | Shared registry/transport, Copilot SDK skill provider and MAF invocation |
+| `governance` | Approval policy, signed leases, execution assertions and replay protection |
+| `consumer` | Reference MAF consumer and deterministic demonstration endpoints |
+| `gateway` | Reference gateway and Azure AI Gateway verifier integration |
+| `mocks` | Deterministic tools and an A2A handoff without business side effects |
+| `tests` | Offline unit and in-process integration tests |
+
+## Quick start
+
+Use Python 3.13 and PowerShell from the repository root:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -c requirements.lock -e ".[copilot]" --group dev
+.\.venv\Scripts\python.exe -m tools.validate_catalog --offline --bindings catalog\bindings.json
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+These commands require no Azure credentials and provision nothing. MAF and
+governance use a separate environment; see [setup](docs/setup.md).
+
+Select a capability using only its contract metadata:
+
+```python
+import json
+from pathlib import Path
+
+from selection import select
+
+catalog = json.loads((Path("catalog") / "catalog.json").read_text())
+result = select(
+    {"goal": "Order a new laptop", "permissions": ["operations.write"], "scopes": ["global"]},
+    catalog,
+    {"risk_tiers": ["general"]},
+)
+print(result.candidate_ids)
+```
+
+Selection does not authorize or execute a tool call.
+
+## Adapting the accelerator
+
+Replace the sample catalog and bindings with your own capabilities, explicit
+owners, reviews, deployment endpoints and immutable version pins. Configure
+trusted caller identities and their permissions separately from user input.
+Use separate Foundry projects for different trust tiers.
+
+The sample records, reviewer names and approvals are fictional. An
+`approval_scope` of `example` is **not production approval**; readiness validation
+rejects it. The reference consumer's `approved` flag demonstrates an approval
+handoff, not a production approval authority. Integrate your own trusted
+approval system before exposing it to callers.
+
+Two execution paths share the same lease contract:
+
+1. A reference gateway forwards using the caller's Foundry authorization.
+2. Azure AI Gateway authenticates the upstream hop; a verifier validates the
+   original caller's lease and obtains a distinct execution assertion before
+   invoking the backend.
+
+Read [architecture](docs/governance-design.md), [the contract](docs/contract.md)
+and [integration notes](docs/toolbox-conventions.md) before connecting real
+systems. `examples/runtime.example.json` documents the reference applications'
+configuration shape using placeholders.
+
+## Scope and limitations
+
+This is an accelerator, not a packaged production service. It has no
+one-command Azure deployment, production approval UI, tenant onboarding or
+network-isolation configuration. The runtime examples use Azure Container
+Apps-compatible HTTP services, Key Vault signing and Azure Table replay
+protection; provision and secure those resources through your own infrastructure.
+
+Static selection is the consumer default. Model mode is opt-in and cannot
+widen the policy-filtered shortlist. Skills are materialized in temporary
+session directories because multi-file SDK skills require files.
+
+Never commit credentials, private telemetry or customer data. No licence file
+is included; do not assume open-source reuse terms.

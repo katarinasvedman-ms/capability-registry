@@ -1,0 +1,5 @@
+{
+  "type": "mcp",
+  "server_label": "mock",
+  "server_url": "https://mock.example.com/mcp"
+}
