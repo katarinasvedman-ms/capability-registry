@@ -21,6 +21,30 @@ Toolbox exposes native names, descriptions, input schemas and resource URIs.
 The contract holds organizational scope, ownership, approval and applicability
 metadata; it does not depend on custom Toolbox-version metadata.
 
+## Capability identity
+
+The primary key is `(id, scope, version)`, not `id` alone. IDs have exactly
+three lowercase segments, `domain.capability.operation`, with the first
+segment equal to the canonical domain. Type, geography and versions belong in
+their own fields. Runtime code treats IDs as opaque identifiers; only lint
+checks the path structure. Domains are canonical lowercase tokens; the
+migration records source spelling changes without reassigning business domains.
+
+Scopes such as `global`, `nordics` and `se` are required platform metadata.
+Siblings share an ID and differ in scope. An ID-only lookup is permitted only
+when unambiguous. Callers must select scope and version explicitly when needed;
+there is no implicit latest version or geographic fallback.
+
+The logical tool binding is derived by replacing dots with underscores:
+`people.leave.request` becomes `people_leave_request`. This is a binding
+transformation, not runtime interpretation of the ID. Skills retain their
+original resource URIs and immutable member names; changing a catalog ID does
+not rename pinned skill content.
+
+Skills require null inputs, read operation and knowledge kind. Privileged
+entries require explicit approval. Handoffs leave the agent and may use
+`a2a`, `deeplink` or `human`; handoff kind does not imply A2A.
+
 ## Applicability and dependencies
 
 Discovery requires exact membership in a caller's trusted `scopes`; no
@@ -42,7 +66,9 @@ must resolve; cycles and missing dependencies are rejected.
 
 Draft entries may have unknown controls. Approved entries require explicit
 risk, permissions, approval policy, reviewer, timestamp and approval scope.
-`example` approvals are only for synthetic examples. `production` records
+`example` approvals are only for synthetic examples. Retained `testbed`
+approvals preserve historical fixture reviews and are also non-production.
+`production` records
 must reflect real organizational review; changing the string is not a review.
 
 `tools.validate_catalog --offline` checks schema and cross-entry consistency.

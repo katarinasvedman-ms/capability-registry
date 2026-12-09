@@ -2,6 +2,19 @@
 
 ## Explicit pins
 
+Bindings use the JSON key `id|scope|version` for the composite catalog key.
+Legacy ID-only binding maps remain accepted only for an unambiguous catalog
+entry; new generated maps use the full key.
+
+The base logical MCP name is the ID with dots replaced by underscores.
+Toolbox server labels (for example `server___`) and gateway prefixes are
+transport bindings, never part of capability identity. Pinned `tool_name`
+stores the exact wire name, including any prefixes or retained legacy alias.
+It may differ from the newly derived logical name for an immutable existing
+deployment. Offline migration does not republish a Toolbox or change its pins.
+New local mocks advertise derived names. Skill bindings carry `skill_name`
+separately so resource names and factory manifests stay byte-for-byte unchanged.
+
 Bindings contain a Foundry project endpoint, Toolbox name, numeric version
 and trust tier. Skill bindings also contain a member version; tool bindings
 contain the exact service-advertised tool name. Changing a promoted default

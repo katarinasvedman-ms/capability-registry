@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:capability-registry:capability:1",
-  "title": "Capability contract",
+  "$id": "urn:agent-boundary:capability:2",
+  "title": "Agent Boundary capability contract",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,16 +11,16 @@
     "approval_required", "reviewer", "approved_at", "approval_scope"
   ],
   "properties": {
-    "id": {"type": "string", "pattern": "^[a-z][a-z0-9._-]*$"},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9-]*){2}$"},
     "type": {"enum": ["skill", "tool", "agent", "workflow"]},
     "kind": {"enum": ["knowledge", "action", "handoff"]},
     "scope": {"type": "string", "minLength": 1, "pattern": "^[a-z][a-z0-9-]*$"},
-    "domain": {"type": "string", "minLength": 1},
+    "domain": {"type": "string", "pattern": "^[a-z][a-z0-9]*$"},
     "operation": {"enum": ["read", "write", "handoff"]},
     "lifecycle": {"enum": ["active", "deprecated", "retired"]},
     "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+(?:\\.[0-9]+)?$"},
     "status": {"enum": ["draft", "approved"]},
-    "protocol": {"enum": ["mcp-resource", "mcp", "a2a", "published_agent", "knowledge", "handoff", "local"]},
+    "protocol": {"enum": ["mcp-resource", "mcp", "a2a", "published_agent", "knowledge", "deeplink", "human", "local"]},
     "invocation": {
       "oneOf": [
         {
@@ -30,7 +30,7 @@
         {
           "type": "object", "additionalProperties": false, "required": ["adapter", "tool"],
           "properties": {
-            "adapter": {"enum": ["mcp", "a2a", "published_agent", "knowledge", "handoff", "local"]},
+            "adapter": {"enum": ["mcp", "a2a", "published_agent", "knowledge", "deeplink", "human", "local"]},
             "tool": {"type": "string", "minLength": 1}
           }
         }
@@ -56,17 +56,27 @@
     },
     "tasks": {"$ref": "#/$defs/strings"},
     "requires": {"$ref": "#/$defs/strings", "default": []},
+    "additional_search_text": {"type": "string"},
+    "superseded_by": {"type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9-]*){2}$"},
     "risk_tier": {"enum": ["general", "privileged", null]},
     "permissions": {"type": ["array", "null"], "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
     "approval_required": {"type": ["boolean", "null"]},
     "reviewer": {"type": ["string", "null"], "minLength": 1},
     "approved_at": {"type": ["string", "null"], "format": "date-time"},
-    "approval_scope": {"enum": ["example", "production", null]}
+    "approval_scope": {"enum": ["example", "testbed", "production", null]}
   },
   "$defs": {
     "strings": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
   },
   "allOf": [
+    {
+      "if": {"properties": {"risk_tier": {"const": "privileged"}}},
+      "then": {"properties": {"approval_required": {"const": true}}}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "handoff"}}},
+      "then": {"properties": {"protocol": {"enum": ["a2a", "deeplink", "human"]}}}
+    },
     {
       "if": {"properties": {"type": {"const": "skill"}}},
       "then": {"properties": {
@@ -87,7 +97,7 @@
         "approval_required": {"type": "boolean"},
         "reviewer": {"type": "string"},
         "approved_at": {"type": "string"},
-        "approval_scope": {"enum": ["example", "production"]}
+        "approval_scope": {"enum": ["example", "testbed", "production"]}
       }}
     }
   ]
