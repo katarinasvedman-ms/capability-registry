@@ -18,7 +18,7 @@ from governance.policy.evaluator import DeterministicEvaluator  # noqa: E402
 
 @pytest.fixture
 def action(imported_catalog):
-    entry = next(row for row in imported_catalog if row["id"] == "mock.deploy_release")
+    entry = next(row for row in imported_catalog if row["id"] == "operations.deploy-release.write")
     return Call(
         entry,
         {"release": "v1.2.3"},

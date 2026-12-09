@@ -21,8 +21,8 @@ from tests.test_governance_gateway import boundary as boundary  # noqa: E402, F4
 @pytest.mark.parametrize(
     "capability,inputs,changed",
     [
-        ("mock.create_ticket", {"title": "Original"}, {"title": "Changed"}),
-        ("mock.deploy_release", {"release": "v1.2.3"}, {"release": "v9.9.9"}),
+        ("operations.create-ticket.write", {"title": "Original"}, {"title": "Changed"}),
+        ("operations.deploy-release.write", {"release": "v1.2.3"}, {"release": "v9.9.9"}),
     ],
 )
 async def test_profile_binds_lease_subject_not_transport_and_rejects_replay(
@@ -41,7 +41,7 @@ async def test_profile_binds_lease_subject_not_transport_and_rejects_replay(
     runtime.client = httpx.AsyncClient(
         transport=httpx.ASGITransport(app=consumer.app), base_url="http://consumer"
     )
-    identity = "viewer" if capability.endswith("create_ticket") else "release"
+    identity = "viewer" if runtime.entries[capability]["risk_tier"] == "general" else "release"
     view = "general" if identity == "viewer" else "privileged"
     call = runtime.call(capability, inputs, identity, "task", "synthetic")
     binding = profile_binding(runtime.bindings, capability)
@@ -90,7 +90,7 @@ async def test_profile_binds_lease_subject_not_transport_and_rejects_replay(
 
 async def test_mock_requires_distinct_execution_assertion_not_gateway_identity_or_lease(boundary):
     runtime = boundary.runtime
-    capability = "mock.create_ticket"
+    capability = "operations.create-ticket.write"
     call = runtime.call(capability, {"title": "Original"}, "release", "task", "synthetic")
     lease, claims = await issue(
         call, profile_binding(runtime.bindings, capability), boundary.signer
@@ -127,7 +127,7 @@ async def test_mock_requires_distinct_execution_assertion_not_gateway_identity_o
                     "id": 1,
                     "method": "tools/call",
                     "params": {
-                        "name": "create_ticket",
+                        "name": "operations_create-ticket_write",
                         "arguments": call.inputs,
                         "_meta": {
                             "capability-registry/context": {

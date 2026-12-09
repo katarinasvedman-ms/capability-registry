@@ -25,7 +25,7 @@ async def a2a(request: Request):
     params = message["params"]
     inputs = params["message"]["parts"][0]["data"]
     call = runtime.call(
-        "mock.action_agent",
+        "operations.action-assistant.handoff",
         inputs,
         caller["oid"],
         request.headers.get("x-task-id"),
@@ -86,12 +86,17 @@ async def mcp(request: Request):
     if message.get("method") != "tools/call":
         tools = [
             {
-                "name": name.removeprefix("mock."),
+                "name": row["invocation"]["tool"],
                 "description": row["description"],
                 "inputSchema": row["inputs"],
             }
             for name, row in runtime.entries.items()
-            if name in {"mock.create_ticket", "mock.deploy_release", "mock.get_build_status"}
+            if name
+            in {
+                "operations.create-ticket.write",
+                "operations.deploy-release.write",
+                "operations.build-status.read",
+            }
         ]
         result = handshake(message, tools)
         if "id" not in message:
@@ -99,7 +104,14 @@ async def mcp(request: Request):
         return {"jsonrpc": "2.0", "id": message["id"], "result": result}
     params = message.get("params", {})
     name = params.get("name", "")
-    capability = "mock." + name
+    capability = next(
+        (
+            entry["id"]
+            for entry in runtime.entries.values()
+            if entry["protocol"] == "mcp" and entry["invocation"]["tool"] == name
+        ),
+        None,
+    )
     inputs = copy.deepcopy(params.get("arguments", {}))
     reserved = inputs.pop("_capability_lease", None)
     lease = request.headers.get("x-capability-lease") or reserved

@@ -1,5 +1,6 @@
 import io
 import zipfile
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -14,8 +15,8 @@ class ExampleClient:
         self.versions = None
         self.closed = False
         self.records = {
-            entry["id"]: {
-                "name": entry["id"],
+            urlsplit(entry["invocation"]["uri"]).netloc: {
+                "name": urlsplit(entry["invocation"]["uri"]).netloc,
                 "description": entry["description"],
                 "type": "archive",
                 "foundry_version": "1",
@@ -48,7 +49,17 @@ def create_provider(catalog, binding, transport):
     transport.list_skills = lambda _: client.catalog()
     transport.read_resource = lambda _, uri: client.read(uri)
     transport.aclose = client.aclose
-    registry = Registry(catalog, {name: binding for name in names}, transport, audit.append)
+    entries = {
+        urlsplit(entry["invocation"]["uri"]).netloc: entry
+        for entry in catalog
+        if entry["type"] == "skill"
+    }
+    registry = Registry(
+        catalog,
+        {entries[name]["id"]: {**binding, "skill_name": name} for name in names},
+        transport,
+        audit.append,
+    )
     provider = integrate(
         ToolboxSkillProvider, registry, identity="example-coder", rationale="metadata selected"
     )

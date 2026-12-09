@@ -1,6 +1,7 @@
 import copy
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -9,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture
 def imported_catalog():
-    return json.loads((ROOT / "catalog" / "catalog.json").read_text(encoding="utf-8"))
+    return json.loads((ROOT / "catalog" / "examples.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture
@@ -32,7 +33,11 @@ class FakeTransport:
     def __init__(self, entries):
         self.entries = entries
         self.calls = []
-        self.skill_versions = {entry["id"]: "1" for entry in entries if entry["type"] == "skill"}
+        self.skill_versions = {
+            urlsplit(entry["invocation"]["uri"]).netloc: "1"
+            for entry in entries
+            if entry["type"] == "skill"
+        }
 
     async def version(self, binding):
         self.calls.append(("version", binding["version"]))

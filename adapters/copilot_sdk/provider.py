@@ -7,8 +7,10 @@ import stat
 import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
+from urllib.parse import urlsplit
 
 from adapters.core import RegistryError
+from capability_registry import capability_key
 
 
 class ToolboxSkillProvider:
@@ -138,6 +140,16 @@ def integrate(provider_type, registry, *, identity, rationale):
                 client_factory=lambda binding: RegistrySkillClient(registry.transport, binding),
                 **kwargs,
             )
+            self.registry_entries = {
+                urlsplit(entry["invocation"]["uri"]).netloc: entry
+                for entry in registry.list()
+                if entry["type"] == "skill"
+            }
+            if not self.names <= self.registry_entries.keys():
+                raise RegistryError("Selected skill absent from the registry")
+            self.candidates = [
+                capability_key(self.registry_entries[name]) for name in sorted(self.names)
+            ]
 
         async def list_skills(self):
             try:
@@ -163,7 +175,11 @@ def integrate(provider_type, registry, *, identity, rationale):
 
                         descriptors.append(
                             await registry.execute(
-                                sorted(self.names), name, identity, rationale, describe
+                                self.candidates,
+                                capability_key(self.registry_entries[name]),
+                                identity,
+                                rationale,
+                                describe,
                             )
                         )
                     return descriptors
@@ -173,11 +189,17 @@ def integrate(provider_type, registry, *, identity, rationale):
 
         async def read_skill(self, name):
             async def materialize(entry, binding):
-                return await super(CoreSkillProvider, self).read_skill(entry["id"])
+                return await super(CoreSkillProvider, self).read_skill(name)
 
             try:
                 return await registry.execute(
-                    sorted(self.names), name, identity, rationale, materialize
+                    self.candidates,
+                    capability_key(self.registry_entries[name])
+                    if name in self.registry_entries
+                    else name,
+                    identity,
+                    rationale,
+                    materialize,
                 )
             except BaseException as error:
                 self.fail("read", name, type(error).__name__)

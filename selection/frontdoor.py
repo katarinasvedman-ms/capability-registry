@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import re
 
+from capability_registry import visible_index
+
 STOP = {"a", "an", "the", "is", "my", "our", "for", "in", "to", "of", "and", "i", "me"}
 
 
@@ -25,7 +27,7 @@ def rank(context, catalog, policy=None):
     tokens = set(re.findall(r"[a-z0-9]+", context["goal"].lower())) - STOP
     permissions = set(context["permissions"])
     ranked = []
-    for entry in catalog:
+    for entry in visible_index(catalog, context).values():
         if not set(entry["permissions"]) <= permissions:
             continue
         if not discovery_matches(context, entry, policy):

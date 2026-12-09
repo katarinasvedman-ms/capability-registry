@@ -12,8 +12,8 @@
   "key_id": "https://example.vault.azure.net/keys/lease-signing/replace-with-key-version",
   "table_url": "https://example.table.core.windows.net/LeaseReplay",
   "insights_connection": "InstrumentationKey=00000000-0000-0000-0000-000000000000",
-  "catalog_path": "catalog/catalog.json",
-  "bindings_path": "catalog/bindings.json",
+  "catalog_path": "catalog/examples.json",
+  "bindings_path": "catalog/example-bindings.json",
   "gateway_url": "https://gateway.example.com",
   "consumer_url": "https://consumer.example.com",
   "provider_gateway_urls": {

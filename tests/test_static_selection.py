@@ -28,8 +28,8 @@ def test_role_selection_uses_applicability_metadata(reviewed_catalog):
         for role in ("coder", "tester")
     }
     assert selected == {
-        "coder": ["dotnet-development", "test-strategy"],
-        "tester": ["dotnet-development", "test-strategy"],
+        "coder": ["engineering.dotnet-development.read", "engineering.test-strategy.read"],
+        "tester": ["engineering.dotnet-development.read", "engineering.test-strategy.read"],
     }
 
 
@@ -52,16 +52,19 @@ def test_existing_provider_policy_remains_a_ceiling(reviewed_catalog):
         select(
             context(technologies=["java"]),
             reviewed_catalog,
-            {"allowed_skills": allowed, "permitted_skills": {"coder": ["test-strategy"]}},
+            {
+                "allowed_skills": allowed,
+                "permitted_skills": {"coder": ["engineering.test-strategy.read"]},
+            },
         )
 
 
 def test_cycles_permissions_and_privileged_entries_are_not_bypassed(reviewed_catalog):
     catalog = copy.deepcopy(reviewed_catalog)
-    skill = next(entry for entry in catalog if entry["id"] == "dotnet-development")
-    skill["requires"] = ["dotnet-development"]
+    skill = next(entry for entry in catalog if entry["id"] == "engineering.dotnet-development.read")
+    skill["requires"] = ["engineering.dotnet-development.read"]
     ctx = context()
-    policy = {"allowed_skills": ["dotnet-development"]}
+    policy = {"allowed_skills": ["engineering.dotnet-development.read"]}
     with pytest.raises(SelectionError, match="Cyclic"):
         select(ctx, catalog, policy)
     skill["requires"] = []
@@ -77,13 +80,13 @@ def test_cycles_permissions_and_privileged_entries_are_not_bypassed(reviewed_cat
 @pytest.mark.parametrize("role", ["coder", "tester"])
 def test_bridge_and_provider_enforce_required_technology_presence(reviewed_catalog, role):
     policy = {
-        "allowed_skills": ["dotnet-development", "test-strategy"],
-        "required_skills": {role: ["dotnet-development"]},
+        "allowed_skills": ["engineering.dotnet-development.read", "engineering.test-strategy.read"],
+        "required_skills": {role: ["engineering.dotnet-development.read"]},
     }
     for mode in ("bridge", "provider"):
         assert select(context(role, mode=mode), reviewed_catalog, policy).candidate_ids == [
-            "dotnet-development",
-            "test-strategy",
+            "engineering.dotnet-development.read",
+            "engineering.test-strategy.read",
         ]
         with pytest.raises(SelectionError, match="constraint"):
             select(context(role, technologies=["java"], mode=mode), reviewed_catalog, policy)
@@ -99,27 +102,27 @@ def test_bridge_and_provider_enforce_required_technology_presence(reviewed_catal
 )
 def test_technology_constraints_and_forced_requirements(reviewed_catalog, version, accepted):
     catalog = copy.deepcopy(reviewed_catalog)
-    skill = next(entry for entry in catalog if entry["id"] == "dotnet-development")
+    skill = next(entry for entry in catalog if entry["id"] == "engineering.dotnet-development.read")
     skill["technologies"].append({"name": "dotnet", "constraint": ">=8,<10"})
-    policy = {"allowed_skills": ["dotnet-development"]}
+    policy = {"allowed_skills": ["engineering.dotnet-development.read"]}
     ctx = context(technology_versions={"dotnet": version})
     if accepted:
-        assert select(ctx, catalog, policy).candidate_ids == ["dotnet-development"]
+        assert select(ctx, catalog, policy).candidate_ids == ["engineering.dotnet-development.read"]
     else:
         with pytest.raises(SelectionError):
             select(ctx, catalog, policy)
-        policy["required_skills"] = {"coder": ["dotnet-development"]}
+        policy["required_skills"] = {"coder": ["engineering.dotnet-development.read"]}
         with pytest.raises(SelectionError, match="constraint"):
             select(ctx, catalog, policy)
 
 
 def test_domain_operation_and_missing_requires_are_enforced(reviewed_catalog):
     catalog = copy.deepcopy(reviewed_catalog)
-    policy = {"allowed_skills": ["dotnet-development"]}
+    policy = {"allowed_skills": ["engineering.dotnet-development.read"]}
     for scope in ({"domains": ["hr"]}, {"operations": ["write"]}):
         with pytest.raises(SelectionError):
             select(context(**scope), catalog, policy)
-    skill = next(entry for entry in catalog if entry["id"] == "dotnet-development")
+    skill = next(entry for entry in catalog if entry["id"] == "engineering.dotnet-development.read")
     skill["requires"] = ["missing"]
     with pytest.raises(SelectionError, match="missing"):
         select(context(), catalog, policy)

@@ -1,4 +1,10 @@
 {
-  "general": ["https://example.services.ai.azure.com/api/projects/general"],
-  "privileged": ["https://example.services.ai.azure.com/api/projects/privileged"]
+  "general": [
+    "https://example.services.ai.azure.com/api/projects/general",
+    "https://factory-skills-resource.services.ai.azure.com/api/projects/factory-skills"
+  ],
+  "privileged": [
+    "https://example.services.ai.azure.com/api/projects/privileged",
+    "https://factory-skills-resource.services.ai.azure.com/api/projects/factory-skills-privileged"
+  ]
 }

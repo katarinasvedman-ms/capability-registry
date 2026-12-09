@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from capability_registry import visible_index
+
 from .frontdoor import discovery_matches, search
 from .technologies import applicable, constraints_met, matches_names
 
@@ -37,11 +39,12 @@ def select(context: dict, catalog: list[dict], policy: dict) -> SelectionResult:
     role = context.get("role")
     if role not in ROLES:
         raise SelectionError("Provide a known role")
-    entries = {entry["id"]: entry for entry in catalog}
-    if len(entries) != len(catalog):
-        raise SelectionError("Duplicate catalog IDs")
+    try:
+        entries = visible_index(catalog, context)
+    except ValueError as error:
+        raise SelectionError(str(error)) from error
     allowed = set(policy.get("allowed_skills", []))
-    if not allowed <= entries.keys():
+    if not allowed <= {entry["id"] for entry in catalog}:
         raise SelectionError("Policy allows a skill absent from the catalog")
     required = policy.get("required_skills", {})
     if not set(required) <= ROLES:

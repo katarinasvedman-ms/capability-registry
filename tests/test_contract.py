@@ -16,7 +16,7 @@ def test_example_catalog_is_valid_but_not_production_ready(imported_catalog):
 
 
 def test_catalog_validation_accepts_mixed_toolbox_and_a2a_bindings(imported_catalog):
-    bindings = json.loads((ROOT / "catalog" / "bindings.json").read_text())
+    bindings = json.loads((ROOT / "catalog" / "example-bindings.json").read_text())
     assert validate(imported_catalog, SCHEMA, bindings) == []
 
 
@@ -37,6 +37,7 @@ def test_validation_rejects_bad_inputs_dependencies_and_tier(reviewed_catalog, b
     tool["inputs"] = {"type": "made-up"}
     skill["requires"] = [skill["id"]]
     skill["risk_tier"] = "privileged"
+    skill["approval_required"] = True
     errors = validate(catalog, SCHEMA, {skill["id"]: binding})
     assert any("invalid input JSON Schema" in error for error in errors)
     assert any("Cyclic" in error for error in errors)
@@ -62,7 +63,9 @@ def test_optional_requires_defaults_and_constraint_validation(imported_catalog):
 
 
 def test_privileged_binding_cannot_disguise_a_general_project(imported_catalog):
-    entry = copy.deepcopy(next(r for r in imported_catalog if r["id"] == "mock.deploy_release"))
+    entry = copy.deepcopy(
+        next(r for r in imported_catalog if r["id"] == "operations.deploy-release.write")
+    )
     entry["risk_tier"] = "privileged"
     general = {
         "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",

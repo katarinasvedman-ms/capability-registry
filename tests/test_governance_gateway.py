@@ -41,8 +41,11 @@ async def test_consumer_model_selection_is_filtered_and_does_not_execute(boundar
     boundary.runtime.config["selection"] = {"deployment": "example-model"}
 
     async def malicious(context, candidates, **kwargs):
-        assert "mock.deploy_release" not in {entry["id"] for entry in candidates}
-        return {"ids": ["mock.deploy_release"], "reason": "Attempt to widen the ceiling"}
+        assert "operations.deploy-release.write" not in {entry["id"] for entry in candidates}
+        return {
+            "ids": ["operations.deploy-release.write"],
+            "reason": "Attempt to widen the ceiling",
+        }
 
     monkeypatch.setattr(consumer, "ProjectModel", lambda *_: malicious)
     async with httpx.AsyncClient(
@@ -168,15 +171,18 @@ def boundary(monkeypatch, imported_catalog):
 @pytest.mark.parametrize(
     "name,inputs,changed",
     [
-        ("deploy_release", {"release": "v1.2.3"}, {"release": "v9.9.9"}),
-        ("create_ticket", {"title": "Original title"}, {"title": "Mutated title"}),
+        ("operations_deploy-release_write", {"release": "v1.2.3"}, {"release": "v9.9.9"}),
+        ("operations_create-ticket_write", {"title": "Original title"}, {"title": "Mutated title"}),
     ],
 )
 async def test_gateway_exact_call_mutation_replay_and_reserved_stripping(
     boundary, name, inputs, changed
 ):
     runtime = boundary.runtime
-    call = runtime.call("mock." + name, inputs, "release", "task", "synthetic")
+    capability = next(
+        entry["id"] for entry in runtime.entries.values() if entry["invocation"].get("tool") == name
+    )
+    call = runtime.call(capability, inputs, "release", "task", "synthetic")
     token, _ = await issue(call, runtime.bindings[call.entry["id"]], boundary.signer)
     headers = {
         "Authorization": "Bearer " + boundary.access("release"),
@@ -220,7 +226,7 @@ async def test_gateway_exact_call_mutation_replay_and_reserved_stripping(
 async def test_mock_rejects_direct_caller_even_with_a_valid_lease(boundary):
     runtime = boundary.runtime
     call = runtime.call(
-        "mock.deploy_release", {"release": "v1.0.0"}, "release", "task", "synthetic"
+        "operations.deploy-release.write", {"release": "v1.0.0"}, "release", "task", "synthetic"
     )
     token, _ = await issue(call, runtime.bindings[call.entry["id"]], boundary.signer)
     async with httpx.AsyncClient(
@@ -233,7 +239,7 @@ async def test_mock_rejects_direct_caller_even_with_a_valid_lease(boundary):
                 "id": 1,
                 "method": "tools/call",
                 "params": {
-                    "name": "deploy_release",
+                    "name": "operations_deploy-release_write",
                     "arguments": call.inputs,
                     "_meta": {
                         "capability-registry/context": {
@@ -290,7 +296,7 @@ async def test_consumer_real_mcp_header_provider_after_native_middleware(
                     "Authorization": "Bearer " + boundary.access("release"),
                 },
                 json={
-                    "capability_id": "mock.deploy_release",
+                    "capability_id": "operations.deploy-release.write",
                     "arguments": {"release": "v1.2.3"},
                     "approved": True,
                     "carriage": carriage,
@@ -335,12 +341,12 @@ async def test_native_agent_handoff_uses_an_independent_a2a_verifier(boundary, m
                 "Authorization": "Bearer " + boundary.access("release"),
             },
             json={
-                "capability_id": "mock.action_agent",
+                "capability_id": "operations.action-assistant.handoff",
                 "arguments": {"title": "Synthetic task"},
                 "approved": True,
             },
         )
     assert response.status_code == 200, response.text
-    assert response.json()["audit"][0]["capability_id"] == "mock.action_agent"
+    assert response.json()["audit"][0]["capability_id"] == "operations.action-assistant.handoff"
     received = [e for e in boundary.mock.events if e.get("service") == "sub-agent"]
     assert len(received) == 1 and received[0]["accepted"]

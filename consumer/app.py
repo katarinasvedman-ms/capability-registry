@@ -29,6 +29,7 @@ from governance.lease import LeaseError
 from governance.lease.keyvault import KeyVaultSigner
 from governance.middleware.maf import LeaseMiddleware, lease_headers
 from governance.runtime import application, body
+from mocks.definitions import FIXTURE_CAPABILITIES, HANDOFF_CAPABILITY
 from selection.model import ProjectModel
 from selection.retrieval import choose
 from selection.static import SelectionError
@@ -57,7 +58,11 @@ async def selection_response(request: Request):
         for key in ("tasks", "technologies")
     ):
         raise HTTPException(400, "Invalid selection context")
-    permitted = ["architecture-analysis", "implementation-planning", "test-strategy"]
+    permitted = [
+        "engineering.architecture-analysis.read",
+        "engineering.implementation-planning.read",
+        "engineering.test-strategy.read",
+    ]
     profile = runtime.config["callers"][caller["oid"]]
     context = {
         "goal": goal,
@@ -74,7 +79,15 @@ async def selection_response(request: Request):
             }
         )
     policy = {
-        "allowed_ids": [name for name in runtime.entries if name.startswith("mock.")] + permitted,
+        "allowed_ids": [
+            *(
+                capability
+                for handler, capability in FIXTURE_CAPABILITIES.items()
+                if handler != "order_hardware"
+            ),
+            HANDOFF_CAPABILITY,
+            *permitted,
+        ],
         "allowed_skills": permitted,
         "risk_tiers": profile["risk_tiers"],
     }
@@ -116,7 +129,11 @@ async def selection_response(request: Request):
 async def skill(name: str, request: Request):
     runtime = request.app.state.runtime
     caller = await runtime.authenticate(request.headers.get("authorization"))
-    permitted = ["architecture-analysis", "implementation-planning", "test-strategy"]
+    permitted = [
+        "engineering.architecture-analysis.read",
+        "engineering.implementation-planning.read",
+        "engineering.test-strategy.read",
+    ]
     if name not in permitted:
         raise HTTPException(403, "Skill is not selected for this reference consumer")
     call = runtime.call(name, {}, caller["oid"], "skill-activation", None)
@@ -132,7 +149,7 @@ async def skill(name: str, request: Request):
         )
         provider = RegistrySkillClient(transport, runtime.bindings[name])
         catalog = await provider.catalog()
-        if name not in catalog:
+        if runtime.bindings[name]["skill_name"] not in catalog:
             raise HTTPException(403, "Pinned skill absent")
         content = await registry.execute(
             permitted,
@@ -149,7 +166,7 @@ async def skill(name: str, request: Request):
 @app.post("/handoff")
 async def handoff_response(request: Request):
     runtime, message, call, signer = await prepare(request)
-    if call.entry["id"] != "mock.action_agent":
+    if call.entry["id"] != "operations.action-assistant.handoff":
         raise HTTPException(400, "Expected the synthetic A2A fixture")
     audit = []
 
@@ -243,7 +260,7 @@ async def prepare(request):
             "arguments": json.loads(metadata.get("arguments", "{}")),
             "approved": metadata.get("synthetic_approval") == "completed",
         }
-    capability = message.get("capability_id", "mock.create_ticket")
+    capability = message.get("capability_id", "operations.create-ticket.write")
     task = message.get("task_id") or str(uuid.uuid4())
     approver = "synthetic:" + claims["oid"] if message.get("approved") else None
     call = runtime.call(capability, message.get("arguments", {}), claims["oid"], task, approver)
@@ -381,7 +398,7 @@ async def run_fixture(runtime, message, call, signer, authorization, *, profile=
             name = (
                 call.entry["risk_tier"] + "_" + bindings[call.entry["id"]]["tool_name"]
                 if profile
-                else call.entry["id"].removeprefix("mock.")
+                else call.entry["invocation"]["tool"]
             )
             functions = [f for f in tool.functions if f.name == name]
             if len(functions) != 1:

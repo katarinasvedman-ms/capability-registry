@@ -13,7 +13,7 @@ from tests.test_governance_gateway import boundary as boundary  # noqa: E402, F4
 async def test_provider_view_preserves_exact_call_replay_and_scope_checks(boundary, monkeypatch):
     runtime = boundary.runtime
     runtime.config.update(trusted_upstreams=["ai-gateway"], consumer_url="http://consumer")
-    capability = "mock.create_ticket"
+    capability = "operations.create-ticket.write"
     for service in (runtime, boundary.mock):
         service.entries[capability]["scope"] = "se"
     inputs = {"title": "Scoped example ticket"}

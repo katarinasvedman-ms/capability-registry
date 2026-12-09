@@ -8,7 +8,7 @@ def integrate(invoker_type, registry, *, candidates, rationale, call_tool):
 
     class CoreInvoker(invoker_type):
         async def dispatch(self, entry, inputs, approval_id):
-            if entry.protocol != "mcp" or entry.id not in registry.catalog:
+            if entry.protocol != "mcp" or not any(row["id"] == entry.id for row in registry.list()):
                 return await super().dispatch(entry, inputs, approval_id)
 
             async def invoke(contract, binding):

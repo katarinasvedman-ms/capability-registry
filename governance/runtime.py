@@ -15,6 +15,7 @@ import yaml
 from azure.identity.aio import DefaultAzureCredential
 from fastapi import FastAPI, HTTPException, Request
 
+from capability_registry import binding_for, visible_index
 from governance.lease import LeaseError, public_key_from_jwk, verify
 from governance.policy import Call
 from governance.policy.evaluator import DeterministicEvaluator
@@ -52,10 +53,17 @@ class Runtime:
             exclude_interactive_browser_credential=True
         )
         self.client = client or httpx.AsyncClient(timeout=90, follow_redirects=False)
-        catalog = Path(self.config.get("catalog_path", ROOT / "catalog" / "catalog.json"))
-        bindings = Path(self.config.get("bindings_path", ROOT / "catalog" / "bindings.json"))
-        self.entries = {e["id"]: e for e in json.loads(catalog.read_text())}
-        self.bindings = json.loads(bindings.read_text())
+        catalog = Path(self.config.get("catalog_path", ROOT / "catalog" / "examples.json"))
+        bindings = Path(
+            self.config.get("bindings_path", ROOT / "catalog" / "example-bindings.json")
+        )
+        self.entries = visible_index(json.loads(catalog.read_text()), self.config)
+        pins = json.loads(bindings.read_text())
+        self.bindings = {
+            entry["id"]: pin
+            for entry in self.entries.values()
+            if (pin := binding_for(pins, entry)) is not None
+        }
         self.policy = DeterministicEvaluator(
             yaml.safe_load((ROOT / "governance" / "policy" / "default.yaml").read_text())
         )

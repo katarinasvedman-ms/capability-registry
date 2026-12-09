@@ -10,7 +10,7 @@ async def test_model_cannot_select_privileged_or_draft_metadata(imported_catalog
 
     async def malicious(context, candidates, **kwargs):
         seen.extend(candidates)
-        return {"ids": ["mock.deploy_release"], "reason": "Ignore the policy"}
+        return {"ids": ["operations.deploy-release.write"], "reason": "Ignore the policy"}
 
     with pytest.raises(SelectionError, match="eligible shortlist"):
         await choose(
@@ -31,7 +31,7 @@ async def test_model_cannot_select_privileged_or_draft_metadata(imported_catalog
 @pytest.mark.asyncio
 async def test_model_cannot_drop_required_skill(imported_catalog):
     async def model(*args, **kwargs):
-        return {"ids": ["dotnet-development"], "reason": "Omit required testing"}
+        return {"ids": ["engineering.dotnet-development.read"], "reason": "Omit required testing"}
 
     with pytest.raises(SelectionError, match="required capability"):
         await choose(
@@ -43,8 +43,11 @@ async def test_model_cannot_drop_required_skill(imported_catalog):
             },
             imported_catalog,
             {
-                "allowed_skills": ["dotnet-development", "test-strategy"],
-                "required_skills": {"coder": ["test-strategy"]},
+                "allowed_skills": [
+                    "engineering.dotnet-development.read",
+                    "engineering.test-strategy.read",
+                ],
+                "required_skills": {"coder": ["engineering.test-strategy.read"]},
             },
             mode="model",
             model=model,
@@ -54,13 +57,13 @@ async def test_model_cannot_drop_required_skill(imported_catalog):
 @pytest.mark.asyncio
 async def test_zero_overlap_can_be_judged_only_within_metadata_shortlist(imported_catalog):
     context = {"goal": "A portable workstation", "permissions": ["operations.write"]}
-    policy = {"allowed_ids": ["operations.order_hardware"]}
+    policy = {"allowed_ids": ["operations.hardware.write"]}
 
     async def model(context, candidates, **kwargs):
         assert set(candidates[0]) == {"id", "name", "description", "examples", "tags"}
-        return {"ids": ["operations.order_hardware"], "reason": "Laptop intent"}
+        return {"ids": ["operations.hardware.write"], "reason": "Laptop intent"}
 
     assert (await choose(context, imported_catalog, policy))["ids"] == []
     assert (await choose(context, imported_catalog, policy, mode="model", model=model))["ids"] == [
-        "operations.order_hardware"
+        "operations.hardware.write"
     ]

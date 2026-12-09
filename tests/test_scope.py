@@ -34,14 +34,16 @@ def test_both_selection_paths_enforce_scope(reviewed_catalog):
         entry["scope"] = "bu-release"
     ctx = {"goal": "Test create_ticket", "permissions": ["operations.write"]}
     assert search(ctx, rows) == []
-    assert "mock.create_ticket" in search({**ctx, "scopes": ["bu-release"]}, rows)
+    assert "operations.create-ticket.write" in search({**ctx, "scopes": ["bu-release"]}, rows)
     skill_ctx = {
         "role": "coder",
         "tasks": ["implementation", "testing"],
         "technologies": ["dotnet", "copilot-sdk-python-1"],
         "permissions": [],
     }
-    policy = {"allowed_skills": ["dotnet-development", "test-strategy"]}
+    policy = {
+        "allowed_skills": ["engineering.dotnet-development.read", "engineering.test-strategy.read"]
+    }
     with pytest.raises(SelectionError, match="No approved"):
         select(skill_ctx, rows, policy)
     assert select({**skill_ctx, "scopes": ["bu-release"]}, rows, policy).candidate_ids

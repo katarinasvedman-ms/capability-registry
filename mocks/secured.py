@@ -42,7 +42,7 @@ async def mcp(request: Request):
                 for name, row in runtime.entries.items()
                 if row["protocol"] == "mcp" and row["invocation"]["tool"] == params["name"]
             ),
-            "mock." + params["name"],
+            None,
         )
         call = runtime.call(
             capability,
@@ -99,7 +99,7 @@ async def a2a(request: Request):
     context = params.get("metadata", {}).get("capability-registry/context", {})
     inputs = params["message"]["parts"][0]["data"]
     call = runtime.call(
-        "mock.action_agent",
+        "operations.action-assistant.handoff",
         inputs,
         context["identity"],
         context["task_id"],

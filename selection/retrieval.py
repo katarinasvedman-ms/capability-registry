@@ -5,20 +5,26 @@ import re
 import time
 from collections import Counter
 
+from capability_registry import visible_index
+
 from .frontdoor import STOP, discovery_matches
 from .static import SelectionError, select
 from .technologies import constraints_met
 
 
 def eligible(context, catalog, policy):
+    try:
+        variants = list(visible_index(catalog, context).values())
+    except ValueError as error:
+        raise SelectionError(str(error)) from error
     if context.get("role"):
         ids = set(select(context, catalog, policy).candidate_ids)
-        return [entry for entry in catalog if entry["id"] in ids]
+        return [entry for entry in variants if entry["id"] in ids]
     allowed = set(policy.get("allowed_ids", [e["id"] for e in catalog]))
     permissions = set(context.get("permissions", []))
     result = [
         e
-        for e in catalog
+        for e in variants
         if e["id"] in allowed
         and e["status"] == "approved"
         and e["risk_tier"] in policy.get("risk_tiers", ["general"])

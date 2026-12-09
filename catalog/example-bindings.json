@@ -1,0 +1,75 @@
+{
+  "engineering.dotnet-development.read|global|1.0.0": {
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
+    "toolbox": "skills",
+    "version": "1",
+    "risk_tier": "general",
+    "member_version": "1",
+    "skill_name": "dotnet-development"
+  },
+  "engineering.test-strategy.read|global|1.0.0": {
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
+    "toolbox": "skills",
+    "version": "1",
+    "risk_tier": "general",
+    "member_version": "1",
+    "skill_name": "test-strategy"
+  },
+  "engineering.architecture-analysis.read|global|1.0.0": {
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
+    "toolbox": "skills",
+    "version": "1",
+    "risk_tier": "general",
+    "member_version": "1",
+    "skill_name": "architecture-analysis"
+  },
+  "engineering.implementation-planning.read|global|1.0.0": {
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
+    "toolbox": "skills",
+    "version": "1",
+    "risk_tier": "general",
+    "member_version": "1",
+    "skill_name": "implementation-planning"
+  },
+  "engineering.java-development.read|global|1.0.0": {
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
+    "toolbox": "skills",
+    "version": "1",
+    "risk_tier": "general",
+    "member_version": "1",
+    "skill_name": "java-development"
+  },
+  "operations.hardware.write|global|1.0.0": {
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
+    "toolbox": "tools",
+    "version": "1",
+    "risk_tier": "general",
+    "tool_name": "mock___operations_hardware_write"
+  },
+  "operations.create-ticket.write|global|1.0.0": {
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
+    "toolbox": "tools",
+    "version": "1",
+    "risk_tier": "general",
+    "tool_name": "mock___operations_create-ticket_write"
+  },
+  "operations.build-status.read|global|1.0.0": {
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
+    "toolbox": "tools",
+    "version": "1",
+    "risk_tier": "general",
+    "tool_name": "mock___operations_build-status_read"
+  },
+  "operations.deploy-release.write|global|1.0.0": {
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/privileged",
+    "toolbox": "tools",
+    "version": "1",
+    "risk_tier": "privileged",
+    "tool_name": "mock___operations_deploy-release_write"
+  },
+  "operations.action-assistant.handoff|global|1.0.0": {
+    "endpoint": "http://mock/a2a",
+    "protocol": "a2a",
+    "version": "1"
+  }
+}

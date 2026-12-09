@@ -7,3 +7,4 @@
 *.toml text eol=lf
 *.lock text eol=lf
 Dockerfile text eol=lf
+catalog/catalog-synthetic-1k.v1.json -text whitespace=cr-at-eol

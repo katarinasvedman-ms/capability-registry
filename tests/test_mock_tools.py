@@ -19,13 +19,17 @@ def call(name, arguments, approval_id=None):
 
 def test_mock_calls_are_deterministic_and_approval_is_observable():
     inputs = {"title": "Synthetic test ticket"}
-    assert call("create_ticket", inputs)["structuredContent"] == result("create_ticket", inputs)
-    assert call("create_ticket", inputs) == call("create_ticket", inputs)
-    assert call("deploy_release", {"release": "v1.2.3"})["isError"]
-    approved = call("deploy_release", {"release": "v1.2.3"}, "SYNTHETIC-APPROVAL")
+    assert call("operations_create-ticket_write", inputs)["structuredContent"] == result(
+        "operations_create-ticket_write", inputs
+    )
+    assert call("operations_create-ticket_write", inputs) == call(
+        "operations_create-ticket_write", inputs
+    )
+    assert call("operations_deploy-release_write", {"release": "v1.2.3"})["isError"]
+    approved = call("operations_deploy-release_write", {"release": "v1.2.3"}, "SYNTHETIC-APPROVAL")
     assert approved["structuredContent"]["synthetic"]
     with pytest.raises(ValueError):
-        call("create_ticket", {"title": "bad", "unexpected": True})
+        call("operations_create-ticket_write", {"title": "bad", "unexpected": True})
 
 
 @pytest.mark.asyncio
@@ -55,9 +59,9 @@ async def test_native_mcp_client_discovers_the_implemented_protocol():
             load_prompts=False,
         ) as tool:
             assert {f.name for f in tool.functions} == {
-                "get_build_status",
-                "create_ticket",
-                "deploy_release",
-                "order_hardware",
+                "operations_build-status_read",
+                "operations_create-ticket_write",
+                "operations_deploy-release_write",
+                "operations_hardware_write",
             }
     assert methods[:3] == ["server/discover", "initialize", "notifications/initialized"]

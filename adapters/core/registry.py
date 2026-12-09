@@ -7,6 +7,8 @@ from dataclasses import dataclass
 from typing import Protocol
 from urllib.parse import urlsplit
 
+from capability_registry import binding_for, capability_key
+
 
 class RegistryError(ValueError):
     pass
@@ -68,34 +70,52 @@ class Registry:
     audit: object
 
     def __post_init__(self):
-        self.catalog = {entry["id"]: entry for entry in self.entries}
+        self.catalog = {capability_key(entry): entry for entry in self.entries}
         if len(self.catalog) != len(self.entries):
-            raise RegistryError("Duplicate capability IDs")
+            raise RegistryError("Duplicate capability keys")
+        for name in self.bindings:
+            if sum(entry["id"] == name for entry in self.entries) > 1:
+                raise RegistryError("Ambiguous ID-only binding; use id|scope|version")
         for binding in self.bindings.values():
-            validate_binding(binding)
+            if "project_endpoint" in binding:
+                validate_binding(binding)
 
     def list(self) -> list[dict]:
         return [self.catalog[key] for key in sorted(self.catalog)]
 
-    def lookup(self, capability_id: str) -> dict:
+    def lookup(self, capability_id, *, scope=None, version=None) -> dict:
         """Resolve snapshot metadata for audit, including non-Toolbox historical routes."""
-        if capability_id not in self.catalog:
+        if isinstance(capability_id, tuple):
+            entry = self.catalog.get(capability_id)
+            matches = [entry] if entry else []
+        else:
+            matches = [
+                entry
+                for entry in self.entries
+                if entry["id"] == capability_id
+                and (scope is None or entry["scope"] == scope)
+                and (version is None or entry["version"] == version)
+            ]
+        if not matches:
             raise RegistryError("Unknown historical capability ID")
-        return deepcopy(self.catalog[capability_id])
+        if len(matches) != 1:
+            raise RegistryError("Ambiguous capability ID; specify scope and version")
+        return deepcopy(matches[0])
 
     def filter(self, candidate_ids: list[str]) -> list[dict]:
-        if (
-            len(candidate_ids) != len(set(candidate_ids))
-            or not set(candidate_ids) <= self.catalog.keys()
-        ):
+        try:
+            entries = [self.lookup(reference) for reference in candidate_ids]
+        except RegistryError as error:
+            raise RegistryError(f"Selection contains unknown or ambiguous capability IDs: {error}")
+        if len({capability_key(entry) for entry in entries}) != len(entries):
             raise RegistryError("Selection contains duplicate or unknown capability IDs")
-        return [self.catalog[key] for key in candidate_ids]
+        return entries
 
     async def resolve(self, entry: dict) -> dict:
         name = entry["id"]
-        if self.catalog.get(name) != entry:
+        if self.catalog.get(capability_key(entry)) != entry:
             raise RegistryError("Entry differs from the registry snapshot")
-        binding = self.bindings.get(name)
+        binding = binding_for(self.bindings, entry)
         if not binding:
             raise RegistryError(f"No pinned registry binding for {name}")
         if entry["risk_tier"] != binding["risk_tier"]:
@@ -103,7 +123,8 @@ class Registry:
         version = await self.transport.version(binding)
         if entry["type"] == "skill":
             pins = {item["name"]: item.get("version") for item in version.get("skills", [])}
-            if pins.get(name) != binding.get("member_version") or not pins.get(name):
+            member = binding.get("skill_name", urlsplit(entry["invocation"]["uri"]).netloc)
+            if pins.get(member) != binding.get("member_version") or not pins.get(member):
                 raise RegistryError(f"Skill pin mismatch: {name}")
         else:
             tools = await self.transport.list_tools(binding)
@@ -123,14 +144,14 @@ class Registry:
 
     async def execute(self, candidate_ids, capability_id, identity, rationale, invoke):
         outcome = "failed"
-        entry = self.catalog.get(capability_id)
-        binding = self.bindings.get(capability_id)
+        entry = binding = None
         pin_verified = False
         try:
-            entries = {entry["id"]: entry for entry in self.filter(candidate_ids)}
-            if capability_id not in entries:
+            entry = self.lookup(capability_id)
+            binding = binding_for(self.bindings, entry)
+            entries = {capability_key(item): item for item in self.filter(candidate_ids)}
+            if capability_key(entry) not in entries:
                 raise RegistryError("Capability was not selected")
-            entry = entries[capability_id]
             if entry["status"] != "approved":
                 raise RegistryError("Capability is not approved")
             if entry["lifecycle"] != "active":
@@ -145,7 +166,8 @@ class Registry:
         finally:
             self.audit(
                 {
-                    "entry_id": capability_id,
+                    "entry_id": entry["id"] if entry else capability_id,
+                    "scope": entry["scope"] if entry else None,
                     "version": entry["version"] if entry else None,
                     "approval_scope": entry.get("approval_scope") if entry else None,
                     "kind": entry.get("kind") if entry else None,

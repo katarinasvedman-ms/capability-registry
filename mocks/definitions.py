@@ -3,6 +3,16 @@ from __future__ import annotations
 import hashlib
 import json
 
+from capability_registry import tool_name
+
+FIXTURE_CAPABILITIES = {
+    "get_build_status": "operations.build-status.read",
+    "create_ticket": "operations.create-ticket.write",
+    "deploy_release": "operations.deploy-release.write",
+    "order_hardware": "operations.hardware.write",
+}
+HANDOFF_CAPABILITY = "operations.action-assistant.handoff"
+
 
 def object_schema(properties, required):
     return {
@@ -13,7 +23,7 @@ def object_schema(properties, required):
     }
 
 
-TOOLS = {
+BUSINESS_TOOLS = {
     "get_build_status": {
         "operation": "read",
         "approval_required": False,
@@ -48,6 +58,16 @@ TOOLS = {
     },
 }
 
+TOOLS = {
+    tool_name(capability): {**BUSINESS_TOOLS[handler], "handler": handler}
+    for capability, handler in [
+        *((capability, handler) for handler, capability in FIXTURE_CAPABILITIES.items()),
+        ("release.build-status.read", "get_build_status"),
+        ("release.create-ticket.write", "create_ticket"),
+        ("release.deploy-release.write", "deploy_release"),
+    ]
+}
+
 
 def advertised_tools():
     return [
@@ -68,6 +88,7 @@ def advertised_tools():
 
 
 def result(name, inputs):
+    name = TOOLS[name]["handler"]
     digest = (
         hashlib.sha256(json.dumps(inputs, sort_keys=True, separators=(",", ":")).encode())
         .hexdigest()[:12]

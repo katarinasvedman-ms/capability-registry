@@ -8,19 +8,19 @@ from adapters.core.registry import same_input_schema
 
 async def test_common_pinning_filtering_and_failure_audit(reviewed_catalog, binding, transport):
     audit = []
-    name = "dotnet-development"
+    name = "engineering.dotnet-development.read"
     registry = Registry(reviewed_catalog, {name: binding}, transport, audit.append)
     assert [entry["id"] for entry in registry.filter([name])] == [name]
     result = await registry.execute(
         [name], name, "synthetic-coder", "metadata selected", lambda entry, pin: pin["version"]
     )
     assert result == "1"
-    transport.skill_versions[name] = "2"
+    transport.skill_versions["dotnet-development"] = "2"
     with pytest.raises(RegistryError, match="pin mismatch"):
         await registry.execute([name], name, "synthetic-coder", "unchanged", lambda *_: "wrong")
     assert [row["outcome"] for row in audit] == ["completed", "failed"]
     assert all(row["identity"] == "synthetic-coder" for row in audit)
-    assert audit[0]["version"] == registry.catalog[name]["version"]
+    assert audit[0]["version"] == registry.lookup(name)["version"]
     assert audit[0]["registry_pin"]["version"] == "1"
     assert audit[0]["pin_verified"] is True
     assert audit[1]["pin_verified"] is False
@@ -29,7 +29,7 @@ async def test_common_pinning_filtering_and_failure_audit(reviewed_catalog, bind
 async def test_unselected_and_draft_invocation_is_denied(
     imported_catalog, reviewed_catalog, binding, transport
 ):
-    name = "dotnet-development"
+    name = "engineering.dotnet-development.read"
     audit = []
     next(entry for entry in imported_catalog if entry["id"] == name)["status"] = "draft"
     registry = Registry(imported_catalog, {name: binding}, transport, audit.append)
@@ -44,14 +44,20 @@ async def test_unselected_and_draft_invocation_is_denied(
 
 async def test_cancellation_is_audited(reviewed_catalog, binding, transport):
     audit = []
-    registry = Registry(reviewed_catalog, {"dotnet-development": binding}, transport, audit.append)
+    registry = Registry(
+        reviewed_catalog, {"engineering.dotnet-development.read": binding}, transport, audit.append
+    )
 
     async def cancel(*_):
         raise asyncio.CancelledError
 
     with pytest.raises(asyncio.CancelledError):
         await registry.execute(
-            ["dotnet-development"], "dotnet-development", "coder", "test", cancel
+            ["engineering.dotnet-development.read"],
+            "engineering.dotnet-development.read",
+            "coder",
+            "test",
+            cancel,
         )
     assert audit[-1]["outcome"] == "failed"
 
@@ -70,7 +76,7 @@ def test_foundry_default_dialect_annotation_does_not_weaken_schema_pinning():
 async def test_historical_pin_resolves_without_permitting_new_execution(
     reviewed_catalog, binding, transport, lifecycle
 ):
-    entry = next(r for r in reviewed_catalog if r["id"] == "dotnet-development")
+    entry = next(r for r in reviewed_catalog if r["id"] == "engineering.dotnet-development.read")
     entry["lifecycle"] = lifecycle
     audit = []
     registry = Registry(reviewed_catalog, {entry["id"]: binding}, transport, audit.append)
@@ -87,7 +93,7 @@ async def test_historical_pin_resolves_without_permitting_new_execution(
 
 @pytest.mark.parametrize("lifecycle", ["deprecated", "retired"])
 def test_non_toolbox_historical_routes_remain_resolvable(reviewed_catalog, transport, lifecycle):
-    entry = next(r for r in reviewed_catalog if r["id"] == "operations.open_expenses")
+    entry = next(r for r in reviewed_catalog if r["id"] == "operations.expenses.handoff")
     entry["lifecycle"] = lifecycle
     registry = Registry([entry], {}, transport, lambda _: None)
     historical = registry.lookup(entry["id"])
@@ -102,7 +108,7 @@ def test_non_toolbox_historical_routes_remain_resolvable(reviewed_catalog, trans
 async def test_contract_cannot_weaken_remote_approval_floor(
     reviewed_catalog, binding, transport, source
 ):
-    entry = next(r for r in reviewed_catalog if r["id"] == "mock.get_build_status")
+    entry = next(r for r in reviewed_catalog if r["id"] == "operations.build-status.read")
 
     class ApprovalTransport:
         async def version(self, _binding):
