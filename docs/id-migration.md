@@ -1,13 +1,25 @@
 # Agent Boundary ID migration
 
-**Not applied.** The phase-one preflight encountered the explicit stop
-condition before any catalog, binding, schema or runtime changes.
+**Catalogs migrated; phase acceptance blocked by ordered front-door parity.**
 
-Fifteen of the retained 28 entries require a `domain` change to satisfy both
-lowercase capability paths and exact CR001 domain equality. Two workflow
-handoffs also conflict with the proposed A2A-only handoff contract.
+`catalog/id-migration.json` records all 28 retained entry mappings, the 12
+accelerator example mappings, and 1,000 synthetic mappings. Each records old/new
+ID, scope and domain plus the capability version. Domain spelling changes use
+`reason: "domain-normalised"`; `review: true` marks the source case/request alias.
+Frozen evidence continues to use old IDs and is not rewritten.
 
-See [the phase-one report](changes/01-rekey.md) for the complete affected-entry
-list, input hashes, scope findings, judgement calls and checks not performed.
-Existing IDs and frozen evidence remain unchanged. No completed mapping or
-parity result should be inferred from this status document.
+Catalog identity is `(id, scope, version)`. IDs are opaque three-segment
+capability paths; scope and version must not be inferred from them. New JSON
+bindings use `id|scope|version`. Skill resource URIs/member names and immutable
+service-advertised wire names are preserved separately from logical identity.
+
+The regenerated synthetic catalog keeps the retained seed and sibling families;
+`catalog/catalog-synthetic-1k.v1.json` preserves the old bytes. The regenerated
+country scope `italy` maps from `it`, avoiding collision with business domain
+`it` under CR002 without changing geography.
+
+See [the phase-one report](changes/01-rekey.md) for all judgement calls,
+preservation checks and incomplete acceptance work.
+[The parity counterexample](../catalog/migration-parity.json) records the first
+ordered-result divergence. Do not treat this partial migration as accepted or
+infer that CR001-CR010 or byte-identical source parity have passed.

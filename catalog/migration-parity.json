@@ -1,0 +1,38 @@
+{
+  "status": "stopped",
+  "reason": "frontdoor-parity-diverged",
+  "case_number": 566,
+  "preceding_matching_cases": 565,
+  "comparison": "ordered raw front-door discovery, mapped back to original IDs",
+  "context": {
+    "goal": "Ask Employee Self-Service about HR leave policy",
+    "domain": "Operations",
+    "permissions": [
+      "knowledge.read",
+      "leave.read",
+      "leave.write",
+      "operations.admin",
+      "operations.read",
+      "operations.write",
+      "supply.read"
+    ],
+    "max_results": 5
+  },
+  "expected_old_ids": [
+    "operations.create_service_request",
+    "operations.get_case"
+  ],
+  "actual_new_ids": [
+    "operations.case.read",
+    "operations.service-request.write"
+  ],
+  "actual_roundtripped_ids": [
+    "operations.get_case",
+    "operations.create_service_request"
+  ],
+  "source_scores": [6, 6],
+  "cause": "equal scores are ordered by ID; renamed paths reverse the tie order",
+  "factory_parity": "not rerun after stop",
+  "full_frontdoor_parity": false,
+  "cloud_calls": 0
+}
