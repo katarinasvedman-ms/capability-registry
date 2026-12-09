@@ -1,6 +1,6 @@
 # Agent Boundary ID migration
 
-**Catalogs migrated; phase acceptance blocked by ordered front-door parity.**
+**Migration accepted; phase-one lint and documented selector parity complete.**
 
 `catalog/id-migration.json` records all 28 retained entry mappings, the 12
 accelerator example mappings, and 1,000 synthetic mappings. Each records old/new
@@ -19,7 +19,12 @@ country scope `italy` maps from `it`, avoiding collision with business domain
 `it` under CR002 without changing geography.
 
 See [the phase-one report](changes/01-rekey.md) for all judgement calls,
-preservation checks and incomplete acceptance work.
-[The parity counterexample](../catalog/migration-parity.json) records the first
-ordered-result divergence. Do not treat this partial migration as accepted or
-infer that CR001-CR010 or byte-identical source parity have passed.
+preservation checks, lint inventories and the complete ordered-parity results.
+[Case 566](../catalog/migration-parity.json) is an accepted exact-ID-tie finding,
+not a migration failure. The selector now applies explicit scope, lifecycle,
+numeric version and ID priorities, with `tie_broken_by` in its rationale.
+
+All 11,200 frozen front-door comparisons are byte-identical to the accepted
+migration; seven legacy-ID tie effects are listed separately, including one
+top-five cutoff membership change. Do not infer universal set/order equality
+with old truncated results, production readiness or live pin verification.

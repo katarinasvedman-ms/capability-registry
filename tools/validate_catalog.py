@@ -167,7 +167,11 @@ def inspect_catalog(
                 "Obtain production review; do not relabel fixture approval.",
             )
         binding = binding_for(bindings or {}, entry)
-        if binding is not None and entry.get("protocol") in {"mcp", "mcp-resource"}:
+        if binding is not None and (
+            entry.get("protocol") in {"mcp", "mcp-resource"}
+            or isinstance(binding, dict)
+            and "project_endpoint" in binding
+        ):
             try:
                 validate_binding(binding)
             except (ValueError, TypeError, AttributeError) as error:

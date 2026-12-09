@@ -1,4 +1,4 @@
-# Setup
+# Agent Boundary setup
 
 Use Python 3.13, PowerShell and pip 25.1+ from the repository root.
 
@@ -8,14 +8,15 @@ Use Python 3.13, PowerShell and pip 25.1+ from the repository root.
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -c requirements.lock -e ".[copilot]" --group dev
 .\.venv\Scripts\python.exe -m tools.validate_catalog --offline --bindings catalog\bindings.json
+.\.venv\Scripts\python.exe -m tools.validate_catalog --offline --catalog catalog\catalog-synthetic-1k.json --report .artifacts\lint-synthetic.json --quiet
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m ruff check .
 .\.venv\Scripts\python.exe -m ruff format --check .
 ```
 
-The offline path uses synthetic examples and injected transports, not live
-Azure resources. Tests requiring optional MAF dependencies skip in this
-environment.
+The offline path checks retained fixtures and synthetic examples using injected
+transports, not live Azure resources. Tests requiring optional MAF dependencies
+skip in this environment.
 
 ## MAF and governance
 
@@ -36,7 +37,8 @@ There is no automatic cloud provisioning command. Supply your own Foundry
 projects and pinned Toolbox versions, Entra applications/managed identities,
 Key Vault signing key, Azure Table replay ledger and application hosting.
 
-1. Replace `catalog/catalog.json`, `catalog/bindings.json` and
+1. Replace the reference runtime defaults `catalog/examples.json`,
+   `catalog/example-bindings.json` and
    `catalog/project-tiers.json`, or supply explicit paths. Do not deploy the
    placeholder bindings.
 2. Assign actual owners and reviewers. Obtain real reviews and set

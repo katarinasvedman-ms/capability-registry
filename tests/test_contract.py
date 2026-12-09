@@ -87,6 +87,20 @@ def test_privileged_binding_cannot_disguise_a_general_project(imported_catalog):
     assert validate([entry], SCHEMA, {entry["id"]: privileged}) == []
 
 
+def test_non_mcp_protocol_cannot_hide_a_general_project_binding(imported_catalog, binding):
+    entry = copy.deepcopy(next(row for row in imported_catalog if row["protocol"] == "a2a"))
+    entry["risk_tier"] = "privileged"
+    pin = {
+        **binding,
+        "risk_tier": "privileged",
+        "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
+    }
+    assert any(
+        "CR005" in error and "privileged entry resolves to general" in error
+        for error in validate([entry], SCHEMA, {binding_key(entry): pin})
+    )
+
+
 @pytest.mark.parametrize(
     "changes,code",
     [

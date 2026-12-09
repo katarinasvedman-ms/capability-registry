@@ -17,7 +17,7 @@ The registry answers three separate questions:
 | Directory | Responsibility |
 | --- | --- |
 | `contracts` | JSON Schema for the common capability contract |
-| `catalog` | Synthetic sample capabilities and placeholder pinned bindings |
+| `catalog` | Migrated contract fixtures, scoped synthetic catalog, reference examples and bindings |
 | `selection` | Policy-first static selection, BM25 and optional model selection |
 | `adapters` | Shared registry/transport, Copilot SDK skill provider and MAF invocation |
 | `governance` | Approval policy, signed leases, execution assertions and replay protection |
@@ -58,6 +58,8 @@ print(result.candidate_ids)
 ```
 
 Selection does not authorize or execute a tool call.
+Use `result.candidate_keys` for exact registry resolution when IDs have scoped
+or versioned variants. The rationale records any explicit selection tiebreak.
 
 ## Adapting the accelerator
 
@@ -66,9 +68,14 @@ owners, reviews, deployment endpoints and immutable version pins. Configure
 trusted caller identities and their permissions separately from user input.
 Use separate Foundry projects for different trust tiers.
 
-The sample records, reviewer names and approvals are fictional. An
-`approval_scope` of `example` is **not production approval**; readiness validation
-rejects it. The reference consumer's `approved` flag demonstrates an approval
+`catalog/catalog.json` holds 28 retained contract fixtures; the 1k catalog
+exercises scoped sibling families. Reference applications default to the
+separate fictional `catalog/examples.json` and `catalog/example-bindings.json`.
+Configure explicit `catalog_path` and `bindings_path` values for your deployment.
+
+Neither `example` nor retained `testbed` reviews are **production approval**;
+readiness validation rejects both. The reference consumer's `approved` flag
+demonstrates an approval
 handoff, not a production approval authority. Integrate your own trusted
 approval system before exposing it to callers.
 
