@@ -1,0 +1,115 @@
+{
+  "catalog": "examples.json",
+  "entries": 12,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "engineering.dotnet-development.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "engineering.test-strategy.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "engineering.architecture-analysis.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "engineering.implementation-planning.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "engineering.java-development.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "operations.hardware.write",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "people.leave-policy.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "operations.expenses.handoff",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "operations.create-ticket.write",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "operations.deploy-release.write",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "operations.build-status.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "operations.action-assistant.handoff",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    }
+  ]
+}

@@ -18,6 +18,7 @@ jobs:
           python-version: "3.13"
       - run: python -m pip install -c requirements.lock -e ".[copilot]" --group dev
       - run: python -m tools.validate_catalog --offline --bindings catalog\bindings.json
+      - run: python -m tools.validate_catalog --offline --catalog catalog\catalog-synthetic-1k.json --report .artifacts\lint-synthetic.json --quiet
       - run: python -m pytest -q
       - run: python -m ruff check .
       - run: python -m ruff format --check .

@@ -1,0 +1,232 @@
+{
+  "catalog": "catalog.json",
+  "entries": 28,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "platform.api-development.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "platform.architecture-analysis.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "platform.code-review.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "platform.database-changes.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "platform.dotnet-development.read",
+      "scope": "global",
+      "version": "1.0.3",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "platform.implementation-planning.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "platform.java-development.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "platform.legacy-code-analysis.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "release.create-ticket.write",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "release.deploy-release.write",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "release.build-status.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "operations.admin-report.read",
+      "scope": "global",
+      "version": "1.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "operations.service-request.write",
+      "scope": "global",
+      "version": "1.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "operations.hardware-order.read",
+      "scope": "global",
+      "version": "1.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "operations.inventory.read",
+      "scope": "global",
+      "version": "0.9",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR010",
+      "severity": "warning",
+      "id": "operations.inventory.read",
+      "scope": "global",
+      "version": "0.9",
+      "message": "Deprecated entry has no superseded_by",
+      "fix_hint": "Record its actual replacement capability ID when known."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "operations.case.handoff",
+      "scope": "global",
+      "version": "1.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "people.employee-self-service.read",
+      "scope": "global",
+      "version": "1.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "people.leave-request.read",
+      "scope": "global",
+      "version": "1.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "people.leave-balance.read",
+      "scope": "global",
+      "version": "1.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "people.leave-policy.read",
+      "scope": "global",
+      "version": "1.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "platform.python-development.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "supply.product-supply-risk.read",
+      "scope": "global",
+      "version": "1.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "supply.inventory.read",
+      "scope": "global",
+      "version": "1.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    },
+    {
+      "code": "CR008",
+      "severity": "warning",
+      "id": "platform.test-strategy.read",
+      "scope": "global",
+      "version": "1.0.0",
+      "message": "Fewer than three examples or an example shared with another entry",
+      "fix_hint": "Provide at least three examples unique to this entry."
+    }
+  ]
+}

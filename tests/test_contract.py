@@ -1,8 +1,11 @@
 import copy
 import json
 
+import pytest
+
+from capability_registry import binding_key, tool_name
 from tools.common import ROOT
-from tools.validate_catalog import validate
+from tools.validate_catalog import inspect_catalog, validate
 
 SCHEMA = json.loads((ROOT / "contracts" / "capability.schema.json").read_text())
 
@@ -82,3 +85,107 @@ def test_privileged_binding_cannot_disguise_a_general_project(imported_catalog):
         "project_endpoint": general["project_endpoint"].replace("/general", "/privileged"),
     }
     assert validate([entry], SCHEMA, {entry["id"]: privileged}) == []
+
+
+@pytest.mark.parametrize(
+    "changes,code",
+    [
+        ({"domain": "people"}, "CR001"),
+        ({"scope": "operations"}, "CR002"),
+        ({"scope": "se", "name": "SE build lookup"}, "CR002"),
+        ({"invocation": {"adapter": "mcp", "tool": "legacy_tool"}}, "CR004"),
+    ],
+)
+def test_path_lint_errors_identify_entry_and_fix(imported_catalog, changes, code):
+    base = next(row for row in imported_catalog if row["id"] == "operations.build-status.read")
+    entry = {**base, **changes}
+    issues = inspect_catalog([entry], SCHEMA)
+    issue = next(issue for issue in issues if issue["code"] == code)
+    assert issue["id"] == entry["id"] and issue["fix_hint"]
+    assert issue["severity"] == "error"
+    assert any(code in error and "Fix:" in error for error in validate([entry], SCHEMA))
+
+
+def test_composite_uniqueness_and_binding_resolution(imported_catalog, binding):
+    base = imported_catalog[0]
+    rows = [base, {**base, "scope": "se"}, {**base, "version": "2.0.0"}]
+    assert validate(rows, SCHEMA) == []
+    assert any("CR003" in error for error in validate([*rows, rows[1]], SCHEMA))
+    assert any(
+        "Ambiguous ID-only binding" in error
+        for error in validate(rows, SCHEMA, {base["id"]: binding})
+    )
+    assert validate(rows, SCHEMA, {binding_key(row): binding for row in rows}) == []
+
+
+def test_warning_inventory_is_per_variant_and_non_fatal(imported_catalog):
+    base = next(row for row in imported_catalog if row["id"] == "operations.build-status.read")
+    common = {**base, "description": "Read build status", "examples": ["Read a build"]}
+    first = {
+        **common,
+        "scope": "se",
+        "lifecycle": "deprecated",
+        "additional_search_text": "READ build status.",
+    }
+    second = {**common, "scope": "no"}
+    rows = [first, second]
+    issues = inspect_catalog(rows, SCHEMA)
+    assert {issue["code"] for issue in issues} == {"CR007", "CR008", "CR009", "CR010"}
+    assert all(issue["severity"] == "warning" and issue["fix_hint"] for issue in issues)
+    assert {(issue["id"], issue["scope"]) for issue in issues} == {
+        (base["id"], "se"),
+        (base["id"], "no"),
+    }
+    assert validate(rows, SCHEMA) == []
+
+
+def test_requires_resolution_and_long_acyclic_graph(imported_catalog):
+    base = next(row for row in imported_catalog if row["id"] == "operations.build-status.read")
+    rows = []
+    for index in range(1001):
+        identifier = f"operations.node-{index}.read"
+        rows.append(
+            {
+                **base,
+                "id": identifier,
+                "invocation": {"adapter": "mcp", "tool": tool_name(identifier)},
+                "requires": [f"operations.node-{index + 1}.read"] if index < 1000 else [],
+            }
+        )
+    assert validate(rows, SCHEMA) == []
+    rows[-1]["requires"] = ["operations.node-0.read"]
+    assert any("CR006" in error and "Cyclic" in error for error in validate(rows, SCHEMA))
+
+
+@pytest.mark.parametrize("invalid", [False, True])
+def test_cli_fails_errors_but_retains_nonfatal_warnings(imported_catalog, tmp_path, invalid):
+    import subprocess
+    import sys
+
+    entry = copy.deepcopy(imported_catalog[0])
+    entry["examples"] = ["Only one example"]
+    if invalid:
+        entry["domain"] = "another"
+    catalog, report = tmp_path / "catalog.json", tmp_path / "report.json"
+    catalog.write_text(json.dumps([entry]))
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-B",
+            "-m",
+            "tools.validate_catalog",
+            "--offline",
+            "--catalog",
+            str(catalog),
+            "--report",
+            str(report),
+            "--quiet",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == int(invalid), result.stdout + result.stderr
+    findings = json.loads(report.read_text())
+    assert bool(findings["errors"]) == invalid
+    assert findings["warnings"][0]["code"] == "CR008"

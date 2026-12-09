@@ -106,3 +106,34 @@ Bindings pin Toolbox versions separately from capability semantic versions.
 Skill bindings additionally pin member versions. Tool bindings preserve
 the exact service-advertised name and input schema. The core rejects changed
 pins, schema mismatches and attempts to weaken the backend's approval floor.
+
+## Catalog lint
+
+Every diagnostic identifies `id`, `scope`, `version` and a fix hint. Schema,
+binding and readiness errors also fail validation; warnings do not.
+
+| Code | Severity | Requirement |
+| --- | --- | --- |
+| CR001 | Error | Domain equals the first ID segment |
+| CR002 | Error | Scope is not a token/phrase in ID or name |
+| CR003 | Error | `(id, scope, version)` is unique |
+| CR004 | Error | Invocation's logical tool name is ID with dots replaced by underscores |
+| CR005 | Error | Pinned trust tier matches; privileged bindings use verified non-general projects |
+| CR006 | Error | Dependencies resolve and contain no possible cycle |
+| CR007 | Warning | Scoped siblings have at least 20% token-distinct descriptions |
+| CR008 | Warning | At least three examples, none shared with another entry |
+| CR009 | Warning | Additional search text does not copy the description |
+| CR010 | Warning | Deprecated entries name their actual `superseded_by` replacement |
+
+CR007 uses symmetric token difference divided by token union, with lowercase
+alphanumeric tokens. One offending sibling comparison is reported per entry.
+CR008 normalizes case and whitespace; CR009 also ignores punctuation.
+Dependency references are opaque IDs; cycle detection conservatively checks all
+matching scope/version variants without choosing a runtime policy.
+Skill resource URIs are not MCP tool names and are exempt from CR004.
+Immutable wire aliases remain in bindings, not logical invocations.
+
+`--report <path>` retains every finding as JSON. `--quiet` requires a report,
+so no per-entry warning is silently discarded. Both migrated catalogs are
+checked in CI. Offline success is structural evidence, not proof of live pins
+or production readiness; synthetic entries without bindings remain unprovisioned.
