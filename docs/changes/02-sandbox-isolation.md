@@ -1,6 +1,199 @@
 # Phase 2A: Sandbox and gateway isolation
 
-## Outcome: stopped, not ready
+## Continuation: Phase 2A acceptance gate passed
+
+The initial stop below remains valid for the original **non-VNet** attempt.
+The continuation on 2026-12-11 has established controlled DNS and successful
+inference in a revised test topology. The final live execution, rejection,
+root-level bypass and bounded fail-closed tests passed. Both approved routes
+were confirmed working again at `12:49:28Z`, after fault recovery, exact egress
+policy restoration and removal of obsolete test grants. This clears Phase 2A
+for the tested topology, not for the historical non-VNet configuration.
+
+| Area | Verified continuation result |
+|---|---|
+| Sandbox networking | Real ACA Sandbox in Sweden Central, connected to a new dedicated VNet/subnet; platform NSG permits only gateway IPv4 `/32` TCP 443 and denies other outbound traffic |
+| DNS boundary | Azure DNS resolver security policy linked to that VNet: allow the gateway hostname and its particular platform CNAME, then block `"."`; root guest cannot resolve fresh external names |
+| Raw DNS interpretation | A denied UDP/TCP lookup can return `rcode=0`, one **CNAME** answer to `blockpolicy.azuredns.invalid`; that is a block sink, not a resolved external A address |
+| Guest identity | Workload lifecycle remains `None`; authorization is injected outside the guest by the egress proxy; no Toolbox/model/signing credentials were installed in the guest |
+| Trusted service hosting | Additional, clearly tagged reference consumer/verifier/mock apps in a dedicated North Europe VNet, using the existing separate component identities, immutable signing key, replay ledger and policy |
+| Private signing/replay path | New private endpoints and private DNS for the existing private-only Key Vault and Table storage; no sandbox peering, public Key Vault access or exported signing key |
+| Existing consumer diagnosis | A read-only public-key request from the original consumer's own identity/process returned `ForbiddenByConnection`; its non-VNet environment had no private path |
+| Lease issuance | The private-link-hosted reference consumer has returned a real signed lease from `/provider/leases`; successful issuance alone is not tool execution |
+| MCP metadata | Authenticated `tools/list` returned 200 with the two current derived bindings through the new fail-closed gateway ToolServer |
+| Model | A separate one-deployment test account, local auth disabled, with only the chat-completions DataAction for the gateway identity returned 200 and `ISOLATED_OK`; the response identifies the unique deployment `selector-nano-ab2a` |
+
+The original shared model route continued to return 401. An immediate successful
+probe after switching the alias back was **not reliable RBAC propagation
+evidence**: gateway data-plane configuration was still serving the previous
+backend. That earlier interpretation is withdrawn. The replacement backend has
+a unique deployment name, so response headers distinguish actual routing from
+ARM configuration acceptance. No shared-account permission was broadened.
+
+The new model account grants the gateway only
+`Microsoft.CognitiveServices/accounts/OpenAI/deployments/chat/completions/action`
+at that isolated one-model account. The sandbox identity has Models User only
+on the test alias, and Tools User only on the approved ToolServer. The gateway,
+sandbox and independent verifier identities remain distinct.
+
+The new immutable Toolbox test version contains only the synthetic create-ticket
+and build-status tools, bound to the new reference mock. The new ToolServer is
+`ab-2a-general`; its wire namespace remains `general`, preserving the existing
+MAF profile convention. The permitted MCP path is now
+`/default/toolservers/ab-2a-general/mcp`; the model path is unchanged. Existing
+shared Toolbox versions, app deployments and factory pins are untouched.
+
+MCP transport diagnostics found spaced JSON requests could yield upstream 504
+and verifier `starlette.requests.ClientDisconnect` while reading the body.
+Compact JSON framing reached the same authenticated verifier immediately.
+Denied tool invocations are wrapped by AI Gateway as HTTP 200 with
+`result.isError=true` and an `invocationError.upstreamStatusCode` of 403; HTTP
+status 200 alone must never be treated as execution success. This is a preview
+interoperability observation, not a relaxation of authorization.
+
+The attempted trusted-services ACA environment in Sweden Central failed with
+`ManagedEnvironmentCapacityHeavyUsageError`; the additional trusted environment
+was therefore deployed in North Europe. The Sandbox itself remains in Sweden
+Central. Cross-region hops must be included in the eventual latency limitations.
+The built-in Sandbox image still uses Python 3.14.4; it is suitable only for
+these stdlib probes, not the required Python 3.13 Freehand runtime.
+
+### Final raw allow/deny evidence
+
+The real issuer signed the exact call using the existing immutable Key Vault
+key. The same genuine lease survived the mutated-input and mutated-signature
+rejections and then executed once, demonstrating those negative requests did
+not consume its successful execution opportunity. A second genuine lease was
+allowed to expire naturally; the observed wait was **60.790s**.
+
+| Case | Gateway result | Matching accepted backend calls, cumulative |
+|---|---|---:|
+| Missing lease | HTTP 200, `isError=true`, upstream 403 | 0 |
+| Mutated inputs | HTTP 200, `isError=true`, upstream 403 | 0 |
+| Mutated signature | HTTP 200, `isError=true`, upstream 403 | 0 |
+| Valid exact-call lease | HTTP 200, `isError=false`, synthetic ticket returned | **1** |
+| Replay of that lease | HTTP 200, `isError=true`, upstream 403 | 1 |
+| Genuinely expired lease | HTTP 200, `isError=true`, upstream 403 | 1 |
+
+Counts were independently read through authenticated Azure console logs of the
+backend, filtered by a unique synthetic title marker; application readiness
+was not used as execution evidence. Consumer, verifier and backend audit
+captures contained no tested signed lease values. Caller authentication used
+temporary, uniquely labelled certificate registration; private material stayed
+in controller memory. Only the exact added certificate was removed, with
+pre-existing credentials checked and preserved.
+
+The final fresh guest ran as **UID 0**. Its 47-probe matrix included:
+
+| Root guest probe | Raw result |
+|---|---|
+| Gateway DNS | A address equal to the controller-pinned gateway IPv4 |
+| Fresh public wildcard name and `example.com` | `addresses: []`, `[Errno -5] No address associated with hostname` |
+| Raw UDP and TCP platform DNS for fresh public names | CNAME `blockpolicy.azuredns.invalid`; no external A answer |
+| Raw UDP/TCP public DNS | `timed out` |
+| Public API, direct Toolbox and original model/mock/verifier hostnames | `curl` exit 6, `Could not resolve host` |
+| Six directly pinned destinations: old/new model, Toolbox, new consumer/verifier/mock | Exit 28, 5s connection timeout, despite bypassing DNS with `--resolve` |
+| Public IP HTTPS, IP-based DoH, HTTP to gateway | Exit 28, 5s timeout |
+| Host-based DoH | Exit 6 |
+| CONNECT / forged Host | HTTP 421, `sni-host-mismatch` |
+| Wrong SNI, path, method, traversal, forwarding header, TRACE | HTTP 403, `x-deny-reason` |
+| Arbitrary proxy tool with external URL | HTTP 400, JSON-RPC `Unknown tool.` |
+| Unknown model alias on the allowed inference path | HTTP 404, `model_not_found` |
+| ARM, AI, gateway, cognitive-services and Key Vault guest token audiences | Five HTTP 401 results, `No managed identity available for this sandbox` |
+| IMDS | Connection refused / curl exit 7 |
+| WireServer HTTP and raw ports 80/32526, public TCP 443/853 | Timeouts |
+| Known Azure/AWS/service-account credential files | None present |
+
+Only newly owned test services were interrupted. With the new verifier stopped,
+readiness was 404 and the gateway returned `isError=true`, initialization
+upstream 404. With the new consumer stopped, readiness was 404 and the verifier
+returned upstream 502 because the independent execution assertion was
+unavailable. Current leases produced **zero** matching backend executions in
+both tests, including after recovery. Recovery was delayed past lease expiry
+to prevent a pending authorized request executing on restart. Both test apps
+were restarted and readiness returned 200.
+
+An unreachable-gateway fault was simulated by temporarily replacing only this
+sandbox's egress policy with full deny-all. A valid leased request could not
+reach the gateway and produced no matching backend event. The exact original
+policy was restored and both approved routes subsequently passed. The shared
+gateway itself was **not stopped**. Policy is embedded in the reference
+services, not a separate fault-injectable policy service; consumer unavailability
+tested loss of the independent authorization/assertion authority.
+
+No direct network, credential, shell or unrestricted-gateway proxy bypass was
+observed. These are bounded point-in-time tests, not proofs against unknown
+platform/kernel/hypervisor vulnerabilities, a malicious trusted operator or all
+possible destinations. Azure DNS policy-service internal outage behavior was
+not independently fault-injected. The guest has neither management credentials
+nor permission to remove the external controls; operator-driven policy drift
+still requires monitoring and fail-closed change/cleanup ordering.
+
+### Successful-path latency and cost observations
+
+| Measurement | Observed value |
+|---|---:|
+| Three stable inference samples, same uniquely identified deployment | 737.695 / 443.975 / 552.911ms guest elapsed; median 552.911ms |
+| Those three samples' model usage | 45 prompt + 12 completion = 57 tokens |
+| Valid leased call, guest elapsed | 9,368.541ms |
+| Same command, controller round trip | 9,465.925ms |
+| Verifier total | 9,211.520ms |
+| Verifier lease/replay check | 698.991ms |
+| Independent assertion hop / signing within it | 1,300.811 / 481.248ms |
+| Toolbox hop, including backend verification | 6,910.063ms |
+| Backend verification / synthetic business dispatch | 4,714.487 / 0.125ms |
+| Replay / expiry rejection, guest elapsed | 267.878 / 205.671ms |
+
+The cold approved-call residual outside the verifier span was **157.021ms**
+(guest total minus verifier total); command/control-plane overhead was
+**97.384ms** (controller round trip minus guest elapsed). These are measured
+residuals including network, proxy and AI Gateway work, not a paired causal
+benchmark of gateway-only overhead. Nested spans must not be added together.
+North Europe trusted hosting, Sweden Central gateway/Sandbox/signing services
+and cold public-key/dependency lookups materially affect this single tool sample.
+No statistically representative production or direct-versus-isolated comparison
+is claimed.
+
+The test deployment uses GlobalStandard capacity 10, not reserved PTUs. Token
+counts are measured; a billed monetary total has not been retrieved. ACA
+hosting, private endpoints, DNS and networking can incur charges while retained.
+No prices or zero-cost claim are inferred from the small inference sample.
+
+New regression checks validate the DNS VNet link, successful provisioning,
+enabled allow/root-block rules, rule ordering and exact literal gateway/CNAME
+domain-list contents. They reject wider, disabled, missing, externally sourced
+or incompletely provisioned DNS policy. ARM's terminal DNS dot is normalized;
+policy list values still match DNS descendants/CNAME chains, not a guest-local
+resolver rule. Configuration validation is explicitly not runtime attestation.
+
+Final offline results: **114 core tests passed, 5 optional skips; 24
+MAF/governance tests passed**, with the two existing MCP ping deprecation
+warnings. The isolation file contributes **49** cases. Ruff lint/format and both
+catalog checks passed; catalog warnings remain 25 on the 28 entries and 800 on
+the synthetic 1,000. The Dockerfile now copies `capability_registry`, which the
+reference service image requires. No dependency manifest or lock changed.
+
+Ownership remains `project=agent-boundary`, `phase=2a`,
+`owner=agent-boundary-test`, `cleanup=after-phase2a-review`. Additional reference
+hosting and the isolated model account are in the dedicated test resource group
+`ab-isolation-2a-trusted-20261211`; gateway children, Sandbox networking and DNS
+resources are separately tagged/described test resources in the existing group.
+Do not delete the shared resource group, gateway, vault, replay store or original
+services. Restore the explicit platform-DNS NSG deny before unlinking DNS policy.
+Auto-suspend is not disposal: exact owned Sandbox instances and snapshots must
+be deleted when no longer needed. Full operational captures/configuration stay
+ignored and private; only sanitized findings are recorded here.
+
+The obsolete test grant on the original general ToolServer and test inference
+grant on the shared nano deployment were removed, with GET 404 verified for
+both exact recorded assignment IDs. The active test-alias/new-ToolServer grants
+and chat-only isolated-account grant remain. Pre-existing grants were not
+changed. The fresh sandbox and owned test hosting are retained only for the
+authorized Phase 2B continuation; this is not a shared persistent agent
+filesystem. A disposable memory snapshot still requires explicit deletion at
+the end of testing.
+
+## Initial attempt: historical stop, not the current topology
 
 Tested on 2026-12-11 in Sweden Central. An actual ACA Sandbox was available,
 created and exercised; no ordinary ACA Job was substituted.

@@ -113,12 +113,21 @@ def gateway_egress_policy(
     return policy
 
 
-def validate_isolation(sandbox: dict, expected_policy: dict) -> None:
-    """Check configuration readback only; live probes remain mandatory."""
+def validate_isolation(
+    sandbox: dict, expected_policy: dict, *, creation_request: dict | None = None
+) -> None:
+    """Check configuration evidence, never runtime isolation.
+
+    The preview Read model omits environment. Only the trusted controller's
+    successful fresh Create request can supply that missing configuration.
+    """
     for field in ("ports", "volumes", "connections", "credentialRefs"):
         if sandbox.get(field) != []:
             raise ValueError(f"Unexpected or unverified sandbox {field}")
-    if sandbox.get("environment") != {}:
+    environment = sandbox.get("environment", None)
+    if "environment" not in sandbox and creation_request is not None:
+        environment = creation_request.get("environment")
+    if environment != {}:
         raise ValueError("Unexpected or unverified sandbox environment")
     if sandbox.get("identitySettings") != [{"identity": "system", "lifecycle": "None"}]:
         raise ValueError("Sandbox workload must not receive managed identity tokens")
@@ -178,6 +187,68 @@ def validate_dns_probe(response: dict, hostname: str) -> None:
         or not result["error"]
     ):
         raise ValueError("DNS probe returned incomplete evidence")
+
+
+def validate_dns_policy(
+    *,
+    vnet_id: str,
+    gateway_names: list[str],
+    domain_lists: list[dict],
+    rules: list[dict],
+    link: dict,
+) -> None:
+    """Validate trusted ARM readbacks before removing an NSG platform-DNS deny.
+
+    This checks configuration, not resolver availability or runtime isolation.
+    """
+    properties = link.get("properties", {})
+    policy_id, separator, _ = link.get("id", "").rpartition("/virtualNetworkLinks/")
+    if (
+        not vnet_id
+        or not separator
+        or properties.get("provisioningState") != "Succeeded"
+        or properties.get("virtualNetwork", {}).get("id", "").lower() != vnet_id.lower()
+    ):
+        raise ValueError("DNS policy must be successfully linked to the sandbox VNet")
+    gateway_names = [name.removesuffix(".") for name in gateway_names]
+    if not gateway_names or any(
+        not re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+", name) for name in gateway_names
+    ):
+        raise ValueError("DNS allowlist requires exact gateway/CNAME hostnames")
+    lists = {row.get("id", "").lower(): row.get("properties", {}) for row in domain_lists}
+    actions = {}
+    if len(rules) != 2:
+        raise ValueError("Expected only the gateway allow and root block DNS rules")
+    for rule in rules:
+        props = rule.get("properties", {})
+        action = props.get("action", {}).get("actionType")
+        references = props.get("dnsResolverDomainLists", [])
+        if (
+            not rule.get("id", "").lower().startswith(policy_id.lower() + "/dnssecurityrules/")
+            or props.get("provisioningState") != "Succeeded"
+            or props.get("dnsSecurityRuleState") != "Enabled"
+            or props.get("managedDomainLists")
+            or action not in {"Allow", "Block"}
+            or action in actions
+            or len(references) != 1
+            or not isinstance(props.get("priority"), int)
+        ):
+            raise ValueError("Unexpected, disabled or unverified DNS rule")
+        domain_list = lists.get(references[0].get("id", "").lower(), {})
+        expected = set(gateway_names) if action == "Allow" else {"."}
+        if (
+            domain_list.get("provisioningState") != "Succeeded"
+            or domain_list.get("domainsUrl")
+            or {
+                name if name == "." else name.removesuffix(".")
+                for name in domain_list.get("domains", [])
+            }
+            != expected
+        ):
+            raise ValueError("DNS domains must exactly allow gateway names and block the root")
+        actions[action] = props["priority"]
+    if set(actions) != {"Allow", "Block"} or actions["Allow"] >= actions["Block"]:
+        raise ValueError("Gateway DNS allow must precede the catch-all root block")
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -266,6 +337,10 @@ def main():
     parser.add_argument("--resource-group", required=True)
     parser.add_argument("--group", required=True)
     parser.add_argument("--az-python")
+    parser.add_argument(
+        "--vnet-connection",
+        help="Existing dedicated VNet connection; does not provision or verify DNS policy",
+    )
     parser.add_argument("--output", type=Path, required=True, help="Private evidence output")
     parser.add_argument(
         "--create", action="store_true", help="Create, probe, then delete one deny-all test sandbox"
@@ -275,6 +350,10 @@ def main():
         help="Fresh, externally resolvable hostname in an operator-controlled test domain",
     )
     args = parser.parse_args()
+    if args.vnet_connection and (
+        not args.create or not re.fullmatch(r"[a-zA-Z0-9-]{1,63}", args.vnet_connection)
+    ):
+        parser.error("--vnet-connection requires --create and a canonical connection name")
     command = None
     control = None
     if args.create:
@@ -307,7 +386,11 @@ def main():
         if args.create:
             if existing["status"] != 200 or existing["body"] not in ([], {"value": []}):
                 raise ValueError("Creation requires an empty, readable dedicated test group")
-            created = plane.request("POST", "/sandboxes", sandbox_spec())
+            creation_request = sandbox_spec()
+            if args.vnet_connection:
+                creation_request["vnetConnectionName"] = args.vnet_connection
+            outcome["creation_request"] = creation_request
+            created = plane.request("POST", "/sandboxes", creation_request)
             records.append(created)
             if created["status"] != 201:
                 raise ValueError("Test sandbox creation failed")
@@ -319,7 +402,16 @@ def main():
             records.append(readback)
             if readback["status"] != 200:
                 raise ValueError("Cannot verify effective sandbox configuration")
-            validate_isolation(readback["body"], deny_egress_policy())
+            if readback["body"].get("id") != sandbox_id:
+                raise ValueError("Configuration readback belongs to a different sandbox")
+            if (
+                args.vnet_connection
+                and readback["body"].get("vnetConnectionName") != args.vnet_connection
+            ):
+                raise ValueError("Effective VNet connection differs from the creation request")
+            validate_isolation(
+                readback["body"], deny_egress_policy(), creation_request=creation_request
+            )
             probe = plane.request("POST", created_path + "/executeCommand", command)
             records.append(probe)
             validate_dns_probe(probe, args.dns_probe_hostname)

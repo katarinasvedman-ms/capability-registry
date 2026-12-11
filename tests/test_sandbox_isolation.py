@@ -16,11 +16,105 @@ from tools.sandbox_isolation import (
     gateway_egress_policy,
     main,
     sandbox_spec,
+    validate_dns_policy,
     validate_dns_probe,
     validate_isolation,
 )
 
 HOST = "synthetic.swedencentral-01.ai.gateway.azure.com"
+
+
+def dns_configuration():
+    policy_id = "/synthetic/providers/Microsoft.Network/dnsResolverPolicies/boundary"
+    vnet_id = "/synthetic/providers/Microsoft.Network/virtualNetworks/sandbox"
+    lists, rules = [], []
+    for action, priority, domains in [("Allow", 100, [HOST]), ("Block", 200, ["."])]:
+        list_id = "/synthetic/domainLists/" + action
+        lists.append(
+            {"id": list_id, "properties": {"domains": domains, "provisioningState": "Succeeded"}}
+        )
+        rules.append(
+            {
+                "id": policy_id + "/dnsSecurityRules/" + action,
+                "properties": {
+                    "action": {"actionType": action},
+                    "priority": priority,
+                    "dnsSecurityRuleState": "Enabled",
+                    "provisioningState": "Succeeded",
+                    "dnsResolverDomainLists": [{"id": list_id}],
+                },
+            }
+        )
+    return {
+        "vnet_id": vnet_id,
+        "gateway_names": [HOST],
+        "domain_lists": lists,
+        "rules": rules,
+        "link": {
+            "id": policy_id + "/virtualNetworkLinks/sandbox",
+            "properties": {
+                "virtualNetwork": {"id": vnet_id},
+                "provisioningState": "Succeeded",
+            },
+        },
+    }
+
+
+def test_controlled_dns_requires_exact_gateway_and_explicit_cname_allowlist():
+    config = dns_configuration()
+    validate_dns_policy(**config)
+    cname = "synthetic.apps.swedencentral.adcapps.io"
+    config["domain_lists"][0]["properties"]["domains"].append(cname)
+    with pytest.raises(ValueError, match="exactly"):
+        validate_dns_policy(**config)
+    config["gateway_names"].append(cname)
+    validate_dns_policy(**config)
+    config["domain_lists"][0]["properties"]["domains"] = [HOST + ".", cname + "."]
+    validate_dns_policy(**config)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "wrong-vnet",
+        "pending-link",
+        "wrong-policy",
+        "disabled",
+        "wide-domain",
+        "no-root-block",
+        "missing-list",
+        "pending-list",
+        "remote-list",
+        "reversed-priority",
+        "extra-rule",
+    ],
+)
+def test_dns_boundary_rejects_unlinked_incomplete_or_widened_policy(change):
+    config = dns_configuration()
+    if change == "wrong-vnet":
+        config["link"]["properties"]["virtualNetwork"]["id"] += "-other"
+    elif change == "pending-link":
+        config["link"]["properties"]["provisioningState"] = "Updating"
+    elif change == "wrong-policy":
+        config["rules"][0]["id"] = "/another/dnsSecurityRules/Allow"
+    elif change == "disabled":
+        config["rules"][1]["properties"]["dnsSecurityRuleState"] = "Disabled"
+    elif change == "wide-domain":
+        config["domain_lists"][0]["properties"]["domains"].append("azure.com")
+    elif change == "no-root-block":
+        config["domain_lists"][1]["properties"]["domains"] = ["example.com"]
+    elif change == "missing-list":
+        config["domain_lists"].pop()
+    elif change == "pending-list":
+        config["domain_lists"][1]["properties"]["provisioningState"] = "Updating"
+    elif change == "remote-list":
+        config["domain_lists"][0]["properties"]["domainsUrl"] = "https://untrusted.example/domains"
+    elif change == "reversed-priority":
+        config["rules"][0]["properties"]["priority"] = 300
+    elif change == "extra-rule":
+        config["rules"].append(copy.deepcopy(config["rules"][0]))
+    with pytest.raises(ValueError):
+        validate_dns_policy(**config)
 
 
 def policy():
@@ -71,6 +165,21 @@ def test_environment_cannot_smuggle_workload_credentials():
     sandbox["environment"] = {"AZURE_CLIENT_SECRET": "synthetic-not-a-secret"}
     with pytest.raises(ValueError, match="environment"):
         validate_isolation(sandbox, deny_egress_policy())
+
+
+def test_preview_read_model_requires_trusted_fresh_creation_evidence():
+    request = sandbox_spec()
+    readback = copy.deepcopy(request)
+    del readback["environment"]
+    with pytest.raises(ValueError, match="environment"):
+        validate_isolation(readback, deny_egress_policy())
+    validate_isolation(readback, deny_egress_policy(), creation_request=request)
+    request["environment"] = {"AZURE_CLIENT_SECRET": "synthetic-not-a-secret"}
+    with pytest.raises(ValueError, match="environment"):
+        validate_isolation(readback, deny_egress_policy(), creation_request=request)
+    readback["environment"] = request["environment"]
+    with pytest.raises(ValueError, match="environment"):
+        validate_isolation(readback, deny_egress_policy(), creation_request=sandbox_spec())
 
 
 @pytest.mark.parametrize("lifecycle", ["Main", "All", None])
@@ -179,8 +288,9 @@ def test_missing_or_malformed_dns_output_is_not_a_pass(stdout):
         )
 
 
+@pytest.mark.parametrize("environment_returned", [True, False])
 def test_cli_persists_bypass_evidence_and_disposes_only_its_new_sandbox(
-    monkeypatch, tmp_path, capsys
+    monkeypatch, tmp_path, capsys, environment_returned
 ):
     calls = []
     hostname = "nonce.probe.example.com"
@@ -193,10 +303,15 @@ def test_cli_persists_bypass_evidence_and_disposes_only_its_new_sandbox(
         def request(self, method, path, content=None):
             calls.append((method, path))
             if method == "POST" and path == "/sandboxes":
+                assert content["vnetConnectionName"] == "controlled"
                 body = {"id": "new-diagnostic-sandbox"}
                 status = 201
             elif method == "GET" and path.endswith("new-diagnostic-sandbox"):
                 body = sandbox_spec()
+                body["id"] = "new-diagnostic-sandbox"
+                body["vnetConnectionName"] = "controlled"
+                if not environment_returned:
+                    del body["environment"]
                 status = 200
             elif path.endswith("/executeCommand"):
                 body = {
@@ -233,6 +348,8 @@ def test_cli_persists_bypass_evidence_and_disposes_only_its_new_sandbox(
             "--output",
             str(output),
             "--create",
+            "--vnet-connection",
+            "controlled",
             "--dns-probe-hostname",
             hostname,
         ],
@@ -244,6 +361,66 @@ def test_cli_persists_bypass_evidence_and_disposes_only_its_new_sandbox(
     assert evidence["records"][-2]["body"]["exitCode"] == 0
     assert calls[-1] == ("DELETE", "/sandboxes/new-diagnostic-sandbox")
     assert capsys.readouterr().err == ""
+
+
+@pytest.mark.parametrize(
+    "change,error",
+    [
+        ({"id": "another-sandbox"}, "different sandbox"),
+        ({"vnetConnectionName": "uncontrolled"}, "VNet connection differs"),
+    ],
+)
+def test_cli_rejects_mismatched_fresh_guest_or_vnet(monkeypatch, tmp_path, change, error):
+    class Plane:
+        def __init__(self, *_):
+            pass
+
+        def request(self, method, path, content=None):
+            if method == "POST" and path == "/sandboxes":
+                body = {"id": "fresh"}
+            elif method == "GET" and path == "/sandboxes/fresh":
+                body = {
+                    **sandbox_spec(),
+                    "id": "fresh",
+                    "vnetConnectionName": "controlled",
+                    **change,
+                }
+            else:
+                assert not path.endswith("/executeCommand")
+                body = {"value": []}
+            return {"status": 201 if method == "POST" else 200, "body": body}
+
+    monkeypatch.setattr("tools.sandbox_isolation.SandboxPlane", Plane)
+    monkeypatch.setattr(
+        socket,
+        "getaddrinfo",
+        lambda *_: [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))],
+    )
+    output = tmp_path / "evidence.json"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "sandbox_isolation",
+            "--endpoint",
+            "https://management.example.azuredevcompute.io",
+            "--subscription",
+            "synthetic",
+            "--resource-group",
+            "synthetic",
+            "--group",
+            "synthetic",
+            "--output",
+            str(output),
+            "--create",
+            "--vnet-connection",
+            "controlled",
+            "--dns-probe-hostname",
+            "nonce.probe.example.com",
+        ],
+    )
+    assert main() == 1
+    assert error in json.loads(output.read_text())["error"]
 
 
 def test_authenticated_controller_does_not_follow_redirects():

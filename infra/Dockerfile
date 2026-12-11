@@ -1,6 +1,7 @@
 FROM python:3.13-slim
 WORKDIR /app
 COPY pyproject.toml requirements-maf.lock ./
+COPY capability_registry capability_registry
 COPY adapters adapters
 COPY selection selection
 COPY tools tools
