@@ -19,7 +19,7 @@ The registry answers three separate questions:
 | `contracts` | JSON Schema for the common capability contract |
 | `catalog` | Migrated contract fixtures, scoped synthetic catalog, reference examples and bindings |
 | `selection` | Policy-first static selection, BM25 and optional model selection |
-| `adapters` | Shared registry/transport, Copilot SDK skill provider and MAF invocation |
+| `adapters` | Shared registry/transport, Copilot SDK skill provider, MAF invocation and Freehand shell bridge |
 | `governance` | Approval policy, signed leases, execution assertions and replay protection |
 | `consumer` | Reference MAF consumer and deterministic demonstration endpoints |
 | `gateway` | Reference gateway and Azure AI Gateway verifier integration |
@@ -90,6 +90,14 @@ Read [architecture](docs/governance-design.md), [the contract](docs/contract.md)
 and [integration notes](docs/toolbox-conventions.md) before connecting real
 systems. `examples/runtime.example.json` documents the reference applications'
 configuration shape using placeholders.
+
+## Freehand reference
+
+The [pinned Freehand reference](docs/changes/03-freehand-reference.md) keeps the
+official runtime's native shell and context/cost meter. Its thin adapter reuses
+the registry and lease verifier; authorization and network isolation remain
+outside the agent. `tools.prepare_freehand` builds a credential-free local
+bundle, not a cloud deployment.
 
 ## Scope and limitations
 

@@ -1,0 +1,93 @@
+import json
+import subprocess
+import tarfile
+from pathlib import Path
+
+import pytest
+
+from tools import prepare_freehand
+
+
+def source_fixture(tmp_path, monkeypatch, *, dirty=False, revision=None):
+    pin = json.loads(prepare_freehand.PIN.read_text())
+    paths = ["src/freehand/runtime/agent.py", pin["prompt"], "LICENSE", "THIRD_PARTY_NOTICES.md"]
+    for name in paths:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("unchanged synthetic " + name)
+
+    def git(args, **kwargs):
+        command = args[3]
+        if command == "rev-parse":
+            return revision or pin["commit"]
+        if command == "status":
+            return " M src/freehand/runtime/agent.py" if dirty else ""
+        if command == "ls-tree":
+            return "src/freehand/runtime/agent.py\n"
+        raise AssertionError(args)
+
+    monkeypatch.setattr(subprocess, "check_output", git)
+    return pin
+
+
+def configs():
+    host = "synthetic.swedencentral-01.ai.gateway.azure.com"
+    return (
+        {
+            "auth": "none",
+            "provider": "openai-chat",
+            "api_key_env": None,
+            "api_base": "https://" + host + "/default/models/openai/v1",
+        },
+        {
+            "gateway_url": "https://" + host + "/default/toolservers/general/mcp",
+            "catalog": [],
+            "bindings": {},
+            "wire_names": {},
+        },
+    )
+
+
+def test_pinned_bundle_keeps_native_prompt_and_runtime_unchanged(tmp_path, monkeypatch):
+    pin = source_fixture(tmp_path, monkeypatch)
+    runtime, adapter = configs()
+    output = tmp_path / "bundle.tar.gz"
+    prepare_freehand.build_bundle(tmp_path, runtime, adapter, "Synthetic goal", output)
+    with tarfile.open(output) as archive:
+        assert (
+            archive.extractfile("session/prompt.md").read()
+            == (tmp_path / pin["prompt"]).read_bytes()
+        )
+        assert (
+            archive.extractfile("freehand/runtime/agent.py").read()
+            == (tmp_path / "src/freehand/runtime/agent.py").read_bytes()
+        )
+        assert "freehand/LICENSE" in archive.getnames()
+        assert not any(Path(name).name == "auth.json" for name in archive.getnames())
+
+
+@pytest.mark.parametrize("dirty,revision", [(True, None), (False, "different-revision")])
+def test_unpinned_or_modified_upstream_is_not_adopted(tmp_path, monkeypatch, dirty, revision):
+    source_fixture(tmp_path, monkeypatch, dirty=dirty, revision=revision)
+    runtime, adapter = configs()
+    with pytest.raises(ValueError, match="unchanged checkout"):
+        prepare_freehand.build_bundle(tmp_path, runtime, adapter, "", tmp_path / "bundle.tar.gz")
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"auth": "api_key"},
+        {"api_key_env": "MODEL_KEY"},
+        {"api_base": "https://untrusted.example/v1"},
+    ],
+)
+def test_bundle_cannot_install_reusable_model_auth_or_alternate_model_route(
+    tmp_path, monkeypatch, change
+):
+    source_fixture(tmp_path, monkeypatch)
+    runtime, adapter = configs()
+    with pytest.raises(ValueError, match="credential-free"):
+        prepare_freehand.build_bundle(
+            tmp_path, {**runtime, **change}, adapter, "", tmp_path / "bundle.tar.gz"
+        )

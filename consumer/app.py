@@ -312,7 +312,14 @@ async def leases(request: Request):
         if request.url.path == "/provider/leases"
         else runtime.bindings
     )
-    middleware = LeaseMiddleware(runtime.policy, signer, runtime.entries, bindings, audit.append)
+    middleware = LeaseMiddleware(
+        runtime.policy,
+        signer,
+        runtime.entries,
+        bindings,
+        audit.append,
+        require_lease=request.url.path == "/provider/leases",
+    )
     captured = {}
     context = FunctionInvocationContext(
         function=type(
@@ -412,6 +419,7 @@ async def run_fixture(runtime, message, call, signer, authorization, *, profile=
                     bindings,
                     audit.append,
                     carriage=carriage,
+                    require_lease=profile,
                 )
             ]
             agent = Agent(

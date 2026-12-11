@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/microsoft/FreeHand",
+  "commit": "67a968330f376e5b3791e2778caf27cd908c5781",
+  "version": "0.1.5",
+  "license": "MIT",
+  "entrypoint": "src/freehand/runtime/agent.py",
+  "prompt": "src/freehand/prompt.md",
+  "python": {
+    "version": "3.13.18",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261210/cpython-3.13.18%2B20261210-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "aa6943f5b800bd64ce831288bfed16c8b3ceed5a7496184b917f85fc89cfa7a9"
+  }
+}

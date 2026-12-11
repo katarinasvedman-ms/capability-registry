@@ -18,12 +18,15 @@ def lease_headers(_runtime_kwargs):
 
 
 class LeaseMiddleware(FunctionMiddleware):
-    def __init__(self, evaluator, signer, entries, bindings, audit, *, carriage="header"):
+    def __init__(
+        self, evaluator, signer, entries, bindings, audit, *, carriage="header", require_lease=False
+    ):
         if carriage not in {"header", "reserved"}:
             raise ValueError("Unknown lease carriage")
         self.evaluator, self.signer = evaluator, signer
         self.entries, self.bindings, self.audit = entries, bindings, audit
         self.argument = "capability_lease" if carriage == "header" else "_capability_lease"
+        self.require_lease = require_lease
 
     async def process(self, context, call_next):
         trusted = context.kwargs.get("lease_context")
@@ -35,6 +38,7 @@ class LeaseMiddleware(FunctionMiddleware):
         )
         policy_started = time.perf_counter()
         decision = self.evaluator.evaluate(call)
+        lease_required = decision.lease_required or self.require_lease
         policy_ms = (time.perf_counter() - policy_started) * 1000
         record = {
             "lease_id": None,
@@ -59,7 +63,7 @@ class LeaseMiddleware(FunctionMiddleware):
                 raise LeaseError("Approval belongs to a different capability or inputs")
             if decision.action != "allow":
                 raise MiddlewareFailure(decision.reason)
-            if decision.lease_required:
+            if lease_required:
                 token, claims = await issue(
                     call, self.bindings[capability_id], self.signer, timings=record
                 )
@@ -75,7 +79,7 @@ class LeaseMiddleware(FunctionMiddleware):
             dispatch_started = time.perf_counter()
             await call_next()
             record["dispatch_ms"] = (time.perf_counter() - dispatch_started) * 1000
-            if decision.lease_required and (
+            if lease_required and (
                 input_hash(dict(context.arguments), call.entry["inputs"]) != record["inputs_hash"]
             ):
                 raise LeaseError("Arguments changed after authorization")

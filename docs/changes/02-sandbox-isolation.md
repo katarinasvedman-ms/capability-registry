@@ -188,10 +188,26 @@ The obsolete test grant on the original general ToolServer and test inference
 grant on the shared nano deployment were removed, with GET 404 verified for
 both exact recorded assignment IDs. The active test-alias/new-ToolServer grants
 and chat-only isolated-account grant remain. Pre-existing grants were not
-changed. The fresh sandbox and owned test hosting are retained only for the
-authorized Phase 2B continuation; this is not a shared persistent agent
-filesystem. A disposable memory snapshot still requires explicit deletion at
-the end of testing.
+changed. At Phase 2A completion, the fresh sandbox and owned test hosting were
+retained only for the authorized Phase 2B continuation, not as a shared
+persistent agent filesystem.
+
+### Phase 2B continuation and disposal
+
+The [pinned Freehand reference](03-freehand-reference.md) subsequently passed
+native discovery, signed read, exactly-one leased write and a source-verified
+missing-lease denial. Live MAF read/write conformance, the six-case lease matrix
+and 47 root boundary probes passed after the profile-read compatibility fix.
+The fresh matrix retained the original 60s lease lifetime and recorded exactly
+one matching accepted backend event.
+
+After restoring the three owned reference clones to minimum replicas 0 and
+isolated model capacity to 10, both approved routes again returned 200 from the
+Sandbox. The exact guest was then deleted: GET 404, zero remaining Sandboxes
+and zero named snapshots. Tagged test infrastructure remains for review;
+shared infrastructure, identities, immutable key and replay controls remain
+intact. The Phase 2B report records retained ownership, cleanup order, measured
+usage and preview limitations. No A/B/C evaluation was started.
 
 ## Initial attempt: historical stop, not the current topology
 

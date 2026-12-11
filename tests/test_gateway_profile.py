@@ -23,6 +23,7 @@ from tests.test_governance_gateway import boundary as boundary  # noqa: E402, F4
     [
         ("operations.create-ticket.write", {"title": "Original"}, {"title": "Changed"}),
         ("operations.deploy-release.write", {"release": "v1.2.3"}, {"release": "v9.9.9"}),
+        ("operations.build-status.read", {"build_id": "BUILD-1"}, {"build_id": "BUILD-2"}),
     ],
 )
 async def test_profile_binds_lease_subject_not_transport_and_rejects_replay(
@@ -88,10 +89,18 @@ async def test_profile_binds_lease_subject_not_transport_and_rejects_replay(
         await original_client.aclose()
 
 
-async def test_mock_requires_distinct_execution_assertion_not_gateway_identity_or_lease(boundary):
+@pytest.mark.parametrize(
+    "capability,inputs",
+    [
+        ("operations.create-ticket.write", {"title": "Original"}),
+        ("operations.build-status.read", {"build_id": "BUILD-1"}),
+    ],
+)
+async def test_mock_requires_distinct_execution_assertion_not_gateway_identity_or_lease(
+    boundary, capability, inputs
+):
     runtime = boundary.runtime
-    capability = "operations.create-ticket.write"
-    call = runtime.call(capability, {"title": "Original"}, "release", "task", "synthetic")
+    call = runtime.call(capability, inputs, "release", "task", "synthetic")
     lease, claims = await issue(
         call, profile_binding(runtime.bindings, capability), boundary.signer
     )
@@ -127,7 +136,7 @@ async def test_mock_requires_distinct_execution_assertion_not_gateway_identity_o
                     "id": 1,
                     "method": "tools/call",
                     "params": {
-                        "name": "operations_create-ticket_write",
+                        "name": runtime.entries[capability]["invocation"]["tool"],
                         "arguments": call.inputs,
                         "_meta": {
                             "capability-registry/context": {
@@ -140,3 +149,27 @@ async def test_mock_requires_distinct_execution_assertion_not_gateway_identity_o
             )
             assert response.status_code == 403
     assert not any(e["accepted"] for e in boundary.mock.events)
+
+
+async def test_profile_issuer_signs_allowed_read_without_weakening_caller_policy(
+    boundary, monkeypatch
+):
+    runtime = boundary.runtime
+    consumer.app.state.runtime = runtime
+    monkeypatch.setattr(consumer, "KeyVaultSigner", lambda *_: boundary.signer)
+    request = {
+        "capability_id": "operations.build-status.read",
+        "arguments": {"build_id": "BUILD-1"},
+        "task_id": "read-task",
+    }
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=consumer.app), base_url="http://consumer"
+    ) as client:
+        headers = {"Authorization": "Bearer " + boundary.access("release")}
+        direct = await client.post("/leases", headers=headers, json=request)
+        assert direct.status_code == 200 and direct.json()["lease"] is None
+        profile = await client.post("/provider/leases", headers=headers, json=request)
+        assert profile.status_code == 200 and profile.json()["lease"]
+        runtime.config["callers"]["release"]["scopes"] = []
+        denied = await client.post("/provider/leases", headers=headers, json=request)
+        assert denied.status_code == 403
