@@ -6,6 +6,10 @@ consequential actions. The agent decides how; the boundary decides what it may
 touch. Domain owners define the rules; the platform team provides and enforces
 the boundary.
 
+Independent security verification lives in
+[agent-boundary-conformance](https://github.com/katarinasvedman-ms/agent-boundary-conformance).
+See its README for how repository separation is (and is not) enforced in this reference setup.
+
 ## Three separate responsibilities
 
 These are the design boundaries. The [status and evidence](#status-and-evidence)
