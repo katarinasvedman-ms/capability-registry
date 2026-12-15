@@ -8,7 +8,7 @@
   "remoteUser": "vscode",
   "updateRemoteUserUID": false,
   "userEnvProbe": "none",
-  "workspaceMount": "source=agent-boundary-${devcontainerId},target=/workspaces/capability-registry,type=volume",
+  "workspaceMount": "source=capability-registry-agent-ws,target=/workspaces/capability-registry,type=volume",
   "workspaceFolder": "/workspaces/capability-registry",
   "mounts": [],
   "forwardPorts": [],

@@ -64,13 +64,23 @@ agent sockets.
 3. Use only container terminals for the coding agent. Do not add a Docker
    socket, host home directory or credential-directory mount.
 
-The workspace mount is a Docker **named volume**, not a host bind mount. The
-host clone supplies configuration only; `onCreateCommand` takes ownership of
-the workspace volume and clones the remote `agent-boundary` into it, using
-`gh` only if authentication is needed. It never copies host checkout contents.
-Consequently unpushed host changes and ignored files are **not** imported.
-Rebuilds reuse that workspace without resetting its work. A separate fresh host
-clone gets a separate `${devcontainerId}`-based volume.
+The workspace mount is the Docker **named volume**
+`capability-registry-agent-ws`, mounted at `/workspaces/capability-registry`,
+not a host bind mount. A fixed, valid name keeps **Reopen in Container** working:
+`${devcontainerId}` is not substituted in `workspaceMount`. The host clone
+supplies configuration only; `onCreateCommand` takes ownership of the workspace
+volume and, when `.git` is absent, clones the remote `agent-boundary` into it,
+using `gh` only if authentication is needed. This populates a new, empty volume
+before `postCreateCommand` installs dependencies. It never copies host checkout
+contents. Consequently unpushed host changes and ignored files are **not**
+imported.
+
+Rebuilds reuse that workspace without resetting its work. Fresh host clones
+using this configuration share the same volume on the same Docker daemon;
+they do **not** create separate workspaces. Use it for only one agent checkout
+at a time. For a separate workspace, choose a different fixed, valid volume
+name in `workspaceMount` before reopening. Start with a new volume, not one
+previously used by another checkout or credential context.
 
 There are no configured extra mounts or forwarded ports. Do not attach this
 volume to other containers or reuse a previously credential-contaminated
