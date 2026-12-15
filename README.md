@@ -72,6 +72,10 @@ Use separate Foundry projects for different trust tiers.
 exercises scoped sibling families. Reference applications default to the
 separate fictional `catalog/examples.json` and `catalog/example-bindings.json`.
 Configure explicit `catalog_path` and `bindings_path` values for your deployment.
+Committed binding endpoints and project tiers are placeholders. Keep real
+deployment files outside source control, for example in the ignored
+`.artifacts\deployment` directory, and supply their paths explicitly; see
+[deployment configuration](docs/setup.md#configure-your-own-deployment).
 
 Neither `example` nor retained `testbed` reviews are **production approval**;
 readiness validation rejects both. The reference consumer's `approved` flag

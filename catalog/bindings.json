@@ -1,6 +1,6 @@
 {
   "platform.architecture-analysis.read|global|1.0.0": {
-    "project_endpoint": "https://factory-skills-resource.services.ai.azure.com/api/projects/factory-skills",
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
     "toolbox": "factory-skills",
     "version": "1",
     "risk_tier": "general",
@@ -8,7 +8,7 @@
     "skill_name": "architecture-analysis"
   },
   "platform.implementation-planning.read|global|1.0.0": {
-    "project_endpoint": "https://factory-skills-resource.services.ai.azure.com/api/projects/factory-skills",
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
     "toolbox": "factory-skills",
     "version": "1",
     "risk_tier": "general",
@@ -16,7 +16,7 @@
     "skill_name": "implementation-planning"
   },
   "platform.code-review.read|global|1.0.0": {
-    "project_endpoint": "https://factory-skills-resource.services.ai.azure.com/api/projects/factory-skills",
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
     "toolbox": "factory-skills",
     "version": "1",
     "risk_tier": "general",
@@ -24,7 +24,7 @@
     "skill_name": "code-review"
   },
   "platform.test-strategy.read|global|1.0.0": {
-    "project_endpoint": "https://factory-skills-resource.services.ai.azure.com/api/projects/factory-skills",
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
     "toolbox": "factory-skills",
     "version": "1",
     "risk_tier": "general",
@@ -32,7 +32,7 @@
     "skill_name": "test-strategy"
   },
   "platform.legacy-code-analysis.read|global|1.0.0": {
-    "project_endpoint": "https://factory-skills-resource.services.ai.azure.com/api/projects/factory-skills",
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
     "toolbox": "factory-skills",
     "version": "1",
     "risk_tier": "general",
@@ -40,7 +40,7 @@
     "skill_name": "legacy-code-analysis"
   },
   "platform.dotnet-development.read|global|1.0.3": {
-    "project_endpoint": "https://factory-skills-resource.services.ai.azure.com/api/projects/factory-skills",
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
     "toolbox": "factory-skills",
     "version": "1",
     "risk_tier": "general",
@@ -48,7 +48,7 @@
     "skill_name": "dotnet-development"
   },
   "platform.java-development.read|global|1.0.0": {
-    "project_endpoint": "https://factory-skills-resource.services.ai.azure.com/api/projects/factory-skills",
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
     "toolbox": "factory-skills",
     "version": "1",
     "risk_tier": "general",
@@ -56,7 +56,7 @@
     "skill_name": "java-development"
   },
   "platform.python-development.read|global|1.0.0": {
-    "project_endpoint": "https://factory-skills-resource.services.ai.azure.com/api/projects/factory-skills",
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
     "toolbox": "factory-skills",
     "version": "1",
     "risk_tier": "general",
@@ -64,7 +64,7 @@
     "skill_name": "python-development"
   },
   "platform.api-development.read|global|1.0.0": {
-    "project_endpoint": "https://factory-skills-resource.services.ai.azure.com/api/projects/factory-skills",
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
     "toolbox": "factory-skills",
     "version": "1",
     "risk_tier": "general",
@@ -72,7 +72,7 @@
     "skill_name": "api-development"
   },
   "platform.database-changes.read|global|1.0.0": {
-    "project_endpoint": "https://factory-skills-resource.services.ai.azure.com/api/projects/factory-skills",
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
     "toolbox": "factory-skills",
     "version": "1",
     "risk_tier": "general",
@@ -80,28 +80,28 @@
     "skill_name": "database-changes"
   },
   "release.build-status.read|global|1.0.0": {
-    "project_endpoint": "https://factory-skills-resource.services.ai.azure.com/api/projects/factory-skills",
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
     "toolbox": "factory-skills",
     "version": "3",
     "risk_tier": "general",
     "tool_name": "capability-registry-mock-f3e5ad02___get_build_status"
   },
   "release.create-ticket.write|global|1.0.0": {
-    "project_endpoint": "https://factory-skills-resource.services.ai.azure.com/api/projects/factory-skills",
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
     "toolbox": "factory-skills",
     "version": "3",
     "risk_tier": "general",
     "tool_name": "capability-registry-mock-f3e5ad02___create_ticket"
   },
   "release.deploy-release.write|global|1.0.0": {
-    "project_endpoint": "https://factory-skills-resource.services.ai.azure.com/api/projects/factory-skills-privileged",
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/privileged",
     "toolbox": "capability-registry-privileged",
     "version": "1",
     "risk_tier": "privileged",
     "tool_name": "capability-registry-mock-f3e5ad02___deploy_release"
   },
   "operations.hardware.write|global|1.0": {
-    "project_endpoint": "https://factory-skills-resource.services.ai.azure.com/api/projects/factory-skills",
+    "project_endpoint": "https://example.services.ai.azure.com/api/projects/general",
     "toolbox": "factory-skills",
     "version": "3",
     "risk_tier": "general",

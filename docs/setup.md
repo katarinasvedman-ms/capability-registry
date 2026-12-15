@@ -37,10 +37,12 @@ There is no automatic cloud provisioning command. Supply your own Foundry
 projects and pinned Toolbox versions, Entra applications/managed identities,
 Key Vault signing key, Azure Table replay ledger and application hosting.
 
-1. Replace the reference runtime defaults `catalog/examples.json`,
-   `catalog/example-bindings.json` and
-   `catalog/project-tiers.json`, or supply explicit paths. Do not deploy the
-   placeholder bindings.
+1. Keep committed catalogs, bindings and project tiers as reusable examples.
+   Store deployment-specific copies outside source control, for example
+   `.artifacts\deployment\bindings.json` and
+   `.artifacts\deployment\project-tiers.json` (both ignored by Git).
+   Supply explicit paths rather than changing the tracked defaults. Do not
+   deploy the placeholder bindings.
 2. Assign actual owners and reviewers. Obtain real reviews and set
    `approval_scope` to `production` only when those reviews are complete.
 3. Configure the reference services using the shape in
@@ -58,6 +60,19 @@ The service entry point is:
 
 It listens on port 8088. Readiness is available at `/readiness`; readiness
 does not validate your deployment's authorization or network boundaries.
+
+For reference services, set the existing `catalog_path` and `bindings_path`
+fields in private `GOV_CONFIG` to your matching catalog and binding files.
+Local files are never loaded implicitly. To check a private binding/tier pair
+against the retained catalog without contacting Azure:
+
+```powershell
+.\.venv\Scripts\python.exe -m tools.validate_catalog --offline --catalog catalog\catalog.json --bindings .artifacts\deployment\bindings.json --project-tiers .artifacts\deployment\project-tiers.json
+```
+
+Changing an endpoint does not change numeric Toolbox/member version pins or
+pinned tool/skill names. Preserve those unless deliberately promoting a
+different deployment; the project must still match its declared trust tier.
 
 Validate a configured catalog without contacting Azure:
 
