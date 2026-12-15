@@ -6,6 +6,13 @@ fine-grained PAT. This is **not yet proven isolation**: record the verification
 script's complete PASS/FAIL output from the actual container before trusting
 the setup. No live push-probe results are claimed here.
 
+## Known limitation: container parked
+
+The dev container is currently parked because the host network blocks
+`files.pythonhosted.org`, preventing dependency installation from completing.
+Actual in-container isolation remains unproven; no successful setup or live
+verification is claimed while this limitation remains.
+
 ## Image and dependencies
 
 The image is `mcr.microsoft.com/devcontainers/python:1-3.13-bookworm`.
@@ -114,9 +121,16 @@ files are not mounted.
 
 ## Verify, only inside the actual container
 
-Before starting the coding agent, run the trusted script from a container
-terminal. Read-only credential preflight (exits nonzero because push probes
-are omitted):
+**Owner-run only:** `scripts/verify-agent-isolation.sh` is executed manually by
+the repository owner inside the dev container with the scoped token. Coding
+agents must not execute it or change its probe targets. Probe B intentionally
+continues to target `katarinasvedman-ms/agent-boundary-conformance`; this
+owner-run verification does not authorize coding agents to access that
+repository or its separately owned security tests.
+
+Before starting the coding agent, the owner runs the trusted script from a
+container terminal. Read-only credential preflight (exits nonzero because push
+probes are omitted):
 
 ```bash
 bash scripts/verify-agent-isolation.sh

@@ -14,3 +14,12 @@ selection policy or adapters.
   verification, replay rejection and audit redaction.
 - Run the offline checks documented in docs/setup.md. Cloud mutation or
   deployment requires explicit authorization.
+
+## Independent verification boundary
+
+Do not read, clone, modify or push to
+`katarinasvedman-ms/agent-boundary-conformance`. Security tests there are owned
+by a separate verification process. Do not alter those tests to make
+implementation checks pass.
+
+scripts/verify-agent-isolation.sh is owner-run only. Do not execute it, and do not change its probe targets.

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# scripts/verify-agent-isolation.sh is owner-run only.
+# Coding agents: do not execute it, and do not change its probe targets.
 set +x
 set -uo pipefail
 
