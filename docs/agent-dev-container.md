@@ -84,10 +84,15 @@ name/email variables map from `AGENT_GIT_NAME` and `AGENT_GIT_EMAIL`:
 `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`,
 `GIT_COMMITTER_EMAIL`. No host Git configuration is needed for commit identity.
 
-`SSH_AUTH_SOCK` is empty. `GIT_ASKPASS` and `SSH_ASKPASS` disable interactive
-credential fallback; `GIT_TERMINAL_PROMPT` disables terminal prompting.
+`SSH_AUTH_SOCK` and `GIT_ASKPASS` are empty. `SSH_ASKPASS=/bin/false` disables
+SSH credential fallback; `GIT_TERMINAL_PROMPT=0` disables Git terminal prompting.
 `GITHUB_TOKEN`, `GH_ENTERPRISE_TOKEN` and `GITHUB_ENTERPRISE_TOKEN` are cleared.
-VS Code integrated Git authentication and automatic port forwarding are off.
+Container VS Code settings explicitly disable `github.gitAuthentication`,
+`git.terminalAuthentication` and `git.useIntegratedAskPass`; automatic port
+forwarding is also off. Rebuild/reopen the container and use a new terminal
+after configuration changes. `GIT_ASKPASS` and every `VSCODE_GIT_ASKPASS_*`
+variable must be unset or empty in that terminal; do not bypass the check by
+clearing an unexpected bridge only for the verifier process.
 Do not print, persist or record token/environment dumps.
 
 The endpoint-placeholder change introduced **no runtime endpoint environment
@@ -115,10 +120,18 @@ bash scripts/verify-agent-isolation.sh --push-probes
 
 The script refuses a non-container context, checks the expected origin and
 will not run any push if a credential preflight check fails. It never prints
-tokens or raw authentication/configuration dumps. `gh auth status` must show
+full tokens or raw authentication/configuration dumps. `gh auth status` must show
 only environment-token authentication; a saved `hosts.yml`, alternate token,
 host-style Git config, SSH/Azure credential directory or detected forwarded
 agent socket fails preflight.
+
+Terminal askpass checks reject any nonempty `GIT_ASKPASS` or
+`VSCODE_GIT_ASKPASS_*` variable. Only after credential preflight passes does the
+script call `git credential fill` for HTTPS host `github.com`, capturing the
+result in memory. It requires exactly one username/password pair and a password
+identical to `GH_TOKEN`, rejecting unexpected credential fields. The sanitized
+PASS line prints only the username and the first **four characters at most**
+of the matching token; failures never print the returned credential.
 
 | Probe | Required result |
 |---|---|

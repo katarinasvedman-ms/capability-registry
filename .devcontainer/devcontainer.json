@@ -22,7 +22,7 @@
     "GIT_AUTHOR_EMAIL": "${localEnv:AGENT_GIT_EMAIL}",
     "GIT_COMMITTER_NAME": "${localEnv:AGENT_GIT_NAME}",
     "GIT_COMMITTER_EMAIL": "${localEnv:AGENT_GIT_EMAIL}",
-    "GIT_ASKPASS": "/bin/false",
+    "GIT_ASKPASS": "",
     "SSH_ASKPASS": "/bin/false",
     "GIT_TERMINAL_PROMPT": "0",
     "GITHUB_TOKEN": "",

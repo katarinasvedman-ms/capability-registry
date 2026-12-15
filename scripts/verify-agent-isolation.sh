@@ -169,6 +169,42 @@ else
     fail "4: missing fine-grained GH_TOKEN, alternate credentials, persisted gh login or unexpected auth status"
 fi
 
+check_terminal_askpass() {
+    local name
+    for name in GIT_ASKPASS ${!VSCODE_GIT_ASKPASS_@}; do
+        [[ -z "${!name:-}" ]] || return 1
+    done
+}
+if check_terminal_askpass; then
+    pass "4a: GIT_ASKPASS and all VSCODE_GIT_ASKPASS_* variables are unset or empty"
+else
+    fail "4a: terminal contains a Git or VS Code askpass credential bridge"
+fi
+
+check_git_credential() {
+    local credential line username="" password="" username_count=0 password_count=0
+    [[ -n "${GH_TOKEN:-}" ]] || return 1
+    credential=$(printf 'protocol=https\nhost=github.com\n\n' \
+        | GIT_TERMINAL_PROMPT=0 timeout 30s git -C "$root" credential fill 2>/dev/null) || return 1
+    while IFS= read -r line; do
+        case "$line" in
+            protocol=https|host=github.com|'') ;;
+            username=*) username=${line#username=}; username_count=$((username_count + 1)) ;;
+            password=*) password=${line#password=}; password_count=$((password_count + 1)) ;;
+            *) return 1 ;;
+        esac
+    done <<< "$credential"
+    [[ "$username_count" -eq 1 && "$password_count" -eq 1 \
+        && "$username" =~ ^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}$ \
+        && "$password" == "$GH_TOKEN" && "$username" != *"$GH_TOKEN"* ]] || return 1
+    pass "4b: git credential fill uses GH_TOKEN only; username=$username; token prefix=${password:0:4}"
+}
+if (( failures != 0 )); then
+    fail "4b: credential fill NOT RUN because credential preflight failed"
+elif ! check_git_credential; then
+    fail "4b: github.com credential fill failed, returned unexpected fields or did not match GH_TOKEN"
+fi
+
 for name in GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL; do
     [[ -n "${!name:-}" ]] || fail "prerequisite: $name must come from the configured host environment"
 done
