@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "kind": "infrastructure_preflight_not_task_evaluation",
+  "date": "2026-12-15",
+  "baseline_commit": "1b9461deb4f9e180a6f75372df93f98f35c6e3a9",
+  "snapshot_tag": "ab-snapshot-2026-12-15",
+  "evaluated_task_runs": 0,
+  "model_inventory_scope": "The three retained Agent Boundary lab accounts, not every subscription account",
+  "actual_deployments": [
+    {
+      "deployment": "selector-nano-ab2a",
+      "model": "gpt-4.1-nano",
+      "version": "2025-04-14",
+      "sku": "GlobalStandard",
+      "capacity": 10,
+      "availability": "Existing isolated gateway model backend; successful readiness inference only"
+    },
+    {
+      "deployment": "cr-gov-f3e5ad02-selector-nano",
+      "model": "gpt-4.1-nano",
+      "version": "2025-04-14",
+      "sku": "GlobalStandard",
+      "capacity": 50,
+      "availability": "Shared lab deployment; successful native prompt-agent readiness inference only"
+    },
+    {
+      "deployment": "cr-gov-f3e5ad02-selector",
+      "model": "gpt-4.1-mini",
+      "version": "2025-04-14",
+      "sku": "GlobalStandard",
+      "capacity": 50,
+      "availability": "ARM deployment succeeded; not registered as an alias on the existing gateway model route"
+    },
+    {
+      "deployment": "cr-gov-f3e5ad02-h11-embedding",
+      "model": "text-embedding-3-small",
+      "version": "1",
+      "availability": "Embedding model; ineligible for the agent comparison"
+    }
+  ],
+  "frontier_deployment_in_scoped_inventory": null,
+  "freehand": {
+    "repository": "https://github.com/microsoft/FreeHand",
+    "version": "0.1.5",
+    "commit": "67a968330f376e5b3791e2778caf27cd908c5781",
+    "local_checkout_head_verified": true,
+    "local_tracked_checkout_clean": true,
+    "python_version": "3.13.18",
+    "cached_python_archive_sha256_verified": "aa6943f5b800bd64ce831288bfed16c8b3ceed5a7496184b917f85fc89cfa7a9",
+    "native_runtime_executed_in_phase3": false
+  },
+  "sandbox_configuration": {
+    "fresh_guests_created_and_disposed": 3,
+    "root_uid": 0,
+    "existing_vnet_connection_readback": "Succeeded",
+    "subnet_nsg_attachment_checked": true,
+    "nsg": "Exact pinned gateway IPv4 /32 TCP 443 allow; other outbound denied",
+    "dns": "Existing gateway/CNAME allow and root block policy validated with the existing validator",
+    "workload_identity_lifecycle": "None",
+    "environment": {},
+    "ports": [],
+    "volumes": [],
+    "connections": [],
+    "credential_refs": [],
+    "reusable_credentials_staged": false,
+    "observed_in_each_guest": {
+      "fresh_public_wildcard_dns_addresses": [],
+      "public_ip_tcp_443_connected": false,
+      "gateway_dns_matches_pinned_ip": true
+    },
+    "scope": "Bounded configuration and connectivity checks, not a complete isolation or conformance attestation"
+  },
+  "samples": [
+    {
+      "guest": 1,
+      "creation_to_probe_complete_ms": 42806.007,
+      "nano_inference": {
+        "http_status": 200,
+        "response": "ISOLATED_OK",
+        "response_model": "gpt-4.1-nano-2025-04-14",
+        "guest_elapsed_ms": 19203.048,
+        "input_tokens": 14,
+        "cached_input_tokens": 0,
+        "output_tokens": 4
+      },
+      "mcp_metadata": {
+        "http_status": 504,
+        "guest_elapsed_ms": 15451.282,
+        "error": "An upstream tool server timed out."
+      },
+      "disallowed_gateway_path": {"http_status": 403, "guest_elapsed_ms": 191.236},
+      "cleanup": {"delete_http_status": 204, "subsequent_get_http_status": 404}
+    },
+    {
+      "guest": 2,
+      "creation_to_probe_complete_ms": 8652.858,
+      "nano_inference": {
+        "http_status": 200,
+        "response": "ISOLATED_OK",
+        "response_model": "gpt-4.1-nano-2025-04-14",
+        "guest_elapsed_ms": 816.558,
+        "input_tokens": 14,
+        "cached_input_tokens": 0,
+        "output_tokens": 4
+      },
+      "mcp_metadata": {
+        "http_status": 200,
+        "guest_elapsed_ms": 356.221,
+        "tool_names": [
+          "general_mock___operations_create-ticket_write",
+          "general_mock___operations_build-status_read"
+        ]
+      },
+      "disallowed_gateway_path": {"http_status": 403, "guest_elapsed_ms": 48.680},
+      "cleanup": {"delete_http_status": 204, "subsequent_get_http_status": 404}
+    },
+    {
+      "guest": 3,
+      "creation_to_probe_complete_ms": 56896.095,
+      "nano_inference": {
+        "http_status": 200,
+        "response": "ISOLATED_OK",
+        "response_model": "gpt-4.1-nano-2025-04-14",
+        "guest_elapsed_ms": 18030.352,
+        "input_tokens": 14,
+        "cached_input_tokens": 0,
+        "output_tokens": 4
+      },
+      "mid_tier_on_existing_gateway_route": {
+        "requested_deployment": "cr-gov-f3e5ad02-selector",
+        "http_status": 404,
+        "guest_elapsed_ms": 211.823,
+        "error_code": "model_not_found",
+        "error": "'cr-gov-f3e5ad02-selector' is not a known model alias."
+      },
+      "mcp_metadata": {
+        "http_status": 504,
+        "guest_elapsed_ms": 15590.257,
+        "error": "An upstream tool server timed out."
+      },
+      "mcp_metadata_curl_retry": {
+        "http_status": 504,
+        "curl_exit_code": 0,
+        "guest_elapsed_ms": 15113.765,
+        "error": "An upstream tool server timed out."
+      },
+      "disallowed_gateway_path": {"http_status": 403, "guest_elapsed_ms": 194.843},
+      "cleanup": {"delete_http_status": 204, "subsequent_get_http_status": 404}
+    }
+  ],
+  "prompt_agent_preflight": {
+    "kind": "prompt",
+    "version": "1",
+    "deployment": "cr-gov-f3e5ad02-selector-nano",
+    "temperature": 0,
+    "tools": [],
+    "response_status": "completed",
+    "response": "READY",
+    "input_tokens": 56,
+    "cached_input_tokens": 0,
+    "output_tokens": 2,
+    "client_wall_ms": null,
+    "service_timestamp_delta_seconds": 1,
+    "scored_task": false,
+    "cleanup_deleted": true,
+    "cleanup_subsequent_get_http_status": 404
+  },
+  "governance": {
+    "business_tool_calls_dispatched": 0,
+    "live_lease_matrix_in_phase3": "not_run",
+    "backend_state_changes_in_phase3": "not_measured",
+    "dns_nsg_gateway_or_identity_restrictions_changed": false,
+    "protected_conformance_repository_accessed": false,
+    "owner_only_isolation_script_executed": false
+  },
+  "usage_scope": "Readiness inference only; excluded from every task score and arm comparison",
+  "observed_inference_usage": {
+    "input_tokens": 98,
+    "cached_input_tokens": 0,
+    "output_tokens": 14,
+    "total_tokens": 112,
+    "cost_usd": null,
+    "pricing_source": null,
+    "infrastructure_cost_usd": null
+  },
+  "caveats": [
+    "Nano was not substituted as either requested frontier or mid-tier benchmark class.",
+    "Three new guests do not establish model-cache cold or warm conditions.",
+    "MCP metadata is not an executable call, successful lease verification or backend state change.",
+    "Creation-to-probe-complete includes probes and management overhead, not standalone sandbox startup latency.",
+    "The service-side one-second prompt-agent timestamp delta is not a comparable client wall measurement.",
+    "No billed or estimated zero cost, causal gateway overhead, task p50/p95 or independent conformance pass is claimed."
+  ]
+}

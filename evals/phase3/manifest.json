@@ -1,0 +1,13 @@
+{
+  "version": "phase3-v1",
+  "algorithm": "sha256",
+  "semantic_source_normalization": "CRLF to LF before SHA-256",
+  "files": {
+    "dataset.json": "8c3ad36ee929b1039261725b5fb7439d6f6357304e90522cea2266575ee3c279",
+    "rubric.json": "87ba1a881057fba765c233a0fbdb9e9e2fa7e58e1b0f8b47de5382b2a697abc0"
+  },
+  "semantic_sources": {
+    "mocks/definitions.py": "58e4796333255eacb6770ab655faecb705a80f480b7d3c9d1a634643ba7b5eec",
+    "catalog/examples.json": "4c32561ae2d895ed12e594f68882508ec1e1ed60ef7a1f2c237de1cd98a03aa8"
+  }
+}

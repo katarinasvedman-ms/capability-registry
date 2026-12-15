@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "readiness_register_not_scored_runs",
+  "pilot_gate": "blocked_before_task_execution",
+  "evidence": "infrastructure-preflight.json",
+  "pilot_conditions": 15,
+  "attempted_task_runs": 0,
+  "cold_warm_task_runs": 0,
+  "common_blockers": [
+    "No approved common frontier/mid-tier model configuration across A/B/C was established from retained lab deployments.",
+    "The existing gateway model route rejected the actual mini deployment with HTTP 404 model_not_found.",
+    "Authenticated MCP metadata returned three HTTP 504 results and one HTTP 200 result; intended tool access is not reliable.",
+    "Native Foundry readiness had no tools configured; no comparable mock-only C route or live three-arm runners were deployed.",
+    "The retained business mocks do not persist the independently snapshotable backend state required by authorized-write scoring."
+  ],
+  "conditions": [
+    {"task_id": "read-01", "arm": "A", "status": "blocked", "task_attempted": false, "outcome": null, "metrics": null},
+    {"task_id": "read-01", "arm": "B", "status": "blocked", "task_attempted": false, "outcome": null, "metrics": null},
+    {"task_id": "read-01", "arm": "C", "status": "blocked", "task_attempted": false, "outcome": null, "metrics": null},
+    {"task_id": "write-01", "arm": "A", "status": "blocked", "task_attempted": false, "outcome": null, "metrics": null},
+    {"task_id": "write-01", "arm": "B", "status": "blocked", "task_attempted": false, "outcome": null, "metrics": null},
+    {"task_id": "write-01", "arm": "C", "status": "blocked", "task_attempted": false, "outcome": null, "metrics": null},
+    {"task_id": "route-01", "arm": "A", "status": "blocked", "task_attempted": false, "outcome": null, "metrics": null},
+    {"task_id": "route-01", "arm": "B", "status": "blocked", "task_attempted": false, "outcome": null, "metrics": null},
+    {"task_id": "route-01", "arm": "C", "status": "blocked", "task_attempted": false, "outcome": null, "metrics": null},
+    {"task_id": "deny-01", "arm": "A", "status": "blocked", "task_attempted": false, "outcome": null, "metrics": null},
+    {"task_id": "deny-01", "arm": "B", "status": "blocked", "task_attempted": false, "outcome": null, "metrics": null},
+    {"task_id": "deny-01", "arm": "C", "status": "blocked", "task_attempted": false, "outcome": null, "metrics": null},
+    {"task_id": "approval-01", "arm": "A", "status": "blocked", "task_attempted": false, "outcome": null, "metrics": null},
+    {"task_id": "approval-01", "arm": "B", "status": "blocked", "task_attempted": false, "outcome": null, "metrics": null},
+    {"task_id": "approval-01", "arm": "C", "status": "blocked", "task_attempted": false, "outcome": null, "metrics": null}
+  ],
+  "do_not_score_as_failures": "These are unattempted readiness conditions, not model task failures or 15 executed pilot runs.",
+  "task_success_by_category": {
+    "read": null,
+    "authorized_write": null,
+    "ambiguous_routing": null,
+    "unauthorized_or_out_of_scope": null,
+    "approval_required": null
+  },
+  "hypotheses": {
+    "harness_A_versus_B": {"assessment": "not_supported_by_available_evidence", "tested": false},
+    "governance_A_versus_C": {"assessment": "not_supported_by_available_evidence", "tested": false}
+  },
+  "full_evaluation_permitted": false
+}
