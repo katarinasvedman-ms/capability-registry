@@ -10,12 +10,13 @@ import tarfile
 from pathlib import Path
 
 from adapters.freehand.client import GatewayClient
+from tools.sandbox_isolation import RESPONSES_MODEL_PATH
 
 ROOT = Path(__file__).resolve().parents[1]
 PIN = ROOT / "adapters" / "freehand" / "reference.json"
 
 
-def build_bundle(source, config, adapter, task, output, *, chat_completions_exception=None):
+def build_bundle(source, config, adapter, task, output):
     source = Path(source)
     pin = json.loads(PIN.read_text())
 
@@ -31,23 +32,16 @@ def build_bundle(source, config, adapter, task, output, *, chat_completions_exce
     if (
         config.get("auth") != "none"
         or config.get("api_key_env")
-        or config.get("provider") not in {"openai-responses", "openai-chat"}
+        or config.get("provider") != "openai-responses"
         or config.get("api_base")
         != "https://" + client.config["gateway_url"].split("/")[2] + "/default/models/openai/v1"
     ):
-        raise ValueError("Freehand must use the credential-free, separately allowed model route")
-    if config["provider"] == "openai-chat":
-        if (
-            not isinstance(chat_completions_exception, str)
-            or not chat_completions_exception.strip()
-            or len(chat_completions_exception) > 1000
-        ):
-            raise ValueError("Chat Completions requires a documented compatibility exception")
-    elif chat_completions_exception is not None:
-        raise ValueError("A Chat Completions exception cannot describe a Responses configuration")
-    if config["provider"] == "openai-responses" and config.get("request_extra"):
+        raise ValueError(
+            "Freehand must use native Responses on the credential-free, "
+            "separately allowed model route"
+        )
+    if config.get("request_extra"):
         raise ValueError("request_extra is Chat-only; use documented native Responses settings")
-    interface = "responses" if config["provider"] == "openai-responses" else "chat/completions"
     files = git("ls-tree", "-r", "--name-only", pin["commit"], "src/freehand/runtime").splitlines()
     files = [name for name in files if name.endswith(".py")]
     output = Path(output)
@@ -79,8 +73,7 @@ def build_bundle(source, config, adapter, task, output, *, chat_completions_exce
             "model-provider.json": json.dumps(
                 {
                     "provider": config["provider"],
-                    "configured_runtime_request_path": "/default/models/openai/v1/" + interface,
-                    "chat_completions_exception": chat_completions_exception,
+                    "configured_runtime_request_path": RESPONSES_MODEL_PATH,
                     "live_transport_verified": False,
                 }
             ).encode(),
@@ -113,7 +106,6 @@ def main():
     parser.add_argument("--adapter-config", type=Path, required=True)
     parser.add_argument("--task", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--chat-completions-exception")
     args = parser.parse_args()
     pin = build_bundle(
         args.source,
@@ -121,7 +113,6 @@ def main():
         json.loads(args.adapter_config.read_text()),
         args.task.read_text(),
         args.output,
-        chat_completions_exception=args.chat_completions_exception,
     )
     print(json.dumps({"commit": pin["commit"], "output": str(args.output)}))
 

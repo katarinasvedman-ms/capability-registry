@@ -1,5 +1,10 @@
 # Phase 2B: Pinned Freehand reference
 
+The inference transport below records the historical Phase 2B run.
+The current reference is Responses-only; see the
+[Responses migration](04a-responses-migration.md). The runtime pin and
+governed capability boundary remain unchanged.
+
 ## Implementation and trust boundary
 
 Phase 2A passed before Freehand work began, in commit `90087c7`.

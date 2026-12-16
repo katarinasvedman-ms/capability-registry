@@ -1,4 +1,173 @@
-# Responses migration: preparation complete, live route blocked
+# Responses-only migration: authenticated frontier tools verified
+
+## Current result (2026-12-16)
+
+The authorized migration continued on `agent-boundary` from
+`0e3cd7d0dff2bd9cfdd1643f1cf5d9aabd4e989f`.
+**The reference configuration is Responses-only.** Authenticated frontier
+inference and unchanged native Freehand streaming shell/result continuation
+work through the exact approved gateway path. Native MAF function continuation
+and a disposable ordinary Foundry prompt-agent function/result cycle also work.
+Correlated model-resource logs identify Responses operations and the pinned
+model/version for Freehand and Foundry.
+
+**The frozen five-task pilot did not run.** Complete fixture-connected A/B/C
+business-task arms are still missing; model readiness is not a scored task.
+The full evaluation gate remains closed. No push, merge, PR or access to the
+independent conformance repository was performed. The owner-only isolation
+script was not executed or changed.
+
+Current sanitized evidence:
+[`responses-only.json`](../../evals/phase3/results/responses-only.json).
+Raw operational captures, identities, resource IDs and endpoint mappings remain
+private. The earlier failed attempt and its evidence are retained below.
+
+## Current transport and deployment matrix
+
+| Component | Before | Verified current behavior |
+| --- | --- | --- |
+| Freehand 0.1.5 | Native Chat, then Responses bundle blocked by exact path | Native `openai-responses`; observed `POST /default/models/openai/v1/responses`, SSE, actual bash invocation and `function_call_output` continuation |
+| AI Gateway frontier registration/alias | `/openai/v1/chat/completions` | `/openai/v1/responses` only; alias resolved to existing frontier deployment |
+| ACA model allowance | Exact POST Chat path | Replaced, not supplemented, with exact POST `/default/models/openai/v1/responses`; same proxy-injected identity |
+| MAF deterministic consumer | `FixtureClient`, no model inference | Unchanged; its public Responses-shaped API is not model HTTP |
+| Supported live MAF client | Candidate only | Native `OpenAIChatClient` emits Responses; real two-request function continuation through an explicitly identified guest HTTP relay |
+| Optional metadata selector | Project OpenAI Chat request | `POST /api/projects/<project>/openai/v1/responses`, strict `text.format`, no fallback; deterministic transport regression coverage, not a new live selector run |
+| Managed Foundry prompt agent | Internal model operation unobserved | Real native function/result continuation; correlated model-account operations `create_response` / `responses` |
+
+Azure readbacks resolved alias `gpt-6.1-sol-phase3`, model registration
+`phase3-frontier`, provider and actual deployment resource ID before mutation.
+The deployment remains **`ab-phase3-frontier`, `gpt-6.1-sol`,
+`2026-09-29`**, Sweden Central, GlobalStandard capacity 10, NoAutoUpgrade,
+Microsoft.DefaultV2; observed limits are 10 RPM / 10,000 TPM.
+Actual resource IDs remain private, not invented placeholder deployments.
+The existing mini secondary control was neither substituted nor modified.
+Its separate inference route was not migrated or revalidated in this task.
+
+The public managed-agent invocation was
+`POST /api/projects/<project>/agents/<disposable-agent>/endpoint/protocols/openai/responses`.
+That alone is not model-transport evidence. For both actual managed function
+turns, exact gateway correlation IDs matched model-resource logs reporting
+`create_response`, API `responses`, the frontier deployment and model/version,
+with matching token counts. The diagnostic fields for the literal internal
+HTTP method/URL were empty: those values remain **unobserved**, not reconstructed.
+This positive backend-operation evidence resolves the earlier transport
+unknown; no internal Chat incompatibility was observed. No service patch,
+impersonation, replacement agent harness or unsupported override was used.
+
+## Scoped routing, authentication and isolation changes
+
+Only the existing frontier model registration/alias endpoints were replaced.
+The existing gateway managed identity received one additional custom grant
+at the synthetic model-account scope, containing exactly
+`Microsoft.CognitiveServices/accounts/OpenAI/responses/write`.
+No keys, response read/delete permissions, wildcard actions, management rights
+or role-assignment permissions were granted. The pre-existing Chat permission
+was retained unchanged for unrelated uses; it is not a reference fallback.
+
+Fresh guests reused the validated sandbox spec with only the exact model HTTP
+path replaced. The separate exact MCP path, gateway host/IP, /32 TCP rule,
+VNet connection, DNS allow/deny policy, NSG, default-deny policies, injected
+managed-identity audience and identity lifecycle remained unchanged. No reusable
+credential, Azure login, direct model access or extra guest endpoint was added.
+The reusable `responses_egress_policy` helper encodes that exact replacement.
+Sandbox management-token acquisition now explicitly uses the supplied
+subscription rather than depending on the host's default profile.
+
+Final cloud readbacks confirmed unchanged provider, deployment, ToolServers,
+all pre-existing gateway backend grants and network resources; exactly one
+owned Responses-create grant was added. Anonymous gateway inference returned
+401. Owned test guests and the disposable prompt agent were deleted with GET
+404 verification. Existing diagnostics were queried, not enabled or widened.
+Platform retention and pre-existing infrastructure charges are not claimed
+removed.
+
+## Real runtime and protocol checks
+
+| Readiness check | Independently observed result | Wall time | Input / output tokens |
+| --- | --- | ---: | ---: |
+| Plain authenticated Responses | 200, `READY` | 17,589.174ms | 10 / 5 |
+| Native Freehand shell/result cycle | One actual bash call wrote/read a controller nonce; controller inspected exact file; two streaming model requests | 21,455.817ms | 1,597 / 123 |
+| Native MAF function/result cycle | One controller-executed synthetic function; unpredictable result returned by model; two requests | 4,276.754ms | 190 / 44 |
+| Managed Foundry function/result cycle | Native strict function emitted, controller executed once, model returned unpredictable function result; two requests | 6,226.548ms | 273 / 43 |
+| Two-user-turn Responses history | 200 on both turns; exact earlier nonce recalled | 17,248.937 / 1,425.779ms | 34 / 5; 55 / 23 |
+| Invalid reasoning value | 400 `invalid_value`, no retry or protocol fallback | 184.023ms | Not reported |
+
+These are different readiness probes, **not an A/B/C performance comparison**.
+Cold/warm conditions were not counterbalanced. Wall time includes different
+controller, service and relay paths and must not be interpreted as runtime
+overhead. Native Freehand reports 19.8s model latency; correlated streaming
+backend calls report first/last-token times of 610/1,649ms and 1,078/1,355ms.
+Those differently scoped measurements do not isolate gateway or startup cost.
+
+Freehand source and prompt hashes were unchanged before/after. Version remains
+0.1.5 at `67a968330f376e5b3791e2778caf27cd908c5781`; native shell,
+memory/context, meter and streaming/tool loop are preserved. No custom
+Responses adapter was written. Actual second-request input contained
+`function_call_output`, not just a claim that execution succeeded.
+Medium reasoning was accepted for tool runs; low was accepted for history.
+Other advertised enum values were not verified. Freehand reported
+`cost_known=false`: monetary model and infrastructure cost remain **unknown**,
+not zero, despite the meter's numeric zero. Token usage is retained separately.
+No live outage/transient-retry fault was injected; deterministic timeout,
+error and fail-closed cases do not prove a live outage matrix.
+
+MAF uses `agent-framework-core 1.25.0`,
+`agent-framework-openai 1.18.1`, `openai 3.46.0`, already pinned in its separate
+lock. The supported native factory is
+`adapters.maf.inference.gateway_responses_client`; its public dummy
+`proxy-injected` setting is not a credential and prevents environment-key
+fallback. The approved proxy owns real Authorization. The live MAF SDK ran
+on the controller and relayed its native request body through the guest's
+approved HTTP/authentication path: this is **not** an in-guest MAF installation
+or a complete evaluated arm. Existing MAF governance middleware and the
+deterministic reference consumer were not changed.
+
+The selector's former MC-001 exception is closed. It now uses strict Responses
+structured output, completed-response/model checks and existing policy-filtered
+metadata. Non-null legacy `seed` is rejected at inference rather than silently
+ignored. Static/BM25 behavior is retained. The Freehand bundler rejects
+Chat providers and no longer offers the previous exception switch.
+
+## Security regressions and evaluation gate
+
+Guest POST Chat, GET Responses, POST a Responses subpath, POST an unapproved
+ToolServer and POST an arbitrary gateway path each returned **403**.
+Direct model-host, actual Toolbox/Foundry-host and fresh external DNS returned
+no addresses; public TCP `1.1.1.1:443` failed. These bounded probes plus unchanged
+network readbacks are not a claim of exhaustive isolation certification.
+Lease signing/verification, replay, approvals, scope/policy and audit behavior
+were not modified.
+
+Local regression results: **214 core passed, 6 optional skips; 32 native
+MAF/governance passed**, with two existing MCP ping deprecation warnings.
+The three Phase 3 fixture/readiness test modules also passed **69 tests** in
+the MAF environment. Ruff lint/format passed. Both offline catalog checks had
+zero errors, with the existing 25 / 800 warnings. Intended files passed secret
+scanning. Protected conformance tests were not run.
+
+Frozen dataset, rubric, tool definitions and catalog hashes matched their
+committed manifest before readiness requests and on final readback. There are
+no five-task scores or verified business-state changes from these probes.
+The existing SQLite fixture remains offline; A is not connected to its durable
+business state, B's readiness function is not the frozen fixture/native approval
+integration, and C still lacks its separate mock-only unleased action route.
+The retained governed MCP route was not bypassed to manufacture a C result.
+
+**Migration routing/tool checks: passed. Full evaluation gate: CLOSED.**
+The remaining prerequisite is a narrowly scoped, independently inspectable
+stateful fixture integration and complete A/B/C task runners, including native
+B approvals and isolated C mock execution. Then recheck the frozen hashes and
+run only the five-task pilot on the identical frontier deployment. No full
+30-task evaluation was started and no comparative hypothesis is scored here.
+
+---
+
+<details>
+<summary>Historical pre-authorization attempt: Responses route blocked</summary>
+
+The remainder records the earlier attempt before authorization to replace the
+model path. Its "now", exception and "next action" statements are historical
+only; the Responses-only policy and current evidence above supersede them.
 
 ## Result
 
@@ -173,3 +342,5 @@ the separate MCP path and credential injection; it is not permission for
 wildcard or unrestricted egress. That path change was not made under the
 current prohibition. After separate validation, run native shell/result
 continuation and managed Foundry tool compatibility before the frozen pilot.
+
+</details>

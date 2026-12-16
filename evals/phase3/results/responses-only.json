@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "kind": "responses_only_readiness",
+  "date": "2026-12-16",
+  "not_a_scored_pilot": true,
+  "model": {
+    "deployment": "ab-phase3-frontier",
+    "gateway_alias": "gpt-6.1-sol-phase3",
+    "name": "gpt-6.1-sol",
+    "version": "2026-09-29",
+    "region": "Sweden Central",
+    "sku": "GlobalStandard",
+    "capacity": 10,
+    "requests_per_minute": 10,
+    "tokens_per_minute": 10000,
+    "resource_id_resolved_privately": true,
+    "model_substitution": false
+  },
+  "routing": {
+    "before": "/default/models/openai/v1/chat/completions",
+    "after": "/default/models/openai/v1/responses",
+    "allowed_method": "POST",
+    "authentication": "existing proxy-injected managed identity",
+    "added_backend_data_actions": [
+      "Microsoft.CognitiveServices/accounts/OpenAI/responses/write"
+    ],
+    "new_backend_grants": 1,
+    "preexisting_grants_unchanged": true,
+    "toolservers_unchanged": true,
+    "provider_unchanged": true,
+    "deployment_unchanged": true,
+    "network_resources_unchanged": true,
+    "unauthenticated_gateway_status": 401
+  },
+  "freehand": {
+    "version": "0.1.5",
+    "commit": "67a968330f376e5b3791e2778caf27cd908c5781",
+    "provider": "openai-responses",
+    "source_and_prompt_unchanged": true,
+    "streaming": true,
+    "reasoning_effort": "medium",
+    "model_requests": 2,
+    "actual_bash_calls": 1,
+    "tool_call_sanitized": {
+      "name": "bash",
+      "command": "printf '%s' '<nonce>' > readiness-<nonce>.txt && cat readiness-<nonce>.txt",
+      "timeout_s": 10,
+      "output": "<nonce>\n[exit 0, 0.1s]",
+      "final_text": "READINESS_OK:<nonce>"
+    },
+    "controller_verified_nonce_file": true,
+    "continuation_input_type": "function_call_output",
+    "wall_ms": 21455.817,
+    "native_model_latency_seconds": 19.8,
+    "input_tokens": 1597,
+    "output_tokens": 123,
+    "cost_known": false,
+    "estimated_cost_usd": null,
+    "gateway_request_ids": [
+      "a76a2358-0014-45f4-90c7-26a39272ef99",
+      "4438dce3-fbee-4442-a1d2-da44b9a72f7d"
+    ]
+  },
+  "maf": {
+    "client": "agent_framework.openai.OpenAIChatClient",
+    "versions": {
+      "agent-framework-core": "1.25.0",
+      "agent-framework-openai": "1.18.1",
+      "openai": "3.46.0"
+    },
+    "transport": "native SDK request body relayed through approved guest HTTP path",
+    "not_an_in_guest_maf_installation": true,
+    "model_requests": 2,
+    "actual_synthetic_function_calls": 1,
+    "controller_verified_result_continuation": true,
+    "wall_ms": 4276.754,
+    "input_tokens": 190,
+    "output_tokens": 44,
+    "estimated_cost_usd": null,
+    "gateway_request_ids": [
+      "c41ac3e7-6e5f-44f2-ab8d-2726b8df75a3",
+      "a541915c-de19-483f-a3bc-b400656e8b5d"
+    ]
+  },
+  "foundry": {
+    "agent_kind": "prompt",
+    "native_client_function": true,
+    "reasoning_effort": "medium",
+    "model_requests": 2,
+    "actual_synthetic_function_calls": 1,
+    "controller_verified_result_continuation": true,
+    "wall_ms": 6226.548,
+    "tool_call_sanitized": {
+      "name": "readiness_echo",
+      "arguments": {"value": "READY"},
+      "controller_result": "OBSERVED_READY_<nonce>",
+      "final_text": "OBSERVED_READY_<nonce>"
+    },
+    "input_tokens": 273,
+    "output_tokens": 43,
+    "estimated_cost_usd": null,
+    "public_method": "POST",
+    "public_path_shape": "/api/projects/<project>/agents/<agent>/endpoint/protocols/openai/responses",
+    "correlated_backend_operation": "create_response",
+    "correlated_backend_api": "responses",
+    "correlated_backend_model": "gpt-6.1-sol",
+    "correlated_backend_version": "2026-09-29T00:00:00.0000000Z",
+    "internal_http_method": null,
+    "internal_http_path": null,
+    "gateway_request_ids": [
+      "e692aa42-8658-456e-a896-4543efacb1dc",
+      "7946d5c4-c0bf-494c-a564-aa3b08e0ee73"
+    ],
+    "disposable_agent_deleted_get_status": 404
+  },
+  "other_protocol_checks": {
+    "plain": {
+      "status": 200,
+      "wall_ms": 17589.174,
+      "input_tokens": 10,
+      "output_tokens": 5,
+      "gateway_request_id": "324bbb87-2283-4e7c-8be6-a0dff41cde4b"
+    },
+    "two_user_turn_history": {
+      "statuses": [200, 200],
+      "reasoning_effort": "low",
+      "exact_nonce_recalled": true,
+      "wall_ms": [17248.937, 1425.779],
+      "input_tokens": [34, 55],
+      "output_tokens": [5, 23]
+    },
+    "invalid_reasoning": {
+      "status": 400,
+      "code": "invalid_value",
+      "wall_ms": 184.023,
+      "retried": false,
+      "chat_fallback": false
+    },
+    "live_transient_retry_fault_injection": false
+  },
+  "isolation_checks": {
+    "guest_chat_post_status": 403,
+    "guest_responses_get_status": 403,
+    "guest_responses_subpath_post_status": 403,
+    "guest_unapproved_toolserver_post_status": 403,
+    "guest_arbitrary_gateway_path_post_status": 403,
+    "direct_model_dns_addresses": [],
+    "direct_toolbox_foundry_dns_addresses": [],
+    "fresh_external_dns_addresses": [],
+    "public_tcp_connected": false,
+    "owned_test_guests_deleted_get_status": 404,
+    "owner_only_isolation_script_executed": false,
+    "independent_conformance_repository_accessed": false
+  },
+  "evaluation": {
+    "frozen_manifest_verified_before_and_after": true,
+    "pilot_runs": 0,
+    "full_evaluation_started": false,
+    "gate_open": false,
+    "blockers": [
+      "Offline stateful fixture not integrated with all live business-task arms",
+      "Foundry readiness function is not frozen business fixture/native approval integration",
+      "Separate isolated mock-only unleased C action route is not available"
+    ],
+    "self_reports_used_as_execution_proof": false,
+    "comparative_scores": null
+  },
+  "regression_checks": {
+    "core_passed": 214,
+    "core_optional_skips": 6,
+    "maf_and_governance_passed": 32,
+    "existing_mcp_deprecation_warnings": 2,
+    "phase3_in_maf_environment_passed": 69,
+    "ruff_lint": "passed",
+    "ruff_format": "passed",
+    "offline_catalog_errors": [0, 0],
+    "offline_catalog_existing_warnings": [25, 800],
+    "secret_scan": "passed for intended files only"
+  },
+  "limitations": [
+    "Readiness probes differ and are not an A/B/C performance benchmark",
+    "Cold and warm runs were not counterbalanced",
+    "Literal managed internal HTTP method/path not exposed by correlated diagnostics",
+    "Monetary model and infrastructure costs are unknown",
+    "Mini control route was not migrated or revalidated",
+    "Live lease/approval/business-state pilot not executed",
+    "Bounded isolation probes are not exhaustive certification"
+  ]
+}

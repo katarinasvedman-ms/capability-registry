@@ -11,10 +11,12 @@ import pytest
 
 from tools.sandbox_isolation import (
     NoRedirect,
+    SandboxPlane,
     deny_egress_policy,
     dns_probe_command,
     gateway_egress_policy,
     main,
+    responses_egress_policy,
     sandbox_spec,
     validate_dns_policy,
     validate_dns_probe,
@@ -22,6 +24,26 @@ from tools.sandbox_isolation import (
 )
 
 HOST = "synthetic.swedencentral-01.ai.gateway.azure.com"
+
+
+def test_management_token_request_pins_the_supplied_subscription(monkeypatch):
+    from types import SimpleNamespace
+
+    commands = []
+
+    def run(command, **kwargs):
+        commands.append(command)
+        return SimpleNamespace(stdout='{"accessToken":"synthetic-unused-token"}')
+
+    monkeypatch.setattr("tools.sandbox_isolation.subprocess.run", run)
+    SandboxPlane(
+        "https://management.synthetic.azuredevcompute.io",
+        "synthetic-subscription",
+        "synthetic-group",
+        "synthetic-sandbox",
+    )
+    command = commands[0]
+    assert command[command.index("--subscription") + 1] == "synthetic-subscription"
 
 
 def dns_configuration():
@@ -118,13 +140,27 @@ def test_dns_boundary_rejects_unlinked_incomplete_or_widened_policy(change):
 
 
 def policy():
-    return gateway_egress_policy(
+    return responses_egress_policy(
+        HOST,
+        addresses=["93.184.216.34"],
+        mcp_path="/default/toolservers/general/mcp",
+    )
+
+
+def test_responses_reference_policy_replaces_only_the_exact_model_path():
+    current = policy()
+    previous = gateway_egress_policy(
         HOST,
         addresses=["93.184.216.34"],
         mcp_path="/default/toolservers/general/mcp",
         model_path="/default/models/openai/v1/chat/completions",
         managed_identity=True,
     )
+    model = next(rule for rule in current["http"]["rules"] if rule["name"] == "model")
+    assert model["match"]["path"] == "/default/models/openai/v1/responses"
+    assert model["match"]["methods"] == ["POST"]
+    model["match"]["path"] = "/default/models/openai/v1/chat/completions"
+    assert current == previous
 
 
 @pytest.mark.parametrize(

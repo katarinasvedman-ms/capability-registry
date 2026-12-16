@@ -17,6 +17,7 @@ from pathlib import Path
 
 API_VERSION = "2026-09-01-preview"
 AUDIENCE = "https://management.azuredevcompute.io"
+RESPONSES_MODEL_PATH = "/default/models/openai/v1/responses"
 
 
 def deny_egress_policy() -> dict:
@@ -111,6 +112,17 @@ def gateway_egress_policy(
             }
         )
     return policy
+
+
+def responses_egress_policy(host: str, *, addresses: list[str], mcp_path: str) -> dict:
+    """Reference inference route; retain separate MCP and proxy-only authentication."""
+    return gateway_egress_policy(
+        host,
+        addresses=addresses,
+        mcp_path=mcp_path,
+        model_path=RESPONSES_MODEL_PATH,
+        managed_identity=True,
+    )
 
 
 def validate_isolation(
@@ -275,6 +287,8 @@ class SandboxPlane:
                 *az,
                 "account",
                 "get-access-token",
+                "--subscription",
+                subscription,
                 "--resource",
                 AUDIENCE,
                 "--output",

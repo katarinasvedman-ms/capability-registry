@@ -1,11 +1,14 @@
 # Phase 3: A/B/C pilot readiness and prerequisite stop
 
 **Latest follow-up:** the [Responses migration](04a-responses-migration.md)
-prepared the native Freehand default but stopped because the unchanged sandbox
-path policy denies Responses (403 while the existing Chat control returns 200).
-No network policy was changed, live Responses shell continuation was not
-established, and the A/B/C pilot remains unattempted. See that report for the
-actual transport matrix, remaining selector exception and regression results.
+now has an authorized exact-path replacement, authenticated frontier Responses
+inference, native streaming Freehand shell/result continuation, supported MAF
+tool continuation and a real managed Foundry function/result cycle. Correlated
+model-resource logs identify Responses operations on the pinned frontier.
+Chat from the sandbox is denied. **The five-task pilot remains unattempted**:
+the shared stateful fixture is not connected through all three arms, including
+C's separate mock-only route. Readiness probes are not evaluated task runs.
+See that report for evidence, security checks and remaining limitations.
 
 **Previous outcome: readiness repair stopped at a verified frontier protocol
 incompatibility.** MCP achieved 20 consecutive sequences, including five

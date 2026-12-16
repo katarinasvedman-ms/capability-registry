@@ -87,6 +87,9 @@ operational data; the default output path is ignored.
 
 The optional decision model is configured under `selection` in `GOV_CONFIG`.
 Supply `project_endpoint`, `deployment`, `model`, `model_version`,
-`minimum_request_interval_seconds`, `max_requests`, `temperature`, `seed`,
+`minimum_request_interval_seconds`, `max_requests`, `temperature`,
 `max_output_tokens` and `timeout_seconds`. Without explicit model settings,
 the consumer permits static/BM25 selection but rejects model mode.
+Selection inference uses Responses with strict structured output; remove any
+legacy non-null `seed` setting, which Responses does not support. No Chat
+Completions fallback is performed.

@@ -82,49 +82,18 @@ def test_default_is_native_responses_without_mutating_input(tmp_path, monkeypatc
         assert provenance["live_transport_verified"] is False
 
 
-@pytest.mark.parametrize("reason", [None, "", " ", "x" * 1001])
-def test_chat_requires_explicit_bounded_exception(tmp_path, monkeypatch, reason):
+@pytest.mark.parametrize("provider", ["openai-chat", None, ["openai-responses"]])
+def test_non_responses_provider_cannot_be_bundled(tmp_path, monkeypatch, provider):
     source_fixture(tmp_path, monkeypatch)
     runtime, adapter = configs()
-    runtime["provider"] = "openai-chat"
-    with pytest.raises(ValueError, match="documented compatibility exception"):
+    runtime["provider"] = provider
+    with pytest.raises(ValueError, match="native Responses"):
         prepare_freehand.build_bundle(
             tmp_path,
             runtime,
             adapter,
             "",
             tmp_path / "bundle.tar.gz",
-            chat_completions_exception=reason,
-        )
-
-
-def test_chat_exception_is_recorded_without_rewriting_native_config(tmp_path, monkeypatch):
-    source_fixture(tmp_path, monkeypatch)
-    runtime, adapter = configs()
-    runtime["provider"] = "openai-chat"
-    output = tmp_path / "bundle.tar.gz"
-    reason = "Synthetic legacy transport compatibility; not frontier evaluation."
-    prepare_freehand.build_bundle(
-        tmp_path, runtime, adapter, "", output, chat_completions_exception=reason
-    )
-    with tarfile.open(output) as archive:
-        assert json.load(archive.extractfile("session/config.json")) == runtime
-        provenance = json.load(archive.extractfile("model-provider.json"))
-        assert provenance["chat_completions_exception"] == reason
-        assert provenance["configured_runtime_request_path"].endswith("/v1/chat/completions")
-
-
-def test_responses_does_not_accept_a_mislabeled_chat_exception(tmp_path, monkeypatch):
-    source_fixture(tmp_path, monkeypatch)
-    runtime, adapter = configs()
-    with pytest.raises(ValueError, match="cannot describe a Responses"):
-        prepare_freehand.build_bundle(
-            tmp_path,
-            runtime,
-            adapter,
-            "",
-            tmp_path / "bundle.tar.gz",
-            chat_completions_exception="Synthetic obsolete exception",
         )
 
 
