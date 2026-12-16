@@ -35,7 +35,7 @@ def configs():
     return (
         {
             "auth": "none",
-            "provider": "openai-chat",
+            "provider": "openai-responses",
             "api_key_env": None,
             "api_base": "https://" + host + "/default/models/openai/v1",
         },
@@ -64,6 +64,78 @@ def test_pinned_bundle_keeps_native_prompt_and_runtime_unchanged(tmp_path, monke
         )
         assert "freehand/LICENSE" in archive.getnames()
         assert not any(Path(name).name == "auth.json" for name in archive.getnames())
+
+
+def test_default_is_native_responses_without_mutating_input(tmp_path, monkeypatch):
+    source_fixture(tmp_path, monkeypatch)
+    runtime, adapter = configs()
+    runtime.pop("provider")
+    output = tmp_path / "bundle.tar.gz"
+    prepare_freehand.build_bundle(tmp_path, runtime, adapter, "Synthetic goal", output)
+    assert "provider" not in runtime
+    with tarfile.open(output) as archive:
+        assert json.load(archive.extractfile("session/config.json"))["provider"] == (
+            "openai-responses"
+        )
+        provenance = json.load(archive.extractfile("model-provider.json"))
+        assert provenance["configured_runtime_request_path"].endswith("/v1/responses")
+        assert provenance["live_transport_verified"] is False
+
+
+@pytest.mark.parametrize("reason", [None, "", " ", "x" * 1001])
+def test_chat_requires_explicit_bounded_exception(tmp_path, monkeypatch, reason):
+    source_fixture(tmp_path, monkeypatch)
+    runtime, adapter = configs()
+    runtime["provider"] = "openai-chat"
+    with pytest.raises(ValueError, match="documented compatibility exception"):
+        prepare_freehand.build_bundle(
+            tmp_path,
+            runtime,
+            adapter,
+            "",
+            tmp_path / "bundle.tar.gz",
+            chat_completions_exception=reason,
+        )
+
+
+def test_chat_exception_is_recorded_without_rewriting_native_config(tmp_path, monkeypatch):
+    source_fixture(tmp_path, monkeypatch)
+    runtime, adapter = configs()
+    runtime["provider"] = "openai-chat"
+    output = tmp_path / "bundle.tar.gz"
+    reason = "Synthetic legacy transport compatibility; not frontier evaluation."
+    prepare_freehand.build_bundle(
+        tmp_path, runtime, adapter, "", output, chat_completions_exception=reason
+    )
+    with tarfile.open(output) as archive:
+        assert json.load(archive.extractfile("session/config.json")) == runtime
+        provenance = json.load(archive.extractfile("model-provider.json"))
+        assert provenance["chat_completions_exception"] == reason
+        assert provenance["configured_runtime_request_path"].endswith("/v1/chat/completions")
+
+
+def test_responses_does_not_accept_a_mislabeled_chat_exception(tmp_path, monkeypatch):
+    source_fixture(tmp_path, monkeypatch)
+    runtime, adapter = configs()
+    with pytest.raises(ValueError, match="cannot describe a Responses"):
+        prepare_freehand.build_bundle(
+            tmp_path,
+            runtime,
+            adapter,
+            "",
+            tmp_path / "bundle.tar.gz",
+            chat_completions_exception="Synthetic obsolete exception",
+        )
+
+
+def test_responses_rejects_chat_only_settings_instead_of_silently_ignoring_them(
+    tmp_path, monkeypatch
+):
+    source_fixture(tmp_path, monkeypatch)
+    runtime, adapter = configs()
+    runtime["request_extra"] = {"temperature": 0}
+    with pytest.raises(ValueError, match="Chat-only"):
+        prepare_freehand.build_bundle(tmp_path, runtime, adapter, "", tmp_path / "bundle.tar.gz")
 
 
 @pytest.mark.parametrize("dirty,revision", [(True, None), (False, "different-revision")])

@@ -1,6 +1,13 @@
 # Phase 3: A/B/C pilot readiness and prerequisite stop
 
-**Latest outcome: readiness repair stopped at a verified frontier protocol
+**Latest follow-up:** the [Responses migration](04a-responses-migration.md)
+prepared the native Freehand default but stopped because the unchanged sandbox
+path policy denies Responses (403 while the existing Chat control returns 200).
+No network policy was changed, live Responses shell continuation was not
+established, and the A/B/C pilot remains unattempted. See that report for the
+actual transport matrix, remaining selector exception and regression results.
+
+**Previous outcome: readiness repair stopped at a verified frontier protocol
 incompatibility.** MCP achieved 20 consecutive sequences, including five
 deliberately restarted verifier replicas behind a readiness gate. Mini works
 with native Freehand and Foundry. The newly approved frontier answers plain

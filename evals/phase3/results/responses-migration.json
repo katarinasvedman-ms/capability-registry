@@ -1,0 +1,100 @@
+{
+  "schema": "phase3-responses-migration-v1",
+  "date": "2026-12-16",
+  "baseline_commit": "2549baca8b2c7aa5195dc45c2d1e020a22a968d4",
+  "status": "blocked_by_unchanged_model_route_boundary",
+  "deployment": "ab-phase3-frontier",
+  "model": "gpt-6.1-sol",
+  "version": "2026-09-29",
+  "gateway_alias": "gpt-6.1-sol-phase3",
+  "azure_deployment_state": "Succeeded",
+  "azure_alias_advertised_endpoints": ["/openai/v1/chat/completions"],
+  "azure_model_registration_advertised_endpoints": ["/openai/v1/chat/completions"],
+  "resource_id_resolution": "Actual alias backend model and deployment ARM IDs followed and verified; operational IDs retained privately.",
+  "live_guest_requests": [
+    {
+      "method": "POST",
+      "path": "/default/models/openai/v1/chat/completions",
+      "purpose": "Existing authenticated route control, no tools",
+      "client_correlation_id": "903d255aa7f8467eb6084a632c68dc7f",
+      "http_status": 200,
+      "wall_ms": 17713.741,
+      "request_id": "89182d85-5611-4388-bd10-5ae26a52415c",
+      "gateway_request_id": "e9765528-c737-4651-8e23-dbfa456fab80",
+      "deployment_response_header": "ab-phase3-frontier",
+      "response_model": "gpt-6.1-sol-2026-09-29",
+      "response_text": "READY",
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 64,
+      "input_tokens": 10,
+      "output_tokens": 4,
+      "cached_input_tokens": 0
+    },
+    {
+      "method": "POST",
+      "path": "/default/models/openai/v1/responses",
+      "purpose": "Unchanged boundary compatibility probe; no tools",
+      "client_correlation_id": "636a40c3447e4b75a3619c0978daef47",
+      "http_status": 403,
+      "wall_ms": 45.661,
+      "response_body": "",
+      "response_server_header": "Kestrel",
+      "request_id": null,
+      "gateway_request_id": null,
+      "reasoning_effort": "medium",
+      "max_output_tokens": 64,
+      "response_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "authenticated_model_inference_established": false
+    }
+  ],
+  "authentication": {
+    "working_control": "Existing exact-path sandbox proxy injects managed-identity authentication outside the guest.",
+    "responses": "The preserved policy does not allow or inject identity on this new path. No Responses authentication success is claimed.",
+    "credentials_in_guest": false,
+    "rbac_changes": false
+  },
+  "offline_transport_captures": [
+    {"component": "Pinned Freehand openai-chat", "method": "POST", "path": "/default/models/openai/v1/chat/completions"},
+    {"component": "Pinned Freehand openai-responses", "method": "POST", "path": "/default/models/openai/v1/responses"},
+    {"component": "Legacy ProjectModel metadata selector", "method": "POST", "path": "/api/projects/synthetic/openai/v1/chat/completions", "exception": "MC-001"},
+    {"component": "MAF reference FixtureClient", "model_http_requests": 0, "observed_deterministic_turns": 2},
+    {"component": "Installed MAF OpenAIChatClient candidate", "method": "POST", "path": "/default/models/openai/v1/responses", "selected_in_reference_consumer": false}
+  ],
+  "offline_capture_scope": "Request objects intercepted at the real native provider/SDK HTTP boundary, with synthetic responses; not live upstream inference.",
+  "gateway_to_model_observed_http_method": null,
+  "gateway_to_model_observed_http_path": null,
+  "foundry_managed_model_observed_http_method": null,
+  "foundry_managed_model_observed_http_path": null,
+  "foundry_public_api_prior_evidence": "Responses-shaped prompt-agent invocation/result; exact request URI and managed upstream were not captured.",
+  "freehand": {
+    "version": "0.1.5",
+    "commit": "67a968330f376e5b3791e2778caf27cd908c5781",
+    "bundle_provider": "openai-responses",
+    "bundle_prepared_from_clean_official_pin": true,
+    "live_responses_runtime_launched": false,
+    "custom_responses_adapter": false,
+    "native_shell_context_and_meter_modified": false
+  },
+  "installed_sdk_audit": {
+    "agent_framework_core": "1.25.0",
+    "agent_framework_openai": "1.18.1",
+    "openai": "3.46.0",
+    "dependencies_changed": false
+  },
+  "security_changes": {
+    "dns": false,
+    "nsg": false,
+    "egress_policy": false,
+    "toolserver_permissions": false,
+    "gateway_model_registrations": false,
+    "registry_policy_or_leases": false
+  },
+  "guest_deleted_and_get_404": true,
+  "frontier_live_function_and_continuation_verified": false,
+  "pilot_task_runs": 0,
+  "full_evaluation_started": false,
+  "cost_usd": null,
+  "infrastructure_cost_usd": null
+}
