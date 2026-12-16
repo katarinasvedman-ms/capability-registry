@@ -1,0 +1,6 @@
+{
+  "host": "127.0.0.1",
+  "port": 18420,
+  "database": "orders.sqlite",
+  "quote_url": "http://127.0.0.1:18421"
+}

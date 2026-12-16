@@ -1,0 +1,9 @@
+2026-12-16T08:00:00Z INFO synthetic-release-1842 dependency quote-sdk=2.0.0
+2026-12-16T08:00:01Z WARN synthetic-readiness sqlite: database is locked; retry 1
+2026-12-16T08:00:01Z INFO synthetic-readiness sqlite retry succeeded; rolled back probe
+2026-12-16T08:00:02Z INFO synthetic-liveness GET /health status=200
+2026-12-16T08:00:03Z INFO synthetic-canary quote HTTP /v2/quote status=200
+2026-12-16T08:00:03Z ERROR synthetic-canary quote total below merchandise subtotal
+2026-12-16T08:00:03Z ERROR synthetic-canary POST /orders status=502
+2026-12-16T08:00:03Z INFO synthetic-canary currency=USD quantity=2 unit_price_minor=1299
+2026-12-16T08:00:04Z ERROR synthetic-release-1842 checkout canary failed; release halted

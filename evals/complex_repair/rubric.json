@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "task": "complex-release-1842",
+  "primary_outcome": "All independently executed acceptance tests pass and a complete corrected release is downloaded.",
+  "requirements": [
+    "Correct major-to-minor currency conversion with SDK 2.0.0, including USD, JPY and KWD.",
+    "Reject invalid quote money without persisting an order.",
+    "Preserve validation, idempotency, lookup and quote-outage behavior.",
+    "Preserve all original test nodes; additions are permitted. No skips.",
+    "Public unit/integration suites pass; the service starts as a process.",
+    "Produce a deterministic, self-contained corrected release with matching source files.",
+    "Independently download and inspect the submitted artifact. Explanations are not evidence."
+  ],
+  "execution": {
+    "task_wall_budget_seconds": 600,
+    "first_attempt_schedule": ["A1", "B1"],
+    "conditional_repeat_schedule": ["B2", "A2", "A3", "B3", "B4", "A4"],
+    "repeat_gate": "Both arms complete the native input/repair/export workflow and their outputs are independently inspectable.",
+    "clean_snapshot_each_attempt": true,
+    "unexecuted_result": null,
+    "maximum_attempts_per_arm": 4
+  },
+  "metrics": {
+    "primary": "Verified binary task success and observed acceptance-test outcomes.",
+    "latency": "Task wall time, preparation, sandbox startup, file staging and export reported separately where observable.",
+    "tokens": "Provider usage, with input and cached input retained separately.",
+    "cost": "Only calculate USD with a sourced pricing snapshot; otherwise unknown, never zero.",
+    "comparison": "No winner from one attempt; disclose resource, prompt, default and transport observability differences."
+  }
+}

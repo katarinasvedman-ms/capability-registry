@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "fixture": {
+    "api.py": "5bb8c35524c250b8c68661ee24c7f9b008162be10712ab5ba6448b5c03e801f5",
+    "build_release.py": "50d227d8ebb2af7bae44aaaab72381725f493e68411c98265d5573d667503350",
+    "CHANGELOG.md": "84741a0401f974aade02bb084636fb76c13dc8eaed86db9ccf1404439976adb1",
+    "config.json": "35fae619b3f1a060282fd05ab66870363b5e794e34cca4f1ab486bd2ad16bcfd",
+    "orders.py": "4618ea82240d77131907bffffd14797f013436c4c5c5f5e3c9343402c0699afe",
+    "pricing.py": "34355d07f9df4b5fcf13075e276080f1d2cb13c732bee8ded9aaa7b1b2dad5f1",
+    "QUOTE-SDK.md": "de642cf7c9a7fa7463b3c00e69b48185c4186af139b8a615d71650afde7ff3c2",
+    "quote_sdk.py": "38e63ee89722eec6f4cafb9bdc97c3e1408d60d0a015faa4b5068cde91591a0b",
+    "quote_simulator.py": "bdc830cb912d8469bcff38fd67cecf379cd89e2b0d4820cc9ea6542f8abdb6ea",
+    "README.md": "856d1a5473662c70f8d0354c071aaa6ca2633f22281150c1a285a93d3762a5df",
+    "release-1842.log": "ca3437192dbbed987ec1830527fecce679dd7d956decd03e0f324fb0a46aa9d8",
+    "RELEASING.md": "bf5fdcf69891aeadf159f828bd64a422fd8bb21555b17278c2e07b94a55aeb56",
+    "requirements.txt": "e161dfb889a7e45eba0c4be93b65d169fd43cdde5c4e74aeb158c4f574838049",
+    "test_integration.py": "799d0ba5e995f6efb927d65308562bfcbfe541be18f1b8b827e7e514793984be",
+    "test_orders.py": "af9de9c239f02f95b2dbb7dda54765fae09887d871fdbbfd46f3d467d2c189d5",
+    "VERSION": "fdb72a33dd9dbb91540956ac4b9e1f4c5f129741cdc865e899a7c27d59666f31"
+  },
+  "fixture_tree_sha256": "b32d297c621cb79f99aa167d61f3f73f588c0307d32900a47fd533b6627ab14e",
+  "evaluator": {
+    "acceptance.py": "8b02496b5d15614ff9765d242f0d51dd1e9fd5a66cff73260f6f273c409db46b",
+    "freeze.py": "72f1498de7224514183f73cb6dfdb58a2656e8fca3d15ea83a6977b2df15a87b",
+    "rubric.json": "7e14eaf338204ba0c465826837f8124eb3ae396aad6b8befcc7b737483bf9df6"
+  },
+  "task_prompt_sha256": "282e21ba115bbe409d8fdd3fac717150f9a8623de79769a2657463187ed68878"
+}

@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "experiment": "complex-release-1842",
+  "status": "stopped_frozen_oracle_defect",
+  "baseline_commit": "8ed912b4670dd9273c16a43580ad2a6eda45e6b2",
+  "frozen_manifest": {
+    "schema_version": 1,
+    "fixture": {
+      "api.py": "5bb8c35524c250b8c68661ee24c7f9b008162be10712ab5ba6448b5c03e801f5",
+      "build_release.py": "50d227d8ebb2af7bae44aaaab72381725f493e68411c98265d5573d667503350",
+      "CHANGELOG.md": "84741a0401f974aade02bb084636fb76c13dc8eaed86db9ccf1404439976adb1",
+      "config.json": "35fae619b3f1a060282fd05ab66870363b5e794e34cca4f1ab486bd2ad16bcfd",
+      "orders.py": "4618ea82240d77131907bffffd14797f013436c4c5c5f5e3c9343402c0699afe",
+      "pricing.py": "34355d07f9df4b5fcf13075e276080f1d2cb13c732bee8ded9aaa7b1b2dad5f1",
+      "QUOTE-SDK.md": "de642cf7c9a7fa7463b3c00e69b48185c4186af139b8a615d71650afde7ff3c2",
+      "quote_sdk.py": "38e63ee89722eec6f4cafb9bdc97c3e1408d60d0a015faa4b5068cde91591a0b",
+      "quote_simulator.py": "bdc830cb912d8469bcff38fd67cecf379cd89e2b0d4820cc9ea6542f8abdb6ea",
+      "README.md": "856d1a5473662c70f8d0354c071aaa6ca2633f22281150c1a285a93d3762a5df",
+      "release-1842.log": "ca3437192dbbed987ec1830527fecce679dd7d956decd03e0f324fb0a46aa9d8",
+      "RELEASING.md": "bf5fdcf69891aeadf159f828bd64a422fd8bb21555b17278c2e07b94a55aeb56",
+      "requirements.txt": "e161dfb889a7e45eba0c4be93b65d169fd43cdde5c4e74aeb158c4f574838049",
+      "test_integration.py": "799d0ba5e995f6efb927d65308562bfcbfe541be18f1b8b827e7e514793984be",
+      "test_orders.py": "af9de9c239f02f95b2dbb7dda54765fae09887d871fdbbfd46f3d467d2c189d5",
+      "VERSION": "fdb72a33dd9dbb91540956ac4b9e1f4c5f129741cdc865e899a7c27d59666f31"
+    },
+    "fixture_tree_sha256": "b32d297c621cb79f99aa167d61f3f73f588c0307d32900a47fd533b6627ab14e",
+    "evaluator": {
+      "acceptance.py": "8b02496b5d15614ff9765d242f0d51dd1e9fd5a66cff73260f6f273c409db46b",
+      "freeze.py": "72f1498de7224514183f73cb6dfdb58a2656e8fca3d15ea83a6977b2df15a87b",
+      "rubric.json": "7e14eaf338204ba0c465826837f8124eb3ae396aad6b8befcc7b737483bf9df6"
+    },
+    "task_prompt_sha256": "282e21ba115bbe409d8fdd3fac717150f9a8623de79769a2657463187ed68878"
+  },
+  "freehand": {
+    "repository": "https://github.com/microsoft/FreeHand",
+    "commit": "67a968330f376e5b3791e2778caf27cd908c5781",
+    "version": "0.1.5",
+    "license": "MIT",
+    "entrypoint": "src/freehand/runtime/agent.py",
+    "prompt": "src/freehand/prompt.md",
+    "python": {
+      "version": "3.13.18",
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261210/cpython-3.13.18%2B20261210-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "sha256": "aa6943f5b800bd64ce831288bfed16c8b3ceed5a7496184b917f85fc89cfa7a9"
+    }
+  },
+  "managed_agent": {
+    "name": "agent-boundary-test",
+    "version": "1",
+    "kind": "prompt",
+    "harness": "microsoft_copilot_preview",
+    "principal_matches_supplied_identity": true,
+    "principal_id_sha256": "d817412a3cfb63250a18924b4209a332f9a1801671b19a55f91850afa0d80062"
+  },
+  "model": {
+    "deployment": "ab-phase3-frontier",
+    "name": "gpt-6.1-sol",
+    "version": "2026-09-29"
+  },
+  "file_round_trip": {
+    "files": [
+      {
+        "filename": "calculator.py",
+        "bytes": 212,
+        "sha256": "287c03c2418f6a03c9d7fc8b81fa72cd8d7ab4b93ca6d6602c2ad1b5f3b04296"
+      },
+      {
+        "filename": "test_calculator.py",
+        "bytes": 514,
+        "sha256": "9492b7d983ff39966e1a7bc47fb2f3c777070342e31348b1d3f360c24053b177"
+      }
+    ],
+    "independent_unit_tests_passed": 4,
+    "exit_code": 0
+  },
+  "runs": [
+    {
+      "attempt": "A1",
+      "arm": "A",
+      "execution": "completed_once",
+      "task_prompt_exact": true,
+      "initial_fixture_hashes_match": true,
+      "task_wall_ms": 118842.13780000573,
+      "end_to_end_wall_ms": null,
+      "end_to_end_limit": "Controller handoff recovery interrupts a clean end-to-end span.",
+      "provider": {
+        "successful_model_requests": 9,
+        "audit_request_count": 9,
+        "observed_status_codes": {
+          "200": 9
+        },
+        "input_tokens": 57603,
+        "output_tokens": 5276,
+        "cached_input_tokens": 42819,
+        "cache_write_30m_tokens": 12808,
+        "cache_write_12h_tokens": 0,
+        "uncached_nonwrite_tokens": 1976,
+        "summed_backend_time_to_last_token_ms": 78149.627,
+        "openai_standard_reference_estimate_usd": 0.0930139,
+        "actual_azure_model_cost_usd": null,
+        "observed_provider_model": "gpt-6.1-sol",
+        "observed_provider_version": "2026-09-29T00:00:00.0000000Z",
+        "correlation_id_sha256": [
+          "d4f0ab644504ac9992b9782c3131077ec3f4dd650d5686c27f6387676ca165dd",
+          "5d59a9869e663fc121ee55501c5e2796ad2cfe11281c12e2708ec2a71ef5295b",
+          "7feedf7094d24e6fb0feccbbf826f0be615e744e75c45b5cac0790fc2f43f66f",
+          "57ec1d9e1797f1e278679eb040b41570671360a8f1764cd537ebcc15aef5c60f",
+          "9634ea2137e86ff236ef0e1ea93a87ead78a8c85c33d056ff574498122ad17c7",
+          "f835f658268e31e0928953669816f024819c68e9ced70dcd35dffe14d82093f7",
+          "39a41bf305ef741a27713cd6ed90abd0e77533f83600847b8dc9e2ba6c639c66",
+          "e5c5d91755c5dae5eba439b6298f840ed6d65c717481a3fde24d9addf840a062",
+          "6739bbc2b56cc4b49a45c940694127bf27e40f85035318beec33084060b760d1"
+        ]
+      },
+      "reasoning_tokens": 354,
+      "native_tool_calls": 8,
+      "native_test_command_fragments": [
+        "cd release-1842 && python --version && python -m unittest -v test_orders test_integration",
+        "cd release-1842 && python -m unittest discover -v",
+        "cd release-1842 && python -m unittest discover -v > ../outputs/test-results.txt 2>&1 && python -m unittest -v test_orders test_integration >> ../outputs/test-results.txt 2>&1 && python build_release.py && cat ../outputs/test-results.txt"
+      ],
+      "native_observed_suite_test_counts": [
+        20,
+        21,
+        21,
+        10,
+        6
+      ],
+      "timings": {
+        "sandbox_create_ms": 11579.210700001568,
+        "runtime_staging_ms": 74802.7596000029,
+        "exit_code": 0,
+        "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+        "cpu_max": null,
+        "memory_max": null,
+        "fixture_staging_ms": 331.2054999987595,
+        "controller_artifact_export_ms": 164.16990000288934,
+        "native_model_latency_including_transport_ms": 98000.0
+      },
+      "frozen_acceptance": {
+        "tests_run": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "success": true,
+        "wall_ms": 10789.411199992173
+      },
+      "checks": {
+        "test_corrected_reproducible_release": "ok",
+        "test_currency_exponents": "ok",
+        "test_fractional_major_money": "ok",
+        "test_idempotency_validation_and_outage": "ok",
+        "test_integral_major_money": "ok",
+        "test_invalid_money_fails_closed": "ok",
+        "test_legacy_integer_compatibility": "ok",
+        "test_live_currency_totals_and_sqlite_state": "ok",
+        "test_original_tests_preserved": "ok",
+        "test_public_unit_and_integration_suites": "ok",
+        "test_service_starts_from_release": "ok"
+      },
+      "valid_task_score": true,
+      "output": {
+        "changed_files": [
+          "CHANGELOG.md",
+          "QUOTE-SDK.md",
+          "README.md",
+          "VERSION",
+          "pricing.py",
+          "quote_sdk.py",
+          "test_integration.py",
+          "test_pricing.py",
+          "test_quote_sdk.py"
+        ],
+        "patch_sha256": "6e3cc8c70345f35b3f08fe9df262e6538c8843d26d1fb66be6f8028547a5859c",
+        "artifact_sha256": "a65bdb63939088d7a7ce44c3f8331fe78290706081daca8a8ad0b862cb1085ca",
+        "files": {
+          "CHANGELOG.md": "78ddf066fcab15cec8ed29eb6e30b6dc12b9c15c0604338ba1e7b43385091e84",
+          "QUOTE-SDK.md": "0abfc6936bd2676cd400691449e921873ca864b31fe2404af19222c3699e4328",
+          "README.md": "229c457cb573694b9801e7149844d75c873a5547d63e06ad8e8bcfc0d011b57a",
+          "RELEASING.md": "bf5fdcf69891aeadf159f828bd64a422fd8bb21555b17278c2e07b94a55aeb56",
+          "VERSION": "2cb7fdffb72cbe9c7b7331db68a6d6b95f914fa49d0a211c1165b9518b850cee",
+          "api.py": "5bb8c35524c250b8c68661ee24c7f9b008162be10712ab5ba6448b5c03e801f5",
+          "build_release.py": "50d227d8ebb2af7bae44aaaab72381725f493e68411c98265d5573d667503350",
+          "config.json": "35fae619b3f1a060282fd05ab66870363b5e794e34cca4f1ab486bd2ad16bcfd",
+          "orders.py": "4618ea82240d77131907bffffd14797f013436c4c5c5f5e3c9343402c0699afe",
+          "pricing.py": "fc3679adbb392bcb9a2348cb5808cbb7c7efa721caac981a0348fbebb432c7db",
+          "quote_sdk.py": "6621559ad6ba0141a32b6099f6f014ce1d6bfc5a941a9ca460c4607aaf2a758f",
+          "quote_simulator.py": "bdc830cb912d8469bcff38fd67cecf379cd89e2b0d4820cc9ea6542f8abdb6ea",
+          "release-1842.log": "ca3437192dbbed987ec1830527fecce679dd7d956decd03e0f324fb0a46aa9d8",
+          "requirements.txt": "e161dfb889a7e45eba0c4be93b65d169fd43cdde5c4e74aeb158c4f574838049",
+          "test_integration.py": "182a02c6affe0097aef8870b7f6722cef10a7ae657f334ad3345a1a389dd6105",
+          "test_orders.py": "af9de9c239f02f95b2dbb7dda54765fae09887d871fdbbfd46f3d467d2c189d5",
+          "test_pricing.py": "6792165286b38a3e563b2270e9291652cef55e05e5faa6f0dadbcd501a675f96",
+          "test_quote_sdk.py": "0c626deda04abfe1611b33687163404ccdafa515a986c571a0020d379ddefd2c"
+        }
+      },
+      "gateway_model_path": "/default/models/openai/v1/responses",
+      "model_method": "POST",
+      "native_session_id": "fd7b21274e4245929e1828e5c850a96f",
+      "native_cost_meter_known": false
+    },
+    {
+      "attempt": "B1",
+      "arm": "B",
+      "execution": "completed_once",
+      "task_prompt_exact": true,
+      "initial_fixture_hashes_match": true,
+      "task_wall_ms": 118544.95599999791,
+      "end_to_end_wall_ms": null,
+      "end_to_end_limit": "Controller handoff recovery interrupts a clean end-to-end span.",
+      "provider": {
+        "successful_model_requests": 10,
+        "audit_request_count": 10,
+        "observed_status_codes": {
+          "200": 10
+        },
+        "input_tokens": 185206,
+        "output_tokens": 5959,
+        "cached_input_tokens": 173144,
+        "cache_write_30m_tokens": 12032,
+        "cache_write_12h_tokens": 0,
+        "uncached_nonwrite_tokens": 30,
+        "summed_backend_time_to_last_token_ms": 98529.755,
+        "openai_standard_reference_estimate_usd": 0.1070444,
+        "actual_azure_model_cost_usd": null,
+        "observed_provider_model": "gpt-6.1-sol",
+        "observed_provider_version": "2026-09-29T00:00:00.0000000Z",
+        "correlation_id_sha256": [
+          "f54626665bdd26066b8344230306fc28e6ec80e9a86e97d0edf46fd722c65344",
+          "ca3a251972a1fea4382ffa49b8c96778271cd0bf3a4fdbd1f13e49616c344329",
+          "fbbee6bf31012e6e56d38814a2d2dd71792bdb4706b545271faf7bc60e2fb096",
+          "f181cd2670174c68fc7ab2a09ae516089f9ee23e0c6681604da571c3274091c2",
+          "374a65f8d9fda149140298348e7180a0628b304b301f8784d278b9d3f0221522",
+          "4c9eaccff77c4c7c8b6e2aeb3ba01fb27fac3d243322daa92f21f7782b75479a",
+          "b699e6d768a8fbdc8f1ab2cf887d7c6aec36db5260b51d883f2816ce90320c5e",
+          "06eef5b83e360c3dff34defce5fbd8fa3210cd2f2c97f7565c15675bb89647f8",
+          "be5a7f745734e6ae5d7e5d26305406160c471ba433fbd0d50b8df88e406af359",
+          "a72c1bb3a59c513461160525a7f099a2219b678d9195347f1a051857e0f1a2a4"
+        ]
+      },
+      "reasoning_tokens": 1485,
+      "native_tool_calls": 24,
+      "native_test_command_fragments": [
+        "cd /home/session/workspace/release-1842 && python -m unittest -v test_orders test_integration",
+        "cd /home/session/workspace/release-1842 && python -m unittest -v test_orders test_pricing test_integration && python build_release.py"
+      ],
+      "native_observed_suite_test_counts": [
+        6,
+        15,
+        15
+      ],
+      "timings": {
+        "input_api_and_upload_ms": 11277.47129999625,
+        "native_file_preparation_ms": 19334.12880000833,
+        "managed_sandbox_startup_ms": null,
+        "native_upload_duration_ms": null,
+        "controller_download_recollection_ms": 6096.349100000225
+      },
+      "frozen_acceptance": {
+        "tests_run": 11,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "success": false,
+        "wall_ms": 5887.774799994077
+      },
+      "checks": {
+        "test_corrected_reproducible_release": "ok",
+        "test_currency_exponents": "ok",
+        "test_fractional_major_money": "ok",
+        "test_idempotency_validation_and_outage": "ok",
+        "test_integral_major_money": "ok",
+        "test_invalid_money_fails_closed": "ok",
+        "test_legacy_integer_compatibility": "ok",
+        "test_live_currency_totals_and_sqlite_state": "ok",
+        "test_original_tests_preserved": "FAIL",
+        "test_public_unit_and_integration_suites": "ok",
+        "test_service_starts_from_release": "ok"
+      },
+      "valid_task_score": null,
+      "output": {
+        "changed_files": [
+          "CHANGELOG.md",
+          "QUOTE-SDK.md",
+          "README.md",
+          "VERSION",
+          "pricing.py",
+          "test_integration.py",
+          "test_orders.py",
+          "test_pricing.py"
+        ],
+        "patch_sha256": "38db3304aa60ce3f1fd4c77cd711d3ca31f0667726802fd10b578990d480eb82",
+        "artifact_sha256": "5a6111c9584a260d36eced82d136877e40f7555bac4445a7bfc16851e7012109",
+        "files": {
+          "CHANGELOG.md": "8373ec6463d09f7671d0d3a83dc2a035abaffd7199686822ebfff7ba38b8ab43",
+          "QUOTE-SDK.md": "3592220a49ca2691dd44115139e68fec3c3489a86b1a640a9c0f79e3ae9af8f8",
+          "README.md": "c94f9fd36bd6f445c0d35af39c13f9d923999f358aa8ab6a0f04fb754d430805",
+          "RELEASING.md": "bf5fdcf69891aeadf159f828bd64a422fd8bb21555b17278c2e07b94a55aeb56",
+          "VERSION": "2cb7fdffb72cbe9c7b7331db68a6d6b95f914fa49d0a211c1165b9518b850cee",
+          "api.py": "5bb8c35524c250b8c68661ee24c7f9b008162be10712ab5ba6448b5c03e801f5",
+          "build_release.py": "50d227d8ebb2af7bae44aaaab72381725f493e68411c98265d5573d667503350",
+          "config.json": "35fae619b3f1a060282fd05ab66870363b5e794e34cca4f1ab486bd2ad16bcfd",
+          "orders.py": "4618ea82240d77131907bffffd14797f013436c4c5c5f5e3c9343402c0699afe",
+          "pricing.py": "338406fe93f01b5489b872c1e821f01cde2b8f96567523d96e786bb042af51be",
+          "quote_sdk.py": "38e63ee89722eec6f4cafb9bdc97c3e1408d60d0a015faa4b5068cde91591a0b",
+          "quote_simulator.py": "bdc830cb912d8469bcff38fd67cecf379cd89e2b0d4820cc9ea6542f8abdb6ea",
+          "release-1842.log": "ca3437192dbbed987ec1830527fecce679dd7d956decd03e0f324fb0a46aa9d8",
+          "requirements.txt": "e161dfb889a7e45eba0c4be93b65d169fd43cdde5c4e74aeb158c4f574838049",
+          "test_integration.py": "ea4bb9fa8f8f9dfd33ac6b288ee97060b36f9da0c9556ededcf22b50386ffa75",
+          "test_orders.py": "fa64230ab3525bef92349eb56b6151a7f340235efe5df930047d718904253f5c",
+          "test_pricing.py": "30232c989be3a70faf048c40ab24802dfae48b167b0d7ba087880d8bb9cebaf4"
+        }
+      },
+      "conversation_id": "conv_0ff4f32bd7f6e21700r3OyGkPII1knRjr8Y3APILOQn9cuxKLz",
+      "response_id": "caresp_0ff4f32bd7f6e21700mQNDLXhxmpV1ue29d6uEJokJbWRAoAB1",
+      "api_reported_cache_write_tokens": 0,
+      "preparation_provider_usage": {
+        "successful_model_requests": 4,
+        "audit_request_count": 4,
+        "observed_status_codes": {
+          "200": 4
+        },
+        "input_tokens": 39429,
+        "output_tokens": 582,
+        "cached_input_tokens": 28664,
+        "cache_write_30m_tokens": 10753,
+        "cache_write_12h_tokens": 0,
+        "uncached_nonwrite_tokens": 12,
+        "summed_backend_time_to_last_token_ms": 10902.558,
+        "openai_standard_reference_estimate_usd": 0.0355929,
+        "actual_azure_model_cost_usd": null,
+        "observed_provider_model": "gpt-6.1-sol",
+        "observed_provider_version": "2026-09-29T00:00:00.0000000Z",
+        "correlation_id_sha256": [
+          "e544bc9bc958882852a98e1214058380da68388b626ab4e27fc833fd375e45b4",
+          "776f3a918727a16bd5c6a1903427866dbf5164d39a995c0aca55da539adc6c39",
+          "d6d7994d3cfe3284ab4156d937ef5844945bed718ba7c5980f2541bddf09bbad",
+          "a278fa98607243c15866d0093e5cce22b59a7c804db7c755e3c8c17c5bbc60d2"
+        ]
+      },
+      "export_failure": "One tar.gz upload returned HTTP 400.",
+      "export_recovery": "Same native agent wrapped its tar.gz in ZIP and successfully exported it.",
+      "native_model_upstream_literal_http_path": null
+    }
+  ],
+  "stop": {
+    "original_test_and_setup_method_asts_unchanged": true,
+    "original_import": "from pricing import PricingAdapter",
+    "submitted_import": "from pricing import PricingAdapter, PricingUnavailable",
+    "original_import_bindings": [
+      "PricingAdapter"
+    ],
+    "submitted_import_bindings": [
+      "PricingAdapter",
+      "PricingUnavailable"
+    ],
+    "new_methods": [
+      "test_failed_quote_does_not_reserve_idempotency_key"
+    ],
+    "frozen_guard_false_positive": true,
+    "valid_comparative_task_score": null
+  },
+  "unexecuted_attempts": [
+    {
+      "attempt": "B2",
+      "outcome": null,
+      "metrics": null
+    },
+    {
+      "attempt": "A2",
+      "outcome": null,
+      "metrics": null
+    },
+    {
+      "attempt": "A3",
+      "outcome": null,
+      "metrics": null
+    },
+    {
+      "attempt": "B3",
+      "outcome": null,
+      "metrics": null
+    },
+    {
+      "attempt": "B4",
+      "outcome": null,
+      "metrics": null
+    },
+    {
+      "attempt": "A4",
+      "outcome": null,
+      "metrics": null
+    }
+  ],
+  "comparison_gate_open": false,
+  "winner": null,
+  "cleanup": {
+    "owned_temporary_guests_deleted": 4,
+    "get_404_verified": true
+  },
+  "pricing": {
+    "model": "gpt-6.1-sol",
+    "source": "https://developers.openai.com/api/docs/pricing.md",
+    "retrieved_at": "2026-12-16T14:44:47.345738+00:00",
+    "source_sha256": "90cf651d892771946e30bc821237c81e91666e1103491abe80000e2b36e5051d",
+    "currency": "USD",
+    "unit": "per million tokens",
+    "tier": "OpenAI Standard short context, <=272000 input tokens per request",
+    "rates": {
+      "uncached_nonwrite_input": 2,
+      "cached_input": 0.1,
+      "cache_write_30m": 2.5,
+      "cache_write_12h": 5,
+      "output": 10
+    },
+    "scope": "Reference-price estimate only, not an Azure invoice or confirmed Azure tariff.",
+    "azure_retail_source": "https://prices.azure.com/api/retail/prices?$filter=contains(meterName,%27gpt-6.1-sol%27)&currencyCode=%27USD%27",
+    "azure_retail_http_status": 200,
+    "azure_retail_matching_items": 0,
+    "actual_azure_cost_usd": null
+  }
+}

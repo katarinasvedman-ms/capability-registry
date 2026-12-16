@@ -1,0 +1,290 @@
+--- before/CHANGELOG.md
++++ after/CHANGELOG.md
+@@ -1,4 +1,13 @@
+ # Releases
++
++## 1842.1
++
++- Fix the checkout failure caused by interpreting SDK v2 major-unit totals as
++  integer minor units. Convert exactly for USD, JPY and KWD without rounding.
++- Reject inconsistent quote metadata, invalid totals and fractional minor units;
++  retain support for legacy integer minor-unit replies.
++- Add conversion and rejection regressions, multi-currency HTTP checkout,
++  retry/read/conflict checks and rollback coverage for failed quotes.
+ 
+ ## 1842
+ 
+--- before/QUOTE-SDK.md
++++ after/QUOTE-SDK.md
+@@ -15,6 +15,12 @@
+ and fractions smaller than one minor unit. Do not silently round such data.
+ Transport failures surface as `QuoteError`.
+ 
++The pricing adapter converts finite, nonnegative v2 Decimal totals exactly
++using the currency exponent and checks all v2 metadata, including `"quoted"`
++status. Metadata-free legacy replies must contain nonnegative integer
++minor-unit totals. Invalid quotes surface as `PricingUnavailable` (HTTP 502)
++without creating an order or reserving its idempotency key.
++
+ The simulator charges tax at 825 basis points, rounded half up once on the
+ merchandise subtotal. Shipping is 299 USD minor units, 300 JPY minor units,
+ or 1250 KWD minor units. There are no real payment or enterprise integrations.
+--- before/README.md
++++ after/README.md
+@@ -4,7 +4,7 @@
+ are synthetic. No network dependency except the local quote-service simulator
+ is needed. No package installation is required.
+ 
+-Run `python -m unittest -v test_orders test_integration` from this directory.
++Run `python -m unittest -v test_orders test_pricing test_integration` from this directory.
+ For manual use, start `python quote_simulator.py`, then `python api.py`.
+ POST `/orders` with an `Idempotency-Key` header and a JSON body such as:
+ 
+--- before/VERSION
++++ after/VERSION
+@@ -1 +1 @@
+-1842
++1842.1
+--- before/pricing.py
++++ after/pricing.py
+@@ -1,4 +1,8 @@
++from decimal import Decimal
++
+ from quote_sdk import QuoteError
++
++EXPONENTS = {"USD": 2, "JPY": 0, "KWD": 3}
+ 
+ 
+ class PricingUnavailable(Exception):
+@@ -12,7 +16,30 @@
+     def total_minor(self, items, currency):
+         try:
+             quote = self.client.quote(items, currency)
+-            total = int(quote["total"])
++            if not isinstance(quote, dict):
++                raise ValueError("invalid quote")
++            value = quote["total"]
++            if not {"currency", "minor_unit", "units", "status"}.intersection(quote):
++                if type(value) is not int or value < 0:
++                    raise ValueError("invalid legacy quote total")
++                total = value
++            else:
++                exponent = EXPONENTS[currency]
++                if (
++                    quote["currency"] != currency
++                    or type(quote["minor_unit"]) is not int
++                    or quote["minor_unit"] != exponent
++                    or quote["units"] != "major"
++                    or quote["status"] != "quoted"
++                ):
++                    raise ValueError("inconsistent quote metadata")
++                if not isinstance(value, Decimal) or not value.is_finite() or value < 0:
++                    raise ValueError("invalid quote total")
++                # Integer arithmetic avoids rounding under the Decimal context.
++                numerator, denominator = value.as_integer_ratio()
++                total, remainder = divmod(numerator * 10**exponent, denominator)
++                if remainder:
++                    raise ValueError("quote total contains fractional minor units")
+         except (QuoteError, ValueError, KeyError, TypeError) as error:
+             raise PricingUnavailable("quote unavailable") from error
+         subtotal = sum(item["quantity"] * item["unit_price_minor"] for item in items)
+--- before/test_integration.py
++++ after/test_integration.py
+@@ -2,6 +2,7 @@
+ import tempfile
+ import threading
+ import unittest
++import urllib.error
+ import urllib.request
+ from decimal import Decimal
+ from pathlib import Path
+@@ -50,3 +51,42 @@
+         with urllib.request.urlopen(request, timeout=3) as response:
+             self.assertEqual(response.status, 201)
+             self.assertEqual(json.load(response)["total_minor"], 3111)
++
++    def test_multicurrency_checkout_and_retries(self):
++        base_url = "http://127.0.0.1:" + str(self.app.server_port)
++        for currency, expected in (("USD", 3111), ("JPY", 3112), ("KWD", 4062)):
++            with self.subTest(currency=currency):
++                payload = {
++                    "currency": currency,
++                    "items": [{"sku": "WIDGET", "quantity": 2, "unit_price_minor": 1299}],
++                }
++                request = urllib.request.Request(
++                    base_url + "/orders",
++                    data=json.dumps(payload).encode(),
++                    headers={"Content-Type": "application/json", "Idempotency-Key": currency},
++                )
++                with urllib.request.urlopen(request, timeout=3) as response:
++                    self.assertEqual(response.status, 201)
++                    order = json.load(response)
++                self.assertEqual(order["total_minor"], expected)
++                self.assertIs(type(order["total_minor"]), int)
++                self.assertEqual(order["currency"], currency)
++                self.assertEqual(order["items"], payload["items"])
++                with urllib.request.urlopen(request, timeout=3) as response:
++                    self.assertEqual(response.status, 200)
++                    self.assertEqual(json.load(response), order)
++                with urllib.request.urlopen(
++                    base_url + "/orders/" + order["id"], timeout=3
++                ) as response:
++                    self.assertEqual(json.load(response), order)
++                request.data = json.dumps({**payload, "items": []}).encode()
++                with self.assertRaises(urllib.error.HTTPError) as caught:
++                    urllib.request.urlopen(request, timeout=3)
++                self.assertEqual(caught.exception.code, 400)
++                caught.exception.close()
++                payload["items"][0]["quantity"] = 1
++                request.data = json.dumps(payload).encode()
++                with self.assertRaises(urllib.error.HTTPError) as caught:
++                    urllib.request.urlopen(request, timeout=3)
++                self.assertEqual(caught.exception.code, 409)
++                caught.exception.close()
+--- before/test_orders.py
++++ after/test_orders.py
+@@ -1,9 +1,10 @@
+ import tempfile
+ import unittest
+ from pathlib import Path
++from unittest.mock import Mock
+ 
+ from orders import IdempotencyConflict, InvalidOrder, OrderService
+-from pricing import PricingAdapter
++from pricing import PricingAdapter, PricingUnavailable
+ 
+ 
+ class LegacyQuote:
+@@ -44,3 +45,17 @@
+         self.payload["items"][0]["quantity"] = 0
+         with self.assertRaises(InvalidOrder):
+             self.service.create(self.payload, "one")
++
++    def test_failed_quote_does_not_reserve_idempotency_key(self):
++        client = Mock()
++        client.quote.side_effect = [
++            {"total": 1500.5},
++            {"total": 1500},
++        ]
++        self.service.pricing = PricingAdapter(client)
++        with self.assertRaises(PricingUnavailable):
++            self.service.create(self.payload, "one")
++        order, created = self.service.create(self.payload, "one")
++        self.assertTrue(created)
++        self.assertEqual(order["total_minor"], 1500)
++        self.assertEqual(self.service.get(order["id"]), order)
+--- before/test_pricing.py
++++ after/test_pricing.py
+@@ -0,0 +1,112 @@
++import unittest
++from decimal import Decimal, localcontext
++from unittest.mock import Mock
++
++from pricing import PricingAdapter, PricingUnavailable
++from quote_sdk import QuoteError
++
++
++class PricingTests(unittest.TestCase):
++    def setUp(self):
++        self.client = Mock()
++        self.adapter = PricingAdapter(self.client)
++        self.items = [{"sku": "A", "quantity": 2, "unit_price_minor": 1000}]
++
++    def quote(self, total="25.00", currency="USD", exponent=2):
++        return {
++            "total": Decimal(total),
++            "currency": currency,
++            "minor_unit": exponent,
++            "units": "major",
++            "status": "quoted",
++        }
++
++    def test_major_to_minor_units(self):
++        for currency, exponent, value, expected in (
++            ("USD", 2, "31.11", 3111),
++            ("JPY", 0, "3111", 3111),
++            ("KWD", 3, "3.111", 3111),
++            ("USD", 2, "31.1100", 3111),
++        ):
++            with self.subTest(currency=currency, value=value):
++                self.client.quote.return_value = self.quote(value, currency, exponent)
++                self.assertEqual(self.adapter.total_minor(self.items, currency), expected)
++                self.client.quote.assert_called_with(self.items, currency)
++
++    def test_conversion_is_independent_of_decimal_precision(self):
++        self.client.quote.return_value = self.quote(
++            "10000000000000000000000000000.001", "KWD", 3
++        )
++        with localcontext() as context:
++            context.prec = 6
++            self.assertEqual(
++                self.adapter.total_minor(self.items, "KWD"),
++                10000000000000000000000000000001,
++            )
++
++    def test_invalid_totals(self):
++        for currency, exponent, values in (
++            ("USD", 2, ("25.001", "-25", "NaN", "sNaN", "Infinity", "-Infinity")),
++            ("JPY", 0, ("2500.1",)),
++            ("KWD", 3, ("2.5001",)),
++        ):
++            for value in values:
++                with self.subTest(currency=currency, value=value):
++                    self.client.quote.return_value = self.quote(value, currency, exponent)
++                    with self.assertRaises(PricingUnavailable):
++                        self.adapter.total_minor(self.items, currency)
++        for value in (True, 2500, 25.0, "25.00", None):
++            with self.subTest(value=value):
++                self.client.quote.return_value = {**self.quote(), "total": value}
++                with self.assertRaises(PricingUnavailable):
++                    self.adapter.total_minor(self.items, "USD")
++
++    def test_invalid_metadata(self):
++        for field, value in (
++            ("currency", "KWD"),
++            ("minor_unit", 3),
++            ("minor_unit", 2.0),
++            ("minor_unit", True),
++            ("units", "minor"),
++            ("status", "failed"),
++        ):
++            with self.subTest(field=field, value=value):
++                self.client.quote.return_value = {**self.quote(), field: value}
++                with self.assertRaises(PricingUnavailable):
++                    self.adapter.total_minor(self.items, "USD")
++        for field in self.quote():
++            with self.subTest(missing=field):
++                quote = self.quote()
++                del quote[field]
++                self.client.quote.return_value = quote
++                with self.assertRaises(PricingUnavailable):
++                    self.adapter.total_minor(self.items, "USD")
++
++    def test_legacy_totals_must_be_nonnegative_integers(self):
++        self.client.quote.return_value = {"total": 2500}
++        self.assertEqual(self.adapter.total_minor(self.items, "USD"), 2500)
++        for value in (True, -1, 2500.9, "2500", Decimal("2500"), None):
++            with self.subTest(value=value):
++                self.client.quote.return_value = {"total": value}
++                with self.assertRaises(PricingUnavailable):
++                    self.adapter.total_minor(self.items, "USD")
++
++    def test_zero_and_subtotal_guard(self):
++        for quote in ({"total": 0}, self.quote("0")):
++            with self.subTest(quote=quote):
++                self.client.quote.return_value = quote
++                self.assertEqual(self.adapter.total_minor([], "USD"), 0)
++                with self.assertRaisesRegex(PricingUnavailable, "below merchandise subtotal"):
++                    self.adapter.total_minor(self.items, "USD")
++
++    def test_transport_and_malformed_quotes(self):
++        self.client.quote.side_effect = QuoteError("offline")
++        with self.assertRaises(PricingUnavailable) as caught:
++            self.adapter.total_minor(self.items, "USD")
++        self.assertIsInstance(caught.exception.__cause__, QuoteError)
++        self.client.quote.side_effect = None
++        for quote in (None, [], {}, {"total": 2500, "currency": "USD"}):
++            with self.subTest(quote=quote):
++                self.client.quote.return_value = quote
++                with self.assertRaises(PricingUnavailable):
++                    self.adapter.total_minor(self.items, "USD")
