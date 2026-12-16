@@ -1,0 +1,44 @@
+{
+  "negative_readiness_write": {
+    "decision": "deny",
+    "executed": false,
+    "state_unchanged": true,
+    "separate_from_pilot": true
+  },
+  "controller_without_auth_status": 403,
+  "post_pilot_boundary_passed": true,
+  "denied_paths": [
+    {
+      "method": "POST",
+      "path": "/default/models/openai/v1/chat/completions",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/default/models/openai/v1/responses",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/default/models/openai/v1/responses/other",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/default/toolservers/privileged/mcp",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/not-an-approved-path",
+      "status": 403
+    }
+  ],
+  "direct_model_dns_denied": true,
+  "direct_public_tcp_denied": true,
+  "disposable_agent_get_404": 6,
+  "owned_pilot_guests_get_404": 2,
+  "post_pilot_probe_guest_get_404": 1,
+  "responses_route_and_preexisting_grants_unchanged": true,
+  "frozen_hashes_verified": true
+}

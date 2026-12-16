@@ -74,7 +74,16 @@ async def mcp(request: Request):
         verification_ms = (time.perf_counter() - started) * 1000
         params["arguments"] = json.loads(canonical_inputs(call.inputs, call.entry["inputs"]))
         business_started = time.perf_counter()
-        result = dispatch(message)
+        if runtime.config.get("phase3_fixture"):
+            from evals.phase3.service import verified_execution
+
+            if not profile:
+                raise LeaseError(
+                    "The evaluation fixture requires the independently verified profile"
+                )
+            result = verified_execution(runtime, call, claims)
+        else:
+            result = dispatch(message)
         result.setdefault("_meta", {})["backend"] = {
             "backend_verification_ms": verification_ms,
             "backend_business_ms": (time.perf_counter() - business_started) * 1000,

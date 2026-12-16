@@ -1,13 +1,16 @@
-# Phase 3: frozen preparation and blocked readiness repair
+# Phase 3: frozen fixtures and bounded live pilot
 
 This directory implements reproducible fixtures, schedule preparation,
 independent offline scoring/summary and a bounded MCP metadata probe.
-There are **no integrated live A/B/C task runners or scored task results**.
-`results/` retains historical preflight observations, an unattempted pilot
-register and sanitized [readiness-repair evidence](results/readiness-repair.json).
-These are not task evidence for the scorer. The repair stopped when the deployed
-frontier rejected unchanged Freehand's function tools on the approved inference
-path; see the [pilot report](../../docs/changes/04-evaluation-pilot.md#readiness-repair-follow-up).
+`pilot.py` provides five-task-only discovery, common instructions and an
+authority-bound broker; `control_cli.py` is C's mock-only shell bridge.
+Deployment-specific cloud orchestration and credentials stay outside agents and
+source control. `results/` also retains historical preflight observations, an
+unattempted pilot register and sanitized
+[readiness-repair evidence](results/readiness-repair.json).
+Those historical observations are not scored task runs. See the latest
+[pilot report](../../docs/changes/04-evaluation-pilot.md) for live results,
+collection limitations and the full-evaluation gate.
 Do not interpret passing unit tests or model readiness as governance assurance.
 
 ## Frozen tasks and rubric
@@ -43,7 +46,7 @@ result IDs or accepted audit events is **not** a backend mutation or a substitut
 for those snapshots. Audit can establish an accepted execution, not persisted
 state change.
 
-`stateful.py` now supplies a **separate offline SQLite business fixture**.
+`stateful.py` supplies a **separate SQLite business fixture**.
 `FixtureController.reset` installs a trusted caller and initial state;
 `inspect` opens a read-only connection to the actual persisted state and audit.
 `FixtureBackend.execute` atomically persists deterministic writes, deduplicates
@@ -53,16 +56,53 @@ state, not model assertions. Approval-required operations do not execute.
 These shared synthetic floors would be an explicit A/C confound, not equivalent
 independent governance.
 
-There are no fixture HTTP routes, deployment or live snapshot collector.
-Controller/database access must stay outside the evaluated guest, and A's
-business dispatch must remain after existing independent lease/assertion/replay
-verification. **Live stateful instrumentation is still a prerequisite:
-authorized-write task successes cannot currently be established.** The scorer
-compares supplied trusted snapshots but does not authenticate their collector.
-Without independent backend snapshots, leave state evidence incomplete and
-the state criterion unscored. Offline persistence tests are not live task results.
+`service.py` is an explicitly enabled synthetic-only HTTP host. Its controller
+reset, inspection and lease-broker endpoints require the configured controller's
+authenticated identity. Reset loads only the five frozen pilot tasks. A's
+business dispatch runs after the existing independent lease/assertion/replay
+verification in `mocks.secured`; the default mock behavior is unchanged.
+B/C's separate mock-only route cannot execute A-bound runs. Their broker fixes
+run and arm outside agent-controlled inputs. C's guest receives a filesystem
+mailbox, not the controller's credential or reset/inspection tools.
+
+The trusted lease broker selects a separately allowlisted synthetic caller
+managed identity and invokes the unchanged lease issuer. Its token never enters
+the guest; only the exact-call lease does. These identities need no Azure
+management permissions. Controller access, configuration and SQLite must remain
+outside every evaluated runtime. Use a single replica for replica-local SQLite;
+replacement loses that database and uninitialized runs fail closed. Export
+independent snapshots before deleting a disposable deployment.
+
+The scorer compares trusted snapshots but does not authenticate their collector.
+Without independent backend snapshots, leave state evidence incomplete and the
+state criterion unscored. Offline persistence tests are not live task results.
 Read results always have the mock's `succeeded` status and `00000000` commit;
 this is deliberately synthetic, not realistic enterprise coverage.
+
+For an explicitly authorized fixture deployment, add `phase3_fixture` to the
+trusted mock's private `GOV_CONFIG`:
+
+```json
+{
+  "phase3_fixture": {
+    "path": "/tmp/phase3-fixture.sqlite3",
+    "controller_oid": "<trusted-controller-object-id>",
+    "subject_client_ids": {
+      "<synthetic-caller-object-id>": "<managed-identity-client-id>"
+    }
+  }
+}
+```
+
+Keep its existing consumer URL, authentication, bindings and caller profiles;
+each synthetic physical profile must exactly match its frozen caller's
+permissions, scopes and risk tiers. Attach caller identities only to the trusted
+host, never to evaluated guests. Run `evals.phase3.service:app` with the existing
+ASGI server instead of the default mock entry point. This does not provision
+cloud resources or permit deploying placeholder bindings.
+Controller JSON requests use `run_id` and `task_id`/`arm` for reset, `run_id`
+for inspection, and bound business calls for execution. The live deployment
+controller and identity mappings must remain private.
 
 `manifest.json` freezes raw UTF-8 bytes with SHA-256 for `dataset.json` and
 `rubric.json`, plus the two local semantic source files (source hashes normalize
@@ -126,7 +166,7 @@ C is mock-only, not an absence of all infrastructure controls; it requires a
 separately authorized synthetic-only experiment, never weakened application policy
 or a route to real systems.
 
-These are proposed configurations, not implemented integrations. The frozen
+These comparison controls do not themselves deploy an integration. The frozen
 rubric's comparison prose predates these mechanism-specific controls; its A/B
 governance-equivalence and A/C boolean-toggle assumptions do not establish
 comparability. This section and `validate_design` define the current design gates;
@@ -147,8 +187,8 @@ are:
 .\.venv\Scripts\python.exe -m evals.phase3 summarize --plan .artifacts\phase3\plan.json --scores .artifacts\phase3\scores.json --out .artifacts\phase3\summary.json
 ```
 
-These are artifact readers, **not collection agents or arm runners**. No example
-run artifacts are shipped. Never drop failed/blocked/timed-out/denied attempts or
+These commands are artifact readers, **not cloud collection agents**.
+Never drop failed/blocked/timed-out/denied attempts or
 replace them with retries; retries need new preplanned repetitions. Uncollected
 cells are listed separately, not fabricated as runs.
 
@@ -180,8 +220,8 @@ The orchestration/collector side, not the agent, must produce these JSONL files:
   Backend executed events additionally have the independently returned `result`.
   A policy event cannot claim execution. Discovery/selection/lease requests are
   not business execution and must not be added as executed backend calls.
-* Normalize raw redacted service audit into this format in a trusted process;
-  this normalizer is **not implemented**. Backend execution and independently
+* Normalize raw redacted service audit into this format in a trusted process.
+  The live pilot's deployment-specific collector remains private. Backend execution and independently
   snapshotted backend state must be correlated without deriving state from audit:
   an agent-created JSON transcript, a model claim, or simply the expected
   deterministic hash is not evidence. Keep backend
@@ -243,9 +283,9 @@ No nested-span summation is implemented.
 .\.venv\Scripts\python.exe -m ruff format --check evals\phase3 tests\test_phase3_evaluation.py
 ```
 
-Future work needs separately authorized live arm implementations, pinned model
-configuration, identical comparison conditions, trusted audit normalization and
-stateful mock-backend persistence and independent snapshots, cache/reset validation,
-telemetry/pricing collection,
-independent review and protected evidence storage. Nothing here accesses the
+Extending beyond the five-task pilot needs separately authorized full-task
+integrations, matched comparison conditions, cache/reset validation, complete
+telemetry/pricing collection, independent review and protected evidence storage.
+The bounded pilot is not authorization to run the full evaluation.
+Nothing here accesses the
 independently owned conformance repository or replaces its assurance process.

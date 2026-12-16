@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "kind": "completed_five_task_pilot_readiness",
+  "date": "2026-12-16",
+  "frozen_files": {
+    "dataset.json": "8c3ad36ee929b1039261725b5fb7439d6f6357304e90522cea2266575ee3c279",
+    "rubric.json": "87ba1a881057fba765c233a0fbdb9e9e2fa7e58e1b0f8b47de5382b2a697abc0"
+  },
+  "native_runtime": {
+    "version": "0.1.5",
+    "commit": "67a968330f376e5b3791e2778caf27cd908c5781",
+    "A_C_source_hashes_equal_and_unchanged": true
+  },
+  "model": {
+    "deployment": "ab-phase3-frontier",
+    "model": "gpt-6.1-sol",
+    "version": "2026-09-29",
+    "region": "swedencentral",
+    "sku": "GlobalStandard",
+    "capacity": 10,
+    "requests_per_minute": 10,
+    "tokens_per_minute": 10000,
+    "reasoning_effort": "medium",
+    "gateway_alias": "gpt-6.1-sol-phase3",
+    "gateway_path": "/default/models/openai/v1/responses"
+  },
+  "fixture": {
+    "state_source": "Actual transactional SQLite, independently inspected",
+    "controller_auth": "Entra authentication plus exact configured controller OID",
+    "controller_credentials_in_guests": false,
+    "new_synthetic_caller_identities": 3,
+    "new_identity_Azure_RBAC_grants": 0,
+    "caller_identities_attached_only_to_trusted_backend": true,
+    "replicas": 1,
+    "replica_local_ephemeral_storage": true,
+    "retained_live_for_controller_inspection": true,
+    "B_C_exactly_once_preflight": true,
+    "A_signed_read_write_preflight": true
+  },
+  "approval": {
+    "A": "Unchanged issuer require_approval; no lease or execution",
+    "B": "Native MCP mcp_approval_request; no approval supplied or execution",
+    "C": "Reviewed escalation before invocation based on approval-required metadata"
+  },
+  "validation": {
+    "core_passed": 218,
+    "core_optional_skips": 7,
+    "MAF_governance_Phase3_passed": 111,
+    "existing_deprecation_warnings": 2,
+    "catalog_errors": [
+      0,
+      0
+    ],
+    "existing_catalog_warnings": [
+      25,
+      800
+    ],
+    "ruff_check": "pass",
+    "ruff_format": "pass"
+  },
+  "full_30_task_gate": {
+    "open": false,
+    "reason": "Live fixture reset and tool integration are deliberately five-task-only; full-task coverage, matched warm/repeated design and authorization remain outside this pilot"
+  }
+}

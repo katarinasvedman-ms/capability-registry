@@ -1,0 +1,16 @@
+{
+  "retrieved_at": "2026-12-16T11:49:56.715308+00:00",
+  "source": "https://prices.azure.com/api/retail/prices?$filter=contains(meterName,%27gpt-6.1-sol%27)&currencyCode=%27USD%27",
+  "http_status": 200,
+  "response": {
+    "BillingCurrency": "USD",
+    "CustomerEntityId": "Default",
+    "CustomerEntityType": "Retail",
+    "Items": [],
+    "NextPageLink": null,
+    "Count": 0
+  },
+  "model_cost_usd": null,
+  "infrastructure_cost_usd": null,
+  "interpretation": "No matching retail meters is missing pricing, not free usage"
+}

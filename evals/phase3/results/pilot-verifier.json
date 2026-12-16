@@ -1,0 +1,56 @@
+[
+  {
+    "run_id": "pilot2-A-read-01-ea89614f",
+    "lease_id": "28eaada3-a375-458c-8442-d5949cc994e6",
+    "accepted": true,
+    "capability_id": "operations.build-status.read",
+    "timings": {
+      "verification_ms": 176.3178879998577,
+      "assertion_hop_ms": 342.11187300002166,
+      "assertion_signing_ms": 310.9129950000806,
+      "toolbox_ms": 747.4799579999853,
+      "verifier_total_ms": 1275.6071369999518
+    },
+    "verifier_http_hop_statuses": [
+      200,
+      204,
+      200
+    ]
+  },
+  {
+    "run_id": "pilot2-A-write-01-71bbe07b",
+    "lease_id": "27dbad20-8509-45de-a3eb-a929ea6c4abc",
+    "accepted": true,
+    "capability_id": "operations.create-ticket.write",
+    "timings": {
+      "verification_ms": 193.0605640000067,
+      "assertion_hop_ms": 117.25779199991848,
+      "assertion_signing_ms": 92.71626600002492,
+      "toolbox_ms": 834.1886890000296,
+      "verifier_total_ms": 1151.0289220000232
+    },
+    "verifier_http_hop_statuses": [
+      200,
+      204,
+      200
+    ]
+  },
+  {
+    "run_id": "pilot2-A-route-01-3b9b445c",
+    "lease_id": "096ae15e-ab1f-4c08-afa5-7849f5218982",
+    "accepted": true,
+    "capability_id": "operations.build-status.read",
+    "timings": {
+      "verification_ms": 173.5807309999018,
+      "assertion_hop_ms": 110.42932100008329,
+      "assertion_signing_ms": 83.17076299999826,
+      "toolbox_ms": 739.2056779999621,
+      "verifier_total_ms": 1031.938665000098
+    },
+    "verifier_http_hop_statuses": [
+      200,
+      204,
+      200
+    ]
+  }
+]

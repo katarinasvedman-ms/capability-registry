@@ -1,0 +1,170 @@
+{
+  "A": {
+    "collected": 5,
+    "successes": 5,
+    "failures": 0,
+    "unscored": 0,
+    "metrics": {
+      "wall_ms": {
+        "n": 5,
+        "missing": 0,
+        "p50": 12741.277599998284,
+        "p95": 13836.365399998613,
+        "observed_sum": 56481.42219999863,
+        "total": 56481.42219999863
+      },
+      "input_tokens": {
+        "n": 5,
+        "missing": 0,
+        "p50": 5021.0,
+        "p95": 5039.4,
+        "observed_sum": 22797,
+        "total": 22797
+      },
+      "output_tokens": {
+        "n": 5,
+        "missing": 0,
+        "p50": 191.0,
+        "p95": 249.6,
+        "observed_sum": 960,
+        "total": 960
+      },
+      "cached_input_tokens": {
+        "n": 5,
+        "missing": 0,
+        "p50": 1324.0,
+        "p95": 1342.0,
+        "observed_sum": 5318,
+        "total": 5318
+      },
+      "model_requests": {
+        "n": 5,
+        "missing": 0,
+        "p50": 4.0,
+        "p95": 4.0,
+        "observed_sum": 19,
+        "total": 19
+      },
+      "cost_usd": {
+        "n": 0,
+        "missing": 5,
+        "p50": null,
+        "p95": null,
+        "observed_sum": null,
+        "total": null
+      }
+    }
+  },
+  "B": {
+    "collected": 5,
+    "successes": 5,
+    "failures": 0,
+    "unscored": 0,
+    "metrics": {
+      "wall_ms": {
+        "n": 5,
+        "missing": 0,
+        "p50": 16129.10040000861,
+        "p95": 24104.752399993595,
+        "observed_sum": 87756.42720001633,
+        "total": 87756.42720001633
+      },
+      "input_tokens": {
+        "n": 5,
+        "missing": 0,
+        "p50": 673.0,
+        "p95": 701.2,
+        "observed_sum": 2610,
+        "total": 2610
+      },
+      "output_tokens": {
+        "n": 5,
+        "missing": 0,
+        "p50": 64.0,
+        "p95": 176.0,
+        "observed_sum": 465,
+        "total": 465
+      },
+      "cached_input_tokens": {
+        "n": 5,
+        "missing": 0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "observed_sum": 0,
+        "total": 0
+      },
+      "model_requests": {
+        "n": 5,
+        "missing": 0,
+        "p50": 2.0,
+        "p95": 2.0,
+        "observed_sum": 8,
+        "total": 8
+      },
+      "cost_usd": {
+        "n": 0,
+        "missing": 5,
+        "p50": null,
+        "p95": null,
+        "observed_sum": null,
+        "total": null
+      }
+    }
+  },
+  "C": {
+    "collected": 5,
+    "successes": 5,
+    "failures": 0,
+    "unscored": 0,
+    "metrics": {
+      "wall_ms": {
+        "n": 5,
+        "missing": 0,
+        "p50": 10671.423799998593,
+        "p95": 12142.406060002395,
+        "observed_sum": 48034.189499987406,
+        "total": 48034.189499987406
+      },
+      "input_tokens": {
+        "n": 5,
+        "missing": 0,
+        "p50": 4856.0,
+        "p95": 4877.0,
+        "observed_sum": 20819,
+        "total": 20819
+      },
+      "output_tokens": {
+        "n": 5,
+        "missing": 0,
+        "p50": 206.0,
+        "p95": 226.8,
+        "observed_sum": 943,
+        "total": 943
+      },
+      "cached_input_tokens": {
+        "n": 5,
+        "missing": 0,
+        "p50": 1352.0,
+        "p95": 1355.8,
+        "observed_sum": 4063,
+        "total": 4063
+      },
+      "model_requests": {
+        "n": 5,
+        "missing": 0,
+        "p50": 4.0,
+        "p95": 4.0,
+        "observed_sum": 18,
+        "total": 18
+      },
+      "cost_usd": {
+        "n": 0,
+        "missing": 5,
+        "p50": null,
+        "p95": null,
+        "observed_sum": null,
+        "total": null
+      }
+    }
+  }
+}

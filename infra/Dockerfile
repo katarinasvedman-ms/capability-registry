@@ -10,6 +10,7 @@ COPY governance governance
 COPY gateway gateway
 COPY consumer consumer
 COPY catalog catalog
+COPY evals evals
 RUN pip install --no-cache-dir -c requirements-maf.lock '.[maf,governance]' \
     && useradd --uid 10001 --create-home app
 USER 10001

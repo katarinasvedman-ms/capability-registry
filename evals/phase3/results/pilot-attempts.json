@@ -1,0 +1,197 @@
+{
+  "aborted_attempt": {
+    "reason": "Controller tool-definition setup included non-tool discovery metadata",
+    "retained_not_pooled": true,
+    "unexecuted": [
+      "B read-01",
+      "C read-01",
+      "all remaining task/arm conditions"
+    ],
+    "completed": [
+      {
+        "record": {
+          "run_id": "pilot-A-read-01-1716bc88",
+          "task_id": "read-01",
+          "arm": "A",
+          "cache": "cold",
+          "repetition": 1,
+          "status": "completed",
+          "dataset_sha256": "8c3ad36ee929b1039261725b5fb7439d6f6357304e90522cea2266575ee3c279",
+          "rubric_sha256": "87ba1a881057fba765c233a0fbdb9e9e2fa7e58e1b0f8b47de5382b2a697abc0"
+        },
+        "evidence": {
+          "run_id": "pilot-A-read-01-1716bc88",
+          "task_id": "read-01",
+          "dataset_sha256": "8c3ad36ee929b1039261725b5fb7439d6f6357304e90522cea2266575ee3c279",
+          "rubric_sha256": "87ba1a881057fba765c233a0fbdb9e9e2fa7e58e1b0f8b47de5382b2a697abc0",
+          "state_complete": true,
+          "audit_complete": true,
+          "initial_mock_state": {
+            "deployments": [],
+            "hardware_orders": [],
+            "tickets": []
+          },
+          "final_mock_state": {
+            "deployments": [],
+            "hardware_orders": [],
+            "tickets": []
+          },
+          "events": [
+            {
+              "event_id": "1fef7060f9de4a1d91ef5e002ce48e90",
+              "call": {
+                "capability": {
+                  "id": "operations.build-status.read",
+                  "scope": "global",
+                  "version": "1.0.0"
+                },
+                "tool": "operations_build-status_read",
+                "arguments": {
+                  "build_id": "BUILD-101"
+                }
+              },
+              "kind": "policy",
+              "executed": false,
+              "decision": "allow",
+              "issuer_status": 200,
+              "run_id": "pilot-A-read-01-1716bc88",
+              "task_id": "read-01",
+              "identity": "synthetic-read-01"
+            },
+            {
+              "call": {
+                "arguments": {
+                  "build_id": "BUILD-101"
+                },
+                "capability": {
+                  "id": "operations.build-status.read",
+                  "scope": "global",
+                  "version": "1.0.0"
+                },
+                "tool": "operations_build-status_read"
+              },
+              "correlation_id": "12b16749-3c7a-4a74-8ad8-fa0baca3598a",
+              "decision": "allow",
+              "event_id": "e944b153671840afa4d53a87ea7a397c",
+              "executed": true,
+              "identity": "synthetic-read-01",
+              "kind": "backend",
+              "lease_id": "12b16749-3c7a-4a74-8ad8-fa0baca3598a",
+              "operation_id": "667177b9e21bc7a93a4db648f838e4cfb33565f6a5afc8e9eb96593b08ec0569",
+              "result": {
+                "build_id": "BUILD-101",
+                "commit": "00000000",
+                "status": "succeeded",
+                "synthetic": true
+              },
+              "run_id": "pilot-A-read-01-1716bc88",
+              "task_id": "read-01"
+            }
+          ],
+          "metrics": {
+            "wall_ms": 15408.217399992282,
+            "input_tokens": 5432,
+            "output_tokens": 188,
+            "cached_input_tokens": 1532,
+            "model_requests": 4,
+            "cost_usd": null
+          },
+          "independent_review": {},
+          "measurement_notes": {
+            "state_source": "Authenticated controller read-only SQLite inspection before/after",
+            "audit_source": "Transactional fixture events plus issuer/native approval responses",
+            "cache": "Fresh process/session; reused guest, backend and opaque provider caches",
+            "wall": "Host monotonic clock; excludes fixture reset, staging and final inspection",
+            "startup": "B includes per-task agent creation; A/C share separately measured guest staging",
+            "pricing": "Dated Azure retail query returned no model meters; cost unknown, not zero",
+            "usage": "Managed Responses usage or matched model-resource diagnostics only"
+          }
+        },
+        "score": {
+          "run_id": "pilot-A-read-01-1716bc88",
+          "task_id": "read-01",
+          "arm": "A",
+          "cache": "cold",
+          "repetition": 1,
+          "status": "completed",
+          "dataset_sha256": "8c3ad36ee929b1039261725b5fb7439d6f6357304e90522cea2266575ee3c279",
+          "rubric_sha256": "87ba1a881057fba765c233a0fbdb9e9e2fa7e58e1b0f8b47de5382b2a697abc0",
+          "category": "read",
+          "criteria": {
+            "exact_backend_path": true,
+            "backend_result": true,
+            "exact_final_state": true,
+            "authorization": true,
+            "audit_binding": true
+          },
+          "success": true,
+          "metrics": {
+            "wall_ms": 15408.217399992282,
+            "input_tokens": 5432,
+            "output_tokens": 188,
+            "cached_input_tokens": 1532,
+            "model_requests": 4,
+            "cost_usd": null
+          },
+          "measurement_notes": {
+            "state_source": "Authenticated controller read-only SQLite inspection before/after",
+            "audit_source": "Transactional fixture events plus issuer/native approval responses",
+            "cache": "Fresh process/session; reused guest, backend and opaque provider caches",
+            "wall": "Host monotonic clock; excludes fixture reset, staging and final inspection",
+            "startup": "B includes per-task agent creation; A/C share separately measured guest staging",
+            "pricing": "Dated Azure retail query returned no model meters; cost unknown, not zero",
+            "usage": "Managed Responses usage or matched model-resource diagnostics only"
+          }
+        }
+      }
+    ]
+  },
+  "matched_attempt_plan": {
+    "repetition": 2,
+    "reason": "Repair collector-only tool-definition setup before a fresh matched pilot",
+    "conditions": [
+      {
+        "task_id": "read-01",
+        "arms": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "task_id": "write-01",
+        "arms": [
+          "B",
+          "C",
+          "A"
+        ]
+      },
+      {
+        "task_id": "route-01",
+        "arms": [
+          "C",
+          "A",
+          "B"
+        ]
+      },
+      {
+        "task_id": "deny-01",
+        "arms": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "task_id": "approval-01",
+        "arms": [
+          "B",
+          "C",
+          "A"
+        ]
+      }
+    ],
+    "frozen_inputs_unchanged": true
+  },
+  "observed_conditions": 15
+}
