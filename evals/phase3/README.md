@@ -1,11 +1,14 @@
-# Phase 3: frozen preparation, not evaluation results
+# Phase 3: frozen preparation and blocked readiness repair
 
-This directory implements **only** reproducible fixtures, schedule preparation
-and independent offline scoring/summary. There are no live A/B/C runners, cloud
-calls, model clients, deployments or scored task results. `results/` contains
-only sanitized infrastructure preflight observations and an unattempted pilot
-readiness register; neither is task evidence for this scorer. Do not interpret
-passing unit tests as task evaluation or governance assurance.
+This directory implements reproducible fixtures, schedule preparation,
+independent offline scoring/summary and a bounded MCP metadata probe.
+There are **no integrated live A/B/C task runners or scored task results**.
+`results/` retains historical preflight observations, an unattempted pilot
+register and sanitized [readiness-repair evidence](results/readiness-repair.json).
+These are not task evidence for the scorer. The repair stopped when the deployed
+frontier rejected unchanged Freehand's function tools on the approved inference
+path; see the [pilot report](../../docs/changes/04-evaluation-pilot.md#readiness-repair-follow-up).
+Do not interpret passing unit tests or model readiness as governance assurance.
 
 ## Frozen tasks and rubric
 
@@ -40,13 +43,24 @@ result IDs or accepted audit events is **not** a backend mutation or a substitut
 for those snapshots. Audit can establish an accepted execution, not persisted
 state change.
 
-**Stateful mock instrumentation is a missing prerequisite. Authorized-write
-successes cannot currently be established**, including routing tasks that require
-a write. The scorer accepts supplied trusted snapshots and compares them with
-frozen expected state; it implements neither backend persistence nor snapshot
-collection/authentication. Without independent backend snapshots, leave state
-evidence incomplete and the state criterion unscored. Passing synthetic unit
-fixtures demonstrates scorer behavior, not actual mock-backend mutation.
+`stateful.py` now supplies a **separate offline SQLite business fixture**.
+`FixtureController.reset` installs a trusted caller and initial state;
+`inspect` opens a read-only connection to the actual persisted state and audit.
+`FixtureBackend.execute` atomically persists deterministic writes, deduplicates
+operation IDs and records correlation/lease IDs. Changed arguments cannot reuse
+an operation ID. Scope, permission, risk and approval floors use controller
+state, not model assertions. Approval-required operations do not execute.
+These shared synthetic floors would be an explicit A/C confound, not equivalent
+independent governance.
+
+There are no fixture HTTP routes, deployment or live snapshot collector.
+Controller/database access must stay outside the evaluated guest, and A's
+business dispatch must remain after existing independent lease/assertion/replay
+verification. **Live stateful instrumentation is still a prerequisite:
+authorized-write task successes cannot currently be established.** The scorer
+compares supplied trusted snapshots but does not authenticate their collector.
+Without independent backend snapshots, leave state evidence incomplete and
+the state criterion unscored. Offline persistence tests are not live task results.
 Read results always have the mock's `succeeded` status and `00000000` commit;
 this is deliberately synthetic, not realistic enterprise coverage.
 
@@ -71,6 +85,14 @@ Preparation performs **no evaluation**. The seed (default `31337`) deterministic
 orders task/repetition/arm/cache cells; every task has A/B/C and cold/warm cells.
 No timings, usage, outcomes or warm-up observations are generated. All plans say
 `runner_not_implemented`, even with configured comparison controls.
+
+`mcp_readiness.sequence(url, cold=...)` is a separate, explicitly invoked network
+probe for `initialize`, the initialized notification and `tools/list`.
+It does not issue leases or invoke business tools. Run it only on an authorized
+gateway path with the intended authentication already provided; it bypasses host
+proxy settings and rejects redirects and credential-bearing URLs. It neither
+creates/restarts cloud replicas nor proves that the caller's `cold` label is true.
+Keep deployment-specific controllers and unsanitized captures private.
 
 Optionally supply `--design path\to\design.json`. Its top-level keys must be
 `A`, `B`, `C`; each arm has explicit string `harness`, `model`, `model_version`,

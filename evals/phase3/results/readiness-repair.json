@@ -1,0 +1,125 @@
+{
+  "schema": "phase3-readiness-repair-v1",
+  "date": "2026-12-15",
+  "completed_date": "2026-12-16",
+  "baseline_commit": "bb70857358bfcea27dd116bf5643981cf0a514d3",
+  "dataset_sha256": "8c3ad36ee929b1039261725b5fb7439d6f6357304e90522cea2266575ee3c279",
+  "rubric_sha256": "87ba1a881057fba765c233a0fbdb9e9e2fa7e58e1b0f8b47de5382b2a697abc0",
+  "pilot_executed": false,
+  "evaluated_task_runs": 0,
+  "full_evaluation_gate_open": false,
+  "stop_reason": "The deployed frontier rejects function tools on the approved Chat Completions path with reasoning medium or omitted; reasoning none is unsupported by this model.",
+  "mcp": {
+    "measurement": "Guest-observed complete initialize, initialized notification, tools/list; no business calls, no retries.",
+    "legs_order": ["initialize", "notifications/initialized", "tools/list"],
+    "authentication": "Existing gateway egress proxy injects sandbox system-identity authentication; no token in guest.",
+    "capture_validation": "Stored successful JSON-RPC IDs, protocol, server metadata and two-tool lists revalidated offline; current helper is not claimed byte-identical to the capture producer.",
+    "upstream_response_correlation_headers": [],
+    "initial_sequences": [
+      {"sample": 1, "correlation_id": "292fd7a337374541bf359c226ebf2571", "cold": true, "ok": false, "http_statuses": [200, 202, 504], "legs_ms": [15786.878, 206.109, 15239.895], "total_ms": 31233.485},
+      {"sample": 2, "correlation_id": "01fa1081e25a44d1af46235be0d60ec6", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [243.301, 220.142, 10371.49], "total_ms": 10835.42},
+      {"sample": 3, "correlation_id": "f35f1cc279e64c1a935a4fb5670f6bb3", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [43.5, 21.217, 169.657], "total_ms": 234.876},
+      {"sample": 4, "correlation_id": "5f7e600007144f8db7ab432ca184944b", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [30.003, 20.995, 160.018], "total_ms": 211.534}
+    ],
+    "mitigation": {
+      "verifier_min_replicas_before": 0,
+      "verifier_min_replicas_after": 1,
+      "retained": true,
+      "cold_definition": "Verifier revision forcibly restarted; a different ready replica confirmed before requesting MCP. Not a cold model cache.",
+      "startup_excluded_from_sequence_ms": true,
+      "startup_included_in_controller_to_complete_ms": true,
+      "image_identity_ingress_authentication_and_container_configuration_unchanged": true
+    },
+    "consecutive_sequences": [
+      {"sample": 1, "correlation_id": "fe8fbc7c91a54b96bbe4ea2f786eb06b", "cold": true, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [15769.244, 206.469, 1139.913], "total_ms": 17116.22, "restart_to_ready_ms": 80496.387, "controller_to_complete_ms": 97819.69},
+      {"sample": 2, "correlation_id": "7006f9ad33f747c7bb30598e7295e01a", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [83.487, 207.38, 163.968], "total_ms": 455.301, "restart_to_ready_ms": null, "controller_to_complete_ms": 18493.871},
+      {"sample": 3, "correlation_id": "d464ffc3e5db4fef972291dce205bbb5", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [42.16, 57.489, 174.078], "total_ms": 274.248, "restart_to_ready_ms": null, "controller_to_complete_ms": 17969.866},
+      {"sample": 4, "correlation_id": "8a04aa7c62824a029070702c799dc538", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [52.426, 24.83, 160.729], "total_ms": 238.437, "restart_to_ready_ms": null, "controller_to_complete_ms": 18217.222},
+      {"sample": 5, "correlation_id": "573117008c544eb69d2dde3945d12767", "cold": true, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [85.165, 35.459, 344.268], "total_ms": 465.44, "restart_to_ready_ms": 74851.796, "controller_to_complete_ms": 75461.844},
+      {"sample": 6, "correlation_id": "666e38b1cfd54085bb54745fd2ca2534", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [215.137, 219.81, 156.162], "total_ms": 591.667, "restart_to_ready_ms": null, "controller_to_complete_ms": 19462.602},
+      {"sample": 7, "correlation_id": "ed8ba42df49d407ab1e62089ca8d577c", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [267.244, 30.04, 193.589], "total_ms": 491.381, "restart_to_ready_ms": null, "controller_to_complete_ms": 18419.8},
+      {"sample": 8, "correlation_id": "5d265b44a44b44198d1cc8f770b60ad8", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [230.833, 23.383, 147.82], "total_ms": 402.577, "restart_to_ready_ms": null, "controller_to_complete_ms": 16333.544},
+      {"sample": 9, "correlation_id": "b5d6b728fa6340478878ca26cc4da5c3", "cold": true, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [85.077, 181.705, 505.194], "total_ms": 772.565, "restart_to_ready_ms": 76374.929, "controller_to_complete_ms": 77298.86},
+      {"sample": 10, "correlation_id": "947242b04a984cb1a1f7d207bbf0adec", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [30.711, 42.096, 155.356], "total_ms": 228.62, "restart_to_ready_ms": null, "controller_to_complete_ms": 15347.342},
+      {"sample": 11, "correlation_id": "e60b42424e224841a9078dfadbc812c0", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [201.259, 23.742, 149.383], "total_ms": 375.416, "restart_to_ready_ms": null, "controller_to_complete_ms": 16308.144},
+      {"sample": 12, "correlation_id": "e345998c6bb64282b2ef80beba3a0613", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [27.845, 20.01, 147.097], "total_ms": 195.469, "restart_to_ready_ms": null, "controller_to_complete_ms": 14229.002},
+      {"sample": 13, "correlation_id": "71eea31bd6ba4e0b98e32698c5b0b066", "cold": true, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [899.234, 46.742, 474.844], "total_ms": 1421.411, "restart_to_ready_ms": 66926.062, "controller_to_complete_ms": 68499.599},
+      {"sample": 14, "correlation_id": "b0f8d9e0556b46f8b56489d8b8975974", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [206.589, 211.276, 334.15], "total_ms": 752.501, "restart_to_ready_ms": null, "controller_to_complete_ms": 15036.579},
+      {"sample": 15, "correlation_id": "febd6b939baf40cfad467a003e90847f", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [96.035, 38.524, 147.466], "total_ms": 282.464, "restart_to_ready_ms": null, "controller_to_complete_ms": 16543.145},
+      {"sample": 16, "correlation_id": "c7c0d362213e4c44abfe92b11c66fe6b", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [34.019, 24.737, 173.729], "total_ms": 233.082, "restart_to_ready_ms": null, "controller_to_complete_ms": 18165.403},
+      {"sample": 17, "correlation_id": "92102670147f421d8d4e3693b24c2cdf", "cold": true, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [99.3, 23.567, 466.341], "total_ms": 589.694, "restart_to_ready_ms": 86163.818, "controller_to_complete_ms": 86942.605},
+      {"sample": 18, "correlation_id": "c289b743d9724321acef92404abd8a65", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [39.158, 192.789, 146.681], "total_ms": 379.165, "restart_to_ready_ms": null, "controller_to_complete_ms": 15243.448},
+      {"sample": 19, "correlation_id": "db2ce50e65824d58abb5a194362426f9", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [214.724, 22.678, 144.116], "total_ms": 381.985, "restart_to_ready_ms": null, "controller_to_complete_ms": 13023.481},
+      {"sample": 20, "correlation_id": "845487523bc5400ca40323651e1115ed", "cold": false, "ok": true, "http_statuses": [200, 202, 200], "legs_ms": [49.277, 33.421, 147.876], "total_ms": 231.125, "restart_to_ready_ms": null, "controller_to_complete_ms": 13606.606}
+    ],
+    "percentile_method": "Linear interpolation at (n-1)*p; milliseconds; small samples are descriptive only.",
+    "sequence_distribution_ms": {
+      "all": {"count": 20, "p50": 392.281, "p95": 2206.151},
+      "cold": {"count": 5, "p50": 772.565, "p95": 13977.258},
+      "warm": {"count": 15, "p50": 375.416, "p95": 639.917},
+      "cold_restart_to_ready": {"count": 5, "p50": 76374.929, "p95": 85030.332}
+    }
+  },
+  "models": [
+    {"class": "mid-tier", "deployment": "cr-gov-f3e5ad02-selector", "model": "gpt-4.1-mini", "version": "2025-04-14", "region": "swedencentral", "sku": "GlobalStandard", "capacity": 50, "alias": "ab-phase3-mini", "quota_used_thousands_tpm": 50, "quota_limit_thousands_tpm": 16000},
+    {"class": "frontier", "deployment": "ab-phase3-frontier", "model": "gpt-6.1-sol", "version": "2026-09-29", "region": "swedencentral", "sku": "GlobalStandard", "capacity": 10, "alias": "gpt-6.1-sol-phase3", "quota_used_thousands_tpm": 135, "quota_limit_thousands_tpm": 1000, "deployment_requests_per_minute": 10, "deployment_tokens_per_minute": 10000, "upgrade_policy": "NoAutoUpgrade", "content_policy": "Microsoft.DefaultV2"}
+  ],
+  "model_readiness": {
+    "request_text": "Reply READY only.",
+    "gateway_route": "/default/models/openai/v1/chat/completions",
+    "native_foundry_route": "responses",
+    "business_tool_calls": 0,
+    "gateway_plain": [
+      {"model_class": "mid-tier", "http_status": 200, "wall_ms": 1075.072, "input_tokens": 11, "output_tokens": 1, "cached_input_tokens": 0},
+      {"model_class": "frontier", "http_status": 200, "wall_ms": 17773.236, "input_tokens": 18, "output_tokens": 4, "cached_input_tokens": 0, "reasoning_effort": "medium", "max_completion_tokens": 256}
+    ],
+    "mini_route_failures_before_success": {"deployment_scope_401": 4, "early_account_scope_401": 4, "fresh_provider_initial_401": 1},
+    "native_foundry": [
+      {"model_class": "mid-tier", "agent_version": "1", "status": "completed", "response": "READY", "temperature": 0, "input_tokens": 19, "output_tokens": 2, "cached_input_tokens": 0, "wall_ms": null, "service_timestamp_delta_seconds": 1, "request_id": "8d32da33-3d6d-4fc4-9a23-f2bf3f99b0ff"},
+      {"model_class": "frontier", "agent_version": "1", "status": "completed", "response": "READY", "reasoning_effort": "medium", "input_tokens": 18, "output_tokens": 5, "cached_input_tokens": 0, "wall_ms": null, "service_timestamp_delta_seconds": 1, "request_id": "5de9203d-cbee-4169-8cb0-8e1d70a4e540"}
+    ],
+    "native_freehand": [
+      {"arm_label": "A", "model_class": "mid-tier", "status": "done", "response": "READY", "model_requests_succeeded": 1, "input_tokens": 613, "output_tokens": 2, "cached_input_tokens": 0, "reported_model_latency_ms": 16700, "controller_wall_ms": 17972.329, "source_unchanged": true},
+      {"arm_label": "C", "model_class": "mid-tier", "status": "done", "response": "READY", "model_requests_succeeded": 1, "input_tokens": 613, "output_tokens": 2, "cached_input_tokens": 0, "reported_model_latency_ms": 1800, "controller_wall_ms": 2462.159, "source_unchanged": true},
+      {"arm_label": "A", "model_class": "frontier", "http_status": 400, "status": "error", "reasoning_effort": "medium", "error": "Function tools with reasoning_effort are not supported for ab-phase3-frontier in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'none'.", "model_requests_succeeded": 0, "input_tokens": null, "output_tokens": null, "model_latency_ms": null, "controller_wall_ms": 1319.224, "source_unchanged": true},
+      {"arm_label": "A", "model_class": "frontier", "http_status": 400, "status": "error", "reasoning_effort": "none", "error": "Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.", "model_requests_succeeded": 0, "input_tokens": null, "output_tokens": null, "model_latency_ms": null, "controller_wall_ms": 2477.897, "source_unchanged": true}
+    ],
+    "native_default_staging": {
+      "status": "failed_before_runtime",
+      "error": "Sandbox management executeCommand returned 401 during pinned Python archive staging; original cleanup authentication also failed.",
+      "runtime_launched": false,
+      "cleanup": "Fresh host management authentication deleted the exact owned guest; GET 404 verified."
+    },
+    "default_tools_wire_control": {
+      "date": "2026-12-16",
+      "reasoning_effort": "omitted",
+      "function_schema": "Synthetic readiness_noop; never executed.",
+      "http_status": 400,
+      "wall_ms": 16822.172,
+      "error": "Function tools with reasoning_effort are not supported for ab-phase3-frontier in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'none'.",
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    "limitations": [
+      "A/C labels identify model-only Freehand sessions, not functioning task arms; both used the existing bridge without business calls.",
+      "C frontier was not attempted after A demonstrated the common platform blocker.",
+      "Native frontier version 2 configured reasoning none but was not invoked after Freehand rejected that setting; both disposable agents were then deleted and GET returned 404.",
+      "Requests share readiness text, not harness context size, API, cache state or all generation defaults; these are not controlled performance comparisons.",
+      "Freehand aliases have no verified Azure price mapping. cost_known=false overrides a numeric zero in runtime counters."
+    ]
+  },
+  "cost_usd": null,
+  "infrastructure_cost_usd": null,
+  "stateful_fixture": {
+    "implementation": "evals/phase3/stateful.py",
+    "offline_persistence_verified": true,
+    "live_transport_deployed": false,
+    "independent_live_state_collection": false,
+    "authorization_floor": "Shared synthetic scope/permission/risk and approval checks, not replacement lease verification."
+  },
+  "arms": {
+    "A": {"model_mini": "native_freehand_ready", "model_frontier": "blocked_function_tools_chat_reasoning", "stateful_read_write": "not_attempted"},
+    "B": {"model_mini": "native_prompt_ready", "model_frontier": "native_prompt_ready_medium_only", "native_tools_approvals": "not_configured", "stateful_read_write": "not_attempted"},
+    "C": {"model_mini": "native_freehand_model_only_ready", "model_frontier": "not_attempted_after_common_blocker", "separate_mock_only_route": "not_deployed", "stateful_read_write": "not_attempted"}
+  }
+}
