@@ -1,0 +1,240 @@
+{
+  "exploratory": true,
+  "planned_n_per_configuration": 5,
+  "configuration_results": {
+    "FH": {
+      "attempts": 5,
+      "verified_successes": 5,
+      "task_failures": 0,
+      "infra_excluded": 0,
+      "scorable_attempts": 5,
+      "statistics_population": "All five original attempts, including observed model work from INFRA; SDK5 token/cost receipts incomplete",
+      "statistics": {
+        "input_tokens": {
+          "n": 5,
+          "median": 42755,
+          "minimum": 41343,
+          "maximum": 46444,
+          "sum": 215932
+        },
+        "output_tokens": {
+          "n": 5,
+          "median": 4324,
+          "minimum": 4025,
+          "maximum": 4336,
+          "sum": 21289
+        },
+        "cached_input_tokens": {
+          "n": 5,
+          "median": 30147,
+          "minimum": 28690,
+          "maximum": 34096,
+          "sum": 152573
+        },
+        "cache_write_tokens": {
+          "n": 5,
+          "median": 10719,
+          "minimum": 10370,
+          "maximum": 10996,
+          "sum": 53662
+        },
+        "reasoning_tokens": {
+          "n": 5,
+          "median": 346,
+          "minimum": 237,
+          "maximum": 432,
+          "sum": 1649
+        },
+        "model_requests": {
+          "n": 5,
+          "median": 8,
+          "minimum": 8,
+          "maximum": 9,
+          "sum": 41
+        },
+        "tool_calls": {
+          "n": 5,
+          "median": 7,
+          "minimum": 7,
+          "maximum": 8,
+          "sum": 36
+        },
+        "shell_calls": {
+          "n": 5,
+          "median": 7,
+          "minimum": 7,
+          "maximum": 8,
+          "sum": 36
+        },
+        "file_calls": {
+          "n": 5,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sum": 0
+        },
+        "apply_patch_calls": {
+          "n": 5,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sum": 0
+        },
+        "governed_calls": {
+          "n": 5,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sum": 0
+        },
+        "active_seconds": {
+          "n": 5,
+          "median": 80.3,
+          "minimum": 71.2,
+          "maximum": 94.9,
+          "sum": 403.9
+        },
+        "reference_cost_observed_usage_usd": {
+          "n": 5,
+          "median": 0.0768162,
+          "minimum": 0.07354060000000001,
+          "maximum": 0.0776005,
+          "sum": 0.3816963
+        }
+      },
+      "reference_cost_all_attempts_usd": 0.3816963,
+      "reference_cost_known_receipts_usd": 0.3816963,
+      "reference_cost_per_verified_success_usd": 0.07633925999999999,
+      "reference_cost_per_verified_success_known_receipts_only_usd": 0.07633925999999999,
+      "observed_429_count": 0,
+      "active_time_not_a_latency_claim": true
+    },
+    "SDK": {
+      "attempts": 5,
+      "verified_successes": 1,
+      "task_failures": 3,
+      "infra_excluded": 1,
+      "scorable_attempts": 4,
+      "statistics_population": "All five original attempts, including observed model work from INFRA; SDK5 token/cost receipts incomplete",
+      "statistics": {
+        "input_tokens": {
+          "n": 5,
+          "median": 85566,
+          "minimum": 59888,
+          "maximum": 99771,
+          "sum": 417869
+        },
+        "output_tokens": {
+          "n": 5,
+          "median": 4025,
+          "minimum": 3753,
+          "maximum": 4594,
+          "sum": 20490
+        },
+        "cached_input_tokens": {
+          "n": 5,
+          "median": 71252,
+          "minimum": 46634,
+          "maximum": 85239,
+          "sum": 346525
+        },
+        "cache_write_tokens": {
+          "n": 5,
+          "median": 14287,
+          "minimum": 13233,
+          "maximum": 14959,
+          "sum": 71212
+        },
+        "reasoning_tokens": {
+          "n": 5,
+          "median": 317,
+          "minimum": 306,
+          "maximum": 703,
+          "sum": 2115
+        },
+        "model_requests": {
+          "n": 5,
+          "median": 9,
+          "minimum": 7,
+          "maximum": 10,
+          "sum": 45
+        },
+        "tool_calls": {
+          "n": 5,
+          "median": 21,
+          "minimum": 19,
+          "maximum": 22,
+          "sum": 105
+        },
+        "shell_calls": {
+          "n": 5,
+          "median": 3,
+          "minimum": 1,
+          "maximum": 3,
+          "sum": 12
+        },
+        "file_calls": {
+          "n": 5,
+          "median": 17,
+          "minimum": 17,
+          "maximum": 18,
+          "sum": 86
+        },
+        "apply_patch_calls": {
+          "n": 5,
+          "median": 1,
+          "minimum": 1,
+          "maximum": 2,
+          "sum": 7
+        },
+        "governed_calls": {
+          "n": 5,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sum": 0
+        },
+        "active_seconds": {
+          "n": 5,
+          "median": 91.56605127299997,
+          "minimum": 83.06187772499996,
+          "maximum": 188.882381713,
+          "sum": 546.4006445649999
+        },
+        "reference_cost_observed_usage_usd": {
+          "n": 5,
+          "median": 0.0848685,
+          "minimum": 0.0753179,
+          "maximum": 0.0906645,
+          "sum": 0.4178465
+        }
+      },
+      "reference_cost_all_attempts_usd": null,
+      "reference_cost_known_receipts_usd": 0.4178465,
+      "reference_cost_per_verified_success_usd": null,
+      "reference_cost_per_verified_success_known_receipts_only_usd": 0.4178465,
+      "observed_429_count": 0,
+      "active_time_not_a_latency_claim": true
+    }
+  },
+  "original_ledger_sha256": "fae0fe732ccb9eb0509b2a1e6026f24f570b72cf5d859872234402d6038703dd",
+  "sdk4_recovery_does_not_replace_original_infra": true,
+  "benchmark_start_head": "507f64ed7c863260f9405abd771dc3bc9d184fc6",
+  "main_unchanged": "81ddbcb2801a6d0fecb20eeff8879b1f631e5438",
+  "order": [
+    "FH",
+    "SDK",
+    "SDK",
+    "FH",
+    "FH",
+    "SDK",
+    "SDK",
+    "FH",
+    "FH",
+    "SDK"
+  ],
+  "tpm": 300000.0,
+  "rpm": 300.0,
+  "timeout_seconds": 600,
+  "no_winner_or_latency_claim": true
+}

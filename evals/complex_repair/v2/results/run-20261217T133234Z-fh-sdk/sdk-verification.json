@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "backend_execution_count": 1,
+  "synthetic_state_unchanged": true,
+  "issuer_gateway_backend_allow_receipts": true,
+  "gateway_denial": {
+    "status": 403,
+    "reason": "LeaseError"
+  },
+  "all_runtime_tools_hooked": true,
+  "model_requests": 5,
+  "model_http_statuses": [
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "evidence_sha256": {
+    "consumer-audit.private.jsonl": "286be5f3dee9653a35c4c313870400d6ede51954d40b6f4b7f56c25ded6563e6",
+    "fixture-after.private.json": "859ca119fba5feb405abc5fb02c580c3b60e1da10de48270089ac1a6b03f4a58",
+    "gateway-audit.private.jsonl": "82aaa45c73471a9bef9f0521c7dd99cb7556f471f6825abcafcd17ae574ede58",
+    "guest-result.private.json": "a30d19e771003c83ea69fe45f94f8a7a0725171548e99f533fa72195a4bac8ef",
+    "mock-audit.private.jsonl": "8a2afef4fa9f62725cb7abcd882ce92cf4e46778cfbd5273e59acb8509812b6a"
+  }
+}
