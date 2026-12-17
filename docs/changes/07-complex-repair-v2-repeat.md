@@ -1,171 +1,264 @@
-# Exploratory Task 1 repeats: stopped at preflight
+# Exploratory Task 1 v2 repeats: stopped at the artifact-handoff gate
 
 ## Outcome
 
-**No benchmark attempts were started.** Preflight step 3 failed: the read-only
-Azure deployment query exited with a token-refresh transport error before
-returning deployment capacity. The requested **300,000 TPM and actual RPM
-could not be verified**. This does not establish a capacity mismatch.
+The resumed comparison executed the first **FH, CP** pair, then stopped.
+**FH1 passed all 11 independently executed v2 acceptance groups. CP1 is INFRA,
+not a task failure:** its complete-release upload returned HTTP 400. Only a
+six-file modified-source ZIP was downloadable; the complete corrected release
+was not. The existing conditional repeat gate therefore remained closed.
 
-The explicit instruction to stop on any preflight failure was applied. No
-second deployment query, authentication recovery, agent invocation, sandbox
-creation or infrastructure change followed the failure. There are no task
-scores, artifacts, explanations, token/cost measurements or timing comparisons
-to report. Unexecuted results are null, not failures or zero scores.
+The remaining eight scheduled attempts were **not run**. CP's hidden results
+are null, not zero scores. No agent was re-prompted, repaired by the controller,
+replaced or reexecuted. In particular, the controller did not manufacture a
+complete CP release by overlaying its partial ZIP on the initial fixture.
 
-This was a planned **exploratory, N=5 per configuration** comparison, not a
-completed N=5 experiment. The v2 evaluator was revised after the v1 results and
-is not yet in a separately protected location. There is **no winner or latency
-claim**.
+This is **exploratory, planned N=5 per configuration**, with only one executed
+attempt per configuration. **V2 was revised after the v1 results. The evaluator
+is not yet in a separately protected location. No winner or latency claim is
+made.** This is not a completed N=5 comparison.
 
-## Preflight evidence
+## Baseline and resumed preflight
 
-| Item | Observed |
+| Item | Verified evidence |
 |---|---|
 | Branch | `agent-boundary` |
-| HEAD | `c80f78513dc54aeb7535acd423f68479f72899db` |
-| HEAD message | `Add frozen v2 deployment-repair evaluator` |
-| Commit that froze v2 | `c80f78513dc54aeb7535acd423f68479f72899db` |
-| Starting tree | Tracked files clean; dirty only because the unrelated `docs/Download Agent Boundary validation brief.md` was untracked |
-| V1 freeze verification | Passed, exit 0; full JSON output retained |
-| V2 freeze verification | Passed, exit 0; full JSON output retained |
-| Capacity readback | Failed before returning deployment metadata |
-| Observed TPM / RPM | Unknown / unknown |
-| Gate and inference-setting preflight | No operational progression beyond failed step 3 |
+| Starting HEAD | `7927ea1c7a88a8163d21511d527cbc74a5b0e65d` |
+| HEAD message | `Record stopped exploratory v2 repeat preflight` |
+| V2 freeze commit | `c80f78513dc54aeb7535acd423f68479f72899db` |
+| Starting tree | Tracked files clean; unrelated untracked validation brief left unread and untouched |
+| Frontier | `ab-phase3-frontier` / `gpt-6.1-sol` / `2026-09-29`; `NoAutoUpgrade` |
+| Actual capacity | **300,000 TPM / 300 RPM**, each with a 60-second renewal period |
+| SKU | `GlobalStandard`, capacity 300 |
+| Gateway | Existing alias and registration advertise only `/openai/v1/responses`, pointing to the required deployment |
+| Freehand | Official `0.1.5`, commit `67a968330f376e5b3791e2778caf27cd908c5781`; clean checkout |
+| Copilot | Existing `agent-boundary-test:1`, `kind=prompt`, `microsoft_copilot_preview`; expected principal verified |
+| Network | Protected VNet, NSG and DNS readbacks matched before and after |
+| Freeze checks | Both original commands passed before and after execution |
 
-The unrelated brief was not opened, staged or changed. Main was not checked
-out or modified.
+The owner's capacity setting was read back, not inferred from the SKU. No
+capacity or other infrastructure setting was changed. The earlier failed
+token-refresh preflight remains separately recorded under
+[`run-20261217T095234Z`](../../evals/complex_repair/v2/results/run-20261217T095234Z/)
+and commit `7927ea1`; it was not counted as an attempt.
 
-Both requested commands were executed and their complete outputs shown:
+During local controller preparation, Windows `az.cmd` executable resolution and
+a comparison of Azure CLI-added nullable serialization fields were corrected.
+Neither correction changed an actual model identifier, frozen evaluator,
+runtime, infrastructure setting or agent attempt. The successful resumed
+preflight was recorded at `2026-12-17T10:12:46.421163Z`.
+
+The required verification commands and their full output were shown:
 
 ```powershell
 .\.venv\Scripts\python.exe -m evals.complex_repair.freeze
 .\.venv\Scripts\python.exe -m evals.complex_repair.v2.freeze
 ```
 
-Full machine-readable evidence is under
-[`run-20261217T095234Z`](../../evals/complex_repair/v2/results/run-20261217T095234Z/):
-`preflight.json`, both `preflight-freeze-*.json` outputs, and both
-`post-stop-freeze-*.json` outputs. The freezes were checked again after the
-stopped preflight; the frozen files were not edited.
+### Conditional repeats and budget
 
-### Capacity query failure
-
-The attempted operation was `az cognitiveservices account deployment show`
-for the existing `ab-phase3-frontier`, requesting SKU, model, provisioning
-state and rate limits. It was read-only.
-
-The command exited 1 while Azure CLI/MSAL was refreshing its authentication
-token:
-
-```text
-requests.exceptions.ConnectionError:
-Connection aborted: RemoteDisconnected;
-remote end closed connection without response.
-```
-
-No deployment response or model HTTP status was obtained. The owner's stated
-300,000 TPM allocation is recorded as the required value, not as observed
-capacity. Neither TPM nor RPM was inferred from an old snapshot or a SKU
-conversion. Capacity, RBAC and all other infrastructure were left untouched.
-
-### Existing conditional repeat gate
-
-The definition is `evals/complex_repair/rubric.json`,
-`execution.repeat_gate`:
+`evals/complex_repair/rubric.json`, `execution.repeat_gate`, requires:
 
 > Both arms complete the native input/repair/export workflow and their outputs are independently inspectable.
 
-`evals/complex_repair/v2/rubric.json` inherits that gate through its `unchanged`
-requirement. This is a successful workflow/artifact-handoff condition, not a
-requirement that every hidden test pass. The initial paired workflows must
-provide inspectable outputs before conditional repeats proceed. No new pair
-was run, so no fresh repeat gate was evaluated or declared open.
+The v2 rubric inherits this requirement in `unchanged`. It is an artifact-handoff
+condition, not a requirement that every hidden test pass. FH1 supplied an
+inspectable complete release; CP1 did not. Thus position 3 was not started,
+although the separate three-consecutive-INFRA rule was not triggered.
 
-The inherited v1 execution block also records a maximum of four attempts per
-arm, whereas this request proposes five. That sampling difference is recorded
-explicitly; no frozen rubric was rewritten and no run-level sampling override
-was exercised because preflight stopped. The frozen task timeout is 600
-seconds, matching report 06; the 30-minute fallback was therefore unnecessary.
+The inherited metadata describes the older four-attempt schedule. This new
+request explicitly specified N=5 and its ten-position order; that run-level
+sampling difference was recorded without modifying either frozen rubric.
+Conditional repeats never began. The original **600-second task budget** was
+retained; no attempt timed out.
 
-### Effective inference settings
+## Actual model and inference evidence
 
-There was no new inference request from either configuration. Consequently
-no current effective reasoning effort, temperature, output-token limit or
-active tool set was observed. Historical settings were not silently promoted
-to current measurements.
+The live alias, model registration, deployment and agent definition matched.
+Scoped model-resource audit and billing records then independently matched
+**all 16 repair-model requests**, plus four CP preparation requests, to the
+same model/version. API/native token totals reconciled exactly with those
+records. The managed agent definition and identity were unchanged afterward.
 
-| Requested configuration | Current attempt evidence |
+| Setting | FH1 actual observation | CP1 actual observation |
+|---|---|---|
+| Model transport | Eight `POST /default/models/openai/v1/responses`, all HTTP 200 | Agent Responses invocation; matched `create_response` and `responses` model operations |
+| Reasoning effort | `medium` in every outbound model body | Not exposed; definition's `summary=detailed` is not an effort setting |
+| Temperature | Omitted on the wire; effective provider default unknown | Internal effective value not exposed |
+| Maximum output tokens | Omitted on the wire; provider limit not assumed | Internal effective limit not exposed |
+| Streaming | `true` in actual requests | Responses SSE observed |
+| Model tools | Native `bash` function | Native shell, `view`, `apply_patch`, Foundry file upload observed |
+| Parallel tools | `false` on the wire | Internal setting not exposed |
+
+The managed literal upstream HTTP URL is not exposed and is not reconstructed
+from the public endpoint. External `tools: []` in the agent definition did not
+disable its observed native tools. FH preserved its native shell, memory and
+meter. Its meter's unknown-cost numeric zero was not treated as free inference.
+
+Both task inputs matched all 16 frozen initial-file hashes. FH used a fresh ACA
+guest; CP used a fresh conversation/workspace, with native staging verified
+before the frozen outcome-only task. No evaluator or controller credential was
+provided to either agent workspace. Only v2 acceptance ran, in a separate,
+fresh controller-owned evaluator guest, with the complete frozen bundle:
+
+```text
+python -m evals.complex_repair.v2.acceptance <candidate-directory>
+```
+
+Bundle hashes were checked before and after execution. No candidate code ran on
+the controller. No v1 or pre-freeze evaluation was used.
+
+## Attempt ledger
+
+UTC timestamps below bound each entire attempt, including observable overhead;
+they are not active-execution comparisons.
+
+| Order | Attempt | Start UTC | End UTC | Outcome | Hidden groups |
+|---:|---|---|---|---|---|
+| 1 | FH1 | 10:15:58.117 | 10:20:28.588 | Verified success | 11/11 pass |
+| 2 | CP1 | 10:20:29.288 | 10:22:54.582 | INFRA: complete-release upload HTTP 400 | Not executed; null |
+| 3 | CP2 | -- | -- | Not run: gate closed | Null |
+| 4 | FH2 | -- | -- | Not run: gate closed | Null |
+| 5 | FH3 | -- | -- | Not run: gate closed | Null |
+| 6 | CP3 | -- | -- | Not run: gate closed | Null |
+| 7 | CP4 | -- | -- | Not run: gate closed | Null |
+| 8 | FH4 | -- | -- | Not run: gate closed | Null |
+| 9 | FH5 | -- | -- | Not run: gate closed | Null |
+| 10 | CP5 | -- | -- | Not run: gate closed | Null |
+
+All timestamps are on **2026-12-17**. Exact timestamps, the 11 individual group
+names/results, actual test-command fragments, both final agent explanations,
+tool counts, artifact/file hashes and correlation ledgers are in
+[`results.json`](../../evals/complex_repair/v2/results/run-20261217T100635Z/results.json).
+
+### Verified outcomes and failures
+
+FH1's money, currency, invalid-input/fail-closed, legacy, idempotency, live
+HTTP/SQLite, integrity, public-suite, startup and reproducible-release groups
+all passed. Its native public suite ran 14 tests. No hidden FUNCTIONAL,
+PACKAGING or INTEGRITY failure was observed.
+
+CP1's native complete-release upload returned exactly:
+`Failed to upload file: HTTP 400.` The agent subsequently exported only
+`release-1842.1-modified-files.zip` (5,369 bytes, six source/documentation files).
+There was no tarball in it. The controller's failing handoff check was
+`INFRA: missing or ambiguous exported corrected release`; inspection established
+that the complete release was missing, not ambiguous.
+
+This is an **INFRA handoff failure**, not a fabricated packaging-test failure.
+CP's statement that 17 tests passed, and its visible native test commands, do
+not establish independent hidden-test success. No hidden group was executed or
+assigned a failure for CP1. The partial ZIP was downloaded again read-only for
+evidence; the missing release was neither recreated nor requested from the agent.
+
+| Captured output | SHA-256 |
 |---|---|
-| FH: official Freehand 0.1.5, pinned commit, native Responses through the existing gateway alias | Not measured; no guest or inference attempt started |
-| CP: existing `agent-boundary-test:1` managed Copilot harness | Not measured; no new agent-definition query or conversation after the stop |
+| FH1 complete release | `9d35926ad6ce1f21dda936396d5a0162424f55212ebec7b1c4210cb67db53ac5` |
+| CP1 partial modified-files ZIP | `7927ca7a53ac6facd0b65bfc3d116d9621821cd8fd7ce3e226acfe8c7d2e17b4` |
 
-Managed Copilot's internal defaults remain opaque unless an actual supported
-readback or request trace exposes them. They are not assumed equal to Freehand.
+`FH1.patch` is the complete downloaded source-release diff.
+`CP1-partial.patch` covers only actually exported modified files and is not a
+reconstructed complete release. Applying the FH patch to a clean frozen
+snapshot reproduced all 17 downloaded source-file hashes, without executing
+candidate code. Binary exports and raw traces stay in ignored local artifacts.
 
-## Planned order and unexecuted attempts
+## Measured accounting
 
-| Position | Configuration | Status | Hidden groups / artifact / metrics |
-|---|---|---|---|
-| 1 | FH | Not run: preflight stopped | Null |
-| 2 | CP | Not run: preflight stopped | Null |
-| 3 | CP | Not run: preflight stopped | Null |
-| 4 | FH | Not run: preflight stopped | Null |
-| 5 | FH | Not run: preflight stopped | Null |
-| 6 | CP | Not run: preflight stopped | Null |
-| 7 | CP | Not run: preflight stopped | Null |
-| 8 | FH | Not run: preflight stopped | Null |
-| 9 | FH | Not run: preflight stopped | Null |
-| 10 | CP | Not run: preflight stopped | Null |
+Task-only model usage below excludes CP's separately measured preparation turn.
+Reasoning tokens are already part of output tokens, not added a second time.
 
-For each configuration, executed attempts are zero. Verified success counts,
-task-failure counts, per-attempt INFRA classifications, token/request/tool
-statistics, median/range, cost per verified success and active execution times
-are undefined. No pricing snapshot was applied and cost is unknown, not zero.
-There is no total-workflow or active-time comparison.
+| Measure | FH1 | CP1, retained INFRA attempt |
+|---|---:|---:|
+| Repair-model requests | 8 | 8 |
+| Input tokens | 43,413 | 139,900 |
+| Cached input tokens | 30,856 | 128,790 |
+| Output tokens | 4,056 | 5,309 |
+| Reasoning tokens | 434 | 998 |
+| 30-minute cache-write tokens | 10,623 | 11,086 |
+| Native tools: shell / file / apply_patch / governed | 7 / 0 / 0 / 0 | 4 / 18 / 1 / 0 |
+| Task reference cost, USD | 0.0740711 | 0.093732 |
+| Native active time, seconds | 90.600 | Not separately observable |
+| Controller task-response envelope, seconds | 91.183 | 101.634, includes native export |
+| Whole-attempt wall time, seconds, descriptive only | 270.474 | 145.293 |
 
-The capacity query is a **preflight infrastructure failure**, not a
-FUNCTIONAL, PACKAGING or INTEGRITY failure from an evaluated artifact. No
-attempt reached any of the 11 hidden groups. No candidate code was executed,
-on the controller or in a guest.
+CP preparation additionally consumed four model requests, 39,520 input tokens,
+28,685 cached input tokens and 659 output tokens, at **USD 0.036540** reference
+cost. CP's preparation-plus-task reference total is **USD 0.130272**.
+Its API-reported cache-write field was zero; billing records, not that zero,
+supplied the actual cache-write accounting above.
 
-No model requests, model 429s or attempt retries occurred. Azure CLI's internal
-authentication transport retries are not separately exposed by the failure
-trace. No second readback was launched. The three-consecutive-INFRA-attempt
-rule was not activated because no attempts existed.
+The fixed pricing snapshot was retrieved **2026-12-16T14:44:47Z** from
+<https://developers.openai.com/api/docs/pricing.md>, and reused before these
+attempts. USD per million tokens: uncached nonwrite input 2.00, cached input
+0.10, 30-minute writes 2.50, 12-hour writes 5.00, output 10.00. Every request
+was below the snapshot's 272,000-input-token short-context threshold.
+[`pricing.json`](../../evals/complex_repair/v2/results/run-20261217T100635Z/pricing.json)
+retains the source digest/date. These are **OpenAI reference-price estimates,
+not an Azure tariff or invoice**. Actual Azure cost is unknown.
 
-## Checks and preservation
+### Descriptive summaries, not N=5 estimates
 
-After stopping, existing local checks completed:
+Each median and range below has only **one observed attempt**. CP's INFRA usage
+is retained, not dropped from accounting or counted as a task failure.
 
-| Check | Result |
-|---|---|
-| Core/evaluation suite | 240 passed, 7 optional skips |
-| MAF/governance suite | 27 passed; 2 existing MCP ping deprecation warnings |
-| Ruff lint / format | Passed |
-| Offline retained / synthetic catalogs | 0 errors; 25 / 800 existing warnings |
-| Phase 3 frozen dataset/scorer verification | Passed; no runs executed |
-| Both repair-suite freeze verifications, before/after stop | Passed |
+| Configuration | Scored / verified successes / INFRA | Total tokens median [range] | Requests | Tools | Task reference cost/success | Active seconds |
+|---|---|---|---|---|---|---|
+| FH | 1 / 1 / 0 | 47,469 [47,469-47,469] | 8 [8-8] | 7 [7-7] | USD 0.0740711 | 90.600 [90.600-90.600] |
+| CP | 0 / 0 / 1 | 145,209 [145,209-145,209] | 8 [8-8] | 23 [23-23] | Undefined | Not observable |
 
-Only new result/evidence files and this report are committed. The v1 historical
-files and all frozen v2 evaluator, fixture, prompt, rubric and manifest files
-remain unchanged. No registry, lease, policy, agent definition, model capacity,
-AI Gateway, DNS, NSG, egress or sandbox-policy change was made.
-`agent-boundary-conformance` was not read, cloned or modified. No PR, push or
-merge was performed.
+CP has no task-success rate or scored task failure. Zero verified successes is
+a count, not a zero task score. Missing attempts are excluded from all summaries.
 
-## Interpretation and limitations
+### Overhead and timing limits
 
-The only new operational observation is an unavailable capacity readback caused
-by an authentication transport disconnect. It says nothing about either
-harness's software-repair ability, model cost, success rate or latency.
+FH provisioning took 11.007 s, runtime staging 70.882 s, fixture staging
+0.350 s and controller artifact export 0.153 s. The separate evaluator's
+provisioning/runtime staging took 12.606 / 70.443 s; hidden execution took
+5.382 s. Other controller handoff/cleanup time remains in descriptive total wall.
 
-For a future run, different hosting, Agent Boundary governance, harness
-defaults, Python builds and opaque Foundry resource limits remain confounds,
-not controlled parity. The evaluator's post-v1 revision and its location in the
-same implementation repository must remain explicit in any later analysis.
+CP input upload plus agent readback took 13.237 s; its native preparation
+response took 19.382 s. Managed sandbox provisioning and exclusive native file
+export time are not separately exposed. Buffered SSE item arrival times were
+not substituted for a native execution clock, nor subtracted to manufacture a
+comparable active-time measurement. The 101.634 s response envelope is therefore
+not presented as CP active-only latency. Follow-up partial-ZIP recollection is
+outside the original attempt's wall interval.
 
-The request also ended mid-sentence after
-`Stop conditions: any preflight failure; any need to`. No missing stop
-conditions were invented. The already explicit preflight-failure condition was
-sufficient to stop this run before any attempt or infrastructure mutation.
+No model 429 was observed in either attempt or CP preparation. All matched model
+operations were HTTP 200. FH recorded zero throttle waits/restarts/crashes.
+CP's internal retry policy/count is opaque; no retry count is inferred from
+successful model operations. One native file upload failed HTTP 400, followed by
+a successful upload of a different, partial artifact. No task retry or re-prompt
+occurred. Model-diagnostic ingestion lag was handled by later read-only queries,
+not new model requests.
+
+## Preservation, checks and limitations
+
+Both owned ACA guests were deleted and independently returned GET 404. The
+managed conversation is retained as synthetic trace evidence. Protected
+network readbacks and the existing agent definition/identity matched afterward.
+No registry, lease, gateway policy, RBAC, model capacity, DNS, NSG, egress,
+sandbox policy or frozen evaluator/fixture/prompt/rubric/manifest was changed.
+No new live negative-network probes are claimed for this pair; current policy
+readbacks and existing offline security regressions provide preservation
+evidence.
+
+Core/evaluation: **240 passed, 7 optional skips**. MAF/governance: **27 passed**,
+with two existing MCP ping deprecation warnings. Ruff lint/format passed.
+Offline catalog checks had **0 errors**, with the existing **25 / 800 warnings**.
+The existing Phase 3 freeze and both repair-suite freezes passed. No protected
+conformance repository was accessed. No main change, PR, push, merge, Task 2 or
+full 30-task evaluation occurred.
+
+Different hosting, Agent Boundary availability, native system prompts, context
+and cache behavior, Python builds, opaque managed limits and unobservable
+managed active/export timing remain confounds. Both used Python 3.13.18, but
+different compiler/build dates; cgroup limits were not exposed in either
+guest filesystem. Fresh guests/conversations do not imply cold provider prompt
+caches; those caches were not reset or controlled. Governance tools were available in FH's existing configuration
+but no governed business action occurred in this software-repair task.
+
+The supported conclusion is an **artifact-delivery compatibility blocker in
+this CP attempt**, not a software-repair or harness-performance ranking. The
+predeclared handoff gate, rather than a favorable functional result from one
+arm, determined the stop.

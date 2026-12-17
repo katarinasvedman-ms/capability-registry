@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "recorded_at_utc": "2026-12-17T10:12:46.421163+00:00",
+  "branch": "agent-boundary",
+  "head": "7927ea1c7a88a8163d21511d527cbc74a5b0e65d",
+  "head_message": "Record stopped exploratory v2 repeat preflight",
+  "starting_status": "?? \"docs/Download Agent Boundary validation brief.md\"",
+  "v2_freeze_commit": "c80f78513dc54aeb7535acd423f68479f72899db",
+  "tpm": 300000.0,
+  "rpm": 300.0,
+  "sku": "GlobalStandard",
+  "model": {
+    "callRateLimit": null,
+    "format": "OpenAI",
+    "name": "gpt-6.1-sol",
+    "publisher": null,
+    "source": null,
+    "sourceAccount": null,
+    "version": "2026-09-29"
+  },
+  "order": [
+    "FH",
+    "CP",
+    "CP",
+    "FH",
+    "FH",
+    "CP",
+    "CP",
+    "FH",
+    "FH",
+    "CP"
+  ],
+  "timeout_seconds": 600,
+  "repeat_gate": "Both arms complete the native input/repair/export workflow and their outputs are independently inspectable.",
+  "sampling": {
+    "requested_n": 5,
+    "inherited_v1_maximum": 4,
+    "explicit_new_request_supplies_run_level_n5_order": true,
+    "frozen_rubrics_modified": false
+  },
+  "fh_configuration": {
+    "provider": "openai-responses",
+    "model": "gpt-6.1-sol-phase3",
+    "reasoning_effort": "medium",
+    "temperature": null,
+    "max_output_tokens": null,
+    "stream": true,
+    "parallel_tool_calls": false,
+    "request_max_retries": 2,
+    "stream_max_retries": 2,
+    "retry_budget_s": 60,
+    "max_turns": 100
+  },
+  "cp_effective_internal_defaults": "Not exposed by definition; do not assume defaults",
+  "freehand": {
+    "version": "0.1.5",
+    "commit": "67a968330f376e5b3791e2778caf27cd908c5781"
+  },
+  "cp_definition": {
+    "kind": "prompt",
+    "harness": {
+      "type": "microsoft_copilot_preview"
+    },
+    "model": "ab-phase3-frontier",
+    "reasoning": {
+      "summary": "detailed"
+    },
+    "tools": []
+  }
+}

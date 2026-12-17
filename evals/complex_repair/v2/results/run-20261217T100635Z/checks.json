@@ -1,0 +1,51 @@
+{
+  "core_evaluation": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest -q",
+    "passed": 240,
+    "skipped": 7,
+    "exit_code": 0
+  },
+  "maf_governance": {
+    "passed": 27,
+    "existing_mcp_ping_deprecation_warnings": 2,
+    "exit_code": 0
+  },
+  "ruff_check": {
+    "exit_code": 0
+  },
+  "ruff_format_check": {
+    "files_already_formatted": 130,
+    "exit_code": 0
+  },
+  "offline_catalogs": {
+    "retained": {
+      "entries": 28,
+      "errors": 0,
+      "warnings": 25
+    },
+    "synthetic": {
+      "entries": 1000,
+      "errors": 0,
+      "warnings": 800
+    }
+  },
+  "phase3_freeze": {
+    "exit_code": 0,
+    "no_phase3_runs_executed": true
+  },
+  "candidate_execution": {
+    "controller": false,
+    "isolated_v2_evaluator_guest": true,
+    "v1_or_pre_freeze_evaluation": false
+  },
+  "exported_evidence": {
+    "result_json_consistent": true,
+    "fh_patch_round_trip_file_count": 17,
+    "candidate_code_executed_for_patch_check": false,
+    "cp_complete_release_reconstructed": false
+  },
+  "repair_freeze_outputs": [
+    "post-run-freeze-v1.json",
+    "post-run-freeze-v2.json"
+  ]
+}

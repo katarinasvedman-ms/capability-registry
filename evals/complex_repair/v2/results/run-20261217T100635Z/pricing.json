@@ -1,0 +1,18 @@
+{
+  "retrieved_at": "2026-12-16T14:44:47.345738+00:00",
+  "source": "https://developers.openai.com/api/docs/pricing.md",
+  "status": 200,
+  "sha256": "90cf651d892771946e30bc821237c81e91666e1103491abe80000e2b36e5051d",
+  "first_model_row": "| gpt-6.1-sol | $2.00 | $10.00 | $0.10 | $2.50 | $5.00 | $4.00 | $15.00 | $0.20 | $5.00 | $10.00 |",
+  "scope": "OpenAI Standard short-context reference estimate, not Azure invoice/tariff",
+  "currency": "USD",
+  "per_million_tokens": {
+    "uncached_nonwrite_input": 2,
+    "cached_input": 0.1,
+    "cache_write_30m": 2.5,
+    "cache_write_12h": 5,
+    "output": 10
+  },
+  "all_observed_requests_at_most_272000_input_tokens": true,
+  "actual_azure_cost_usd": null
+}

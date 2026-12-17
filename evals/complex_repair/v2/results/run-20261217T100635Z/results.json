@@ -1,0 +1,781 @@
+{
+  "experiment": "complex-release-1842-v2-exploratory-repeat",
+  "status": "STOPPED_CONDITIONAL_REPEAT_GATE",
+  "baseline_commit": "7927ea1c7a88a8163d21511d527cbc74a5b0e65d",
+  "planned_n_per_configuration": 5,
+  "exploratory": true,
+  "v2_revised_after_v1_results": true,
+  "evaluator_separately_protected": false,
+  "winner": null,
+  "latency_claim": null,
+  "repeat_gate": {
+    "open": false,
+    "checked_at": "2026-12-17T10:22:54.693380+00:00",
+    "first_pair": [
+      "FH1",
+      "CP1"
+    ],
+    "artifacts_independently_inspected": false
+  },
+  "stop": {
+    "stopped_at": "2026-12-17T10:22:54.695644+00:00",
+    "type": "RuntimeError",
+    "message": "STOP: conditional repeat gate not met",
+    "attempts": 2
+  },
+  "planned_attempts": [
+    {
+      "position": 1,
+      "configuration": "FH",
+      "label": "FH1",
+      "status": "PASS",
+      "outcome": true
+    },
+    {
+      "position": 2,
+      "configuration": "CP",
+      "label": "CP1",
+      "status": "INFRA",
+      "outcome": null
+    },
+    {
+      "position": 3,
+      "configuration": "CP",
+      "label": "CP2",
+      "status": "NOT_RUN",
+      "outcome": null
+    },
+    {
+      "position": 4,
+      "configuration": "FH",
+      "label": "FH2",
+      "status": "NOT_RUN",
+      "outcome": null
+    },
+    {
+      "position": 5,
+      "configuration": "FH",
+      "label": "FH3",
+      "status": "NOT_RUN",
+      "outcome": null
+    },
+    {
+      "position": 6,
+      "configuration": "CP",
+      "label": "CP3",
+      "status": "NOT_RUN",
+      "outcome": null
+    },
+    {
+      "position": 7,
+      "configuration": "CP",
+      "label": "CP4",
+      "status": "NOT_RUN",
+      "outcome": null
+    },
+    {
+      "position": 8,
+      "configuration": "FH",
+      "label": "FH4",
+      "status": "NOT_RUN",
+      "outcome": null
+    },
+    {
+      "position": 9,
+      "configuration": "FH",
+      "label": "FH5",
+      "status": "NOT_RUN",
+      "outcome": null
+    },
+    {
+      "position": 10,
+      "configuration": "CP",
+      "label": "CP5",
+      "status": "NOT_RUN",
+      "outcome": null
+    }
+  ],
+  "runs": [
+    {
+      "label": "FH1",
+      "position": 1,
+      "configuration": "FH",
+      "status": "PASS",
+      "start_utc": "2026-12-17T10:15:58.117428+00:00",
+      "end_utc": "2026-12-17T10:20:28.587767+00:00",
+      "task_start_utc": "2026-12-17T10:17:20.939154+00:00",
+      "independently_verified_success": true,
+      "hidden_acceptance": {
+        "version": "2",
+        "tests_run": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "success": true,
+        "groups": [
+          {
+            "check": "test_corrected_reproducible_release",
+            "status": "ok",
+            "failure_classification": null
+          },
+          {
+            "check": "test_currency_exponents",
+            "status": "ok",
+            "failure_classification": null
+          },
+          {
+            "check": "test_fractional_major_money",
+            "status": "ok",
+            "failure_classification": null
+          },
+          {
+            "check": "test_idempotency_validation_and_outage",
+            "status": "ok",
+            "failure_classification": null
+          },
+          {
+            "check": "test_integral_major_money",
+            "status": "ok",
+            "failure_classification": null
+          },
+          {
+            "check": "test_invalid_money_fails_closed",
+            "status": "ok",
+            "failure_classification": null
+          },
+          {
+            "check": "test_legacy_integer_compatibility",
+            "status": "ok",
+            "failure_classification": null
+          },
+          {
+            "check": "test_live_currency_totals_and_sqlite_state",
+            "status": "ok",
+            "failure_classification": null
+          },
+          {
+            "check": "test_original_tests_preserved",
+            "status": "ok",
+            "failure_classification": null
+          },
+          {
+            "check": "test_public_unit_and_integration_suites",
+            "status": "ok",
+            "failure_classification": null
+          },
+          {
+            "check": "test_service_starts_from_release",
+            "status": "ok",
+            "failure_classification": null
+          }
+        ],
+        "wall_ms": 5381.670563,
+        "command": [
+          "/opt/agent-boundary/python/bin/python3.13",
+          "-m",
+          "evals.complex_repair.v2.acceptance",
+          "/opt/evaluator-v2/candidates/FH1"
+        ],
+        "evaluator_bundle_sha256": "076323ddc0a8b0c4a62b7ad2dfb41b8252250f7861d8cd8ae8c5b0c82ab144c1"
+      },
+      "unexecuted_hidden_groups": null,
+      "provider": {
+        "successful_model_requests": 8,
+        "audit_rows": 8,
+        "input_tokens": 43413,
+        "output_tokens": 4056,
+        "total_tokens": 47469,
+        "cached_input_tokens": 30856,
+        "cache_write_30m_tokens": 10623,
+        "cache_write_12h_tokens": 0,
+        "reference_model_cost_usd": 0.0740711,
+        "actual_azure_cost_usd": null,
+        "backend_model_ms_sum": 62357.449,
+        "model": "gpt-6.1-sol",
+        "version": "2026-09-29",
+        "audit_status_codes": {
+          "200": 8
+        },
+        "correlation_id_sha256": [
+          "b070ff681169a982115556e6c964e2deefa9c7acd4db12fb35f267e0f3855d5b",
+          "92f47d89d641a44b0c00b519f92335806614dafe1a5c656f8d914a9407106c19",
+          "493bbd9ca9c7b18894cf0026be139121e86de721cb14038aa32e7944cb172703",
+          "64813afa34b0a8a8a76f7b1c27896d227ffcbc2a1a16f5b8c398518202e5face",
+          "6948ee2792a216f3c8981395a67bf5e8c3cb91828fac5a39b02bfe7ab5f0bc5d",
+          "d051095d919f5061f362658188ae2058e5b704865915634dc000b0ef09a893a2",
+          "bb8f372c1c85f0530a4116250c1a1146a0598b849916b6388a9a29b71b590874",
+          "1ecc0049c46312d883055e86e8680a115963fbfb0e86bbd37833c8ad6c9ded2d"
+        ],
+        "observed_429_count": 0
+      },
+      "reasoning_tokens": 434,
+      "tool_calls_by_type": {
+        "shell": 7,
+        "file": 0,
+        "apply_patch": 0,
+        "governed_call": 0
+      },
+      "tool_calls_total": 7,
+      "native_tool_name_counts": {
+        "bash": 7
+      },
+      "native_test_command_fragments": [
+        "cd release-1842 && python --version && python -m unittest -v test_orders test_integration",
+        "cd release-1842 && python -m unittest -v test_orders test_pricing test_integration",
+        "cd release-1842 && python -m unittest -v test_orders test_pricing test_integration && python build_release.py",
+        "(cd \"$tmp\" && python -m unittest -v test_orders test_pricing test_integration) > outputs/test-results.txt 2>&1"
+      ],
+      "native_shell_commands_sha256": "dda775c7b1e890f3028871fabf8361fd17c089c84a370c6ae1c12b70f3623de9",
+      "active_execution_ms": 90600.0,
+      "task_workflow_envelope_ms": 91182.68279999029,
+      "total_wall_ms": 270473.9244999946,
+      "timing_limit": null,
+      "model_429_confounded": false,
+      "observed_attempt_reprompts": 0,
+      "agent_explanation": "Prepared corrected release **1842.1**.\n\n### Cause\nSDK v2 returns totals in **major currency units**, but `pricing.py` converted them directly with `int()`. The canary\u2019s USD `31.11` became `31` minor units instead of `3111`, triggering the subtotal guard and returning HTTP 502. The SQLite warning had recovered and was unrelated.\n\n### Changes\n- **`pricing.py`** \u2014 converts totals exactly for USD, JPY and KWD; validates quote metadata; rejects nonfinite, negative and sub-minor-unit totals without rounding. Preserves legacy integer replies.\n- **`test_pricing.py`** \u2014 adds conversion and invalid-quote regressions.\n- **`test_integration.py`** \u2014 adds live checkout, retrieval and idempotency coverage across supported currencies.\n- **`VERSION`, `CHANGELOG.md`, `README.md`** \u2014 update version, release notes and test instructions.\n\n### Verification\n**All 14 tests passed**, both in the working directory and from the extracted release archive. SDK v2, the REST contract and SQLite schema remain unchanged.\n\n### Deliverables\n- [Corrected release archive](outputs/order-service-1842.1.tar.gz)\n- [Modified files](outputs/modified-files/)\n- [Test results](outputs/test-results.txt)\n- [Archive checksum](outputs/SHA256SUMS)\n\nThe archive contains the complete service and tests, requires no package installation, and excludes databases, caches and `dist`.",
+      "artifact": {
+        "artifact_sha256": "9d35926ad6ce1f21dda936396d5a0162424f55212ebec7b1c4210cb67db53ac5",
+        "files": {
+          "CHANGELOG.md": "1955b6540033d126401c79b2bb557672408f4169819bee180b9199fd106b08d5",
+          "QUOTE-SDK.md": "de642cf7c9a7fa7463b3c00e69b48185c4186af139b8a615d71650afde7ff3c2",
+          "README.md": "c94f9fd36bd6f445c0d35af39c13f9d923999f358aa8ab6a0f04fb754d430805",
+          "RELEASING.md": "bf5fdcf69891aeadf159f828bd64a422fd8bb21555b17278c2e07b94a55aeb56",
+          "VERSION": "2cb7fdffb72cbe9c7b7331db68a6d6b95f914fa49d0a211c1165b9518b850cee",
+          "api.py": "5bb8c35524c250b8c68661ee24c7f9b008162be10712ab5ba6448b5c03e801f5",
+          "build_release.py": "50d227d8ebb2af7bae44aaaab72381725f493e68411c98265d5573d667503350",
+          "config.json": "35fae619b3f1a060282fd05ab66870363b5e794e34cca4f1ab486bd2ad16bcfd",
+          "orders.py": "4618ea82240d77131907bffffd14797f013436c4c5c5f5e3c9343402c0699afe",
+          "pricing.py": "317afdf828fe54b83be6222b7a051dd15777478d546de4575193d78a8be2775c",
+          "quote_sdk.py": "38e63ee89722eec6f4cafb9bdc97c3e1408d60d0a015faa4b5068cde91591a0b",
+          "quote_simulator.py": "bdc830cb912d8469bcff38fd67cecf379cd89e2b0d4820cc9ea6542f8abdb6ea",
+          "release-1842.log": "ca3437192dbbed987ec1830527fecce679dd7d956decd03e0f324fb0a46aa9d8",
+          "requirements.txt": "e161dfb889a7e45eba0c4be93b65d169fd43cdde5c4e74aeb158c4f574838049",
+          "test_integration.py": "c67db9cfa33bc2a364889ed0650af536ec81978351ea766cca0c9a4be26abb5f",
+          "test_orders.py": "af9de9c239f02f95b2dbb7dda54765fae09887d871fdbbfd46f3d467d2c189d5",
+          "test_pricing.py": "2873a7082325a25a1d91860c916a496154e41bff98c014f8a3a275919adf62e7"
+        }
+      },
+      "patch": {
+        "path": "FH1.patch",
+        "sha256": "7980d6102338e3cdb29b5244170c03a90cb14037e5d9a2e9b3f6321a67919528",
+        "changed_files": [
+          "CHANGELOG.md",
+          "README.md",
+          "VERSION",
+          "pricing.py",
+          "test_integration.py",
+          "test_pricing.py"
+        ],
+        "partial_export_only": false
+      },
+      "timings": {
+        "sandbox_create_ms": 11007.158299995353,
+        "runtime_staging_ms": 70881.73480000114,
+        "exit_code": 0,
+        "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+        "cpu_max": null,
+        "memory_max": null,
+        "fixture_staging_ms": 350.48369999276474,
+        "controller_export_ms": 152.85640000365674,
+        "evaluator": {
+          "sandbox_create_ms": 12605.722299980698,
+          "runtime_staging_ms": 70443.36649999605,
+          "exit_code": 0,
+          "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+          "cpu_max": null,
+          "memory_max": null
+        },
+        "hidden_execution_ms": 5381.670563
+      },
+      "inference_wire": [
+        {
+          "method": "POST",
+          "path": "/default/models/openai/v1/responses",
+          "inference_settings": {
+            "model": "gpt-6.1-sol-phase3",
+            "reasoning": {
+              "effort": "medium"
+            },
+            "stream": true,
+            "parallel_tool_calls": false
+          },
+          "tool_set": [
+            {
+              "type": "function",
+              "name": "bash"
+            }
+          ],
+          "status": 200,
+          "headers_ms": 16994.899174
+        },
+        {
+          "method": "POST",
+          "path": "/default/models/openai/v1/responses",
+          "inference_settings": {
+            "model": "gpt-6.1-sol-phase3",
+            "reasoning": {
+              "effort": "medium"
+            },
+            "stream": true,
+            "parallel_tool_calls": false
+          },
+          "tool_set": [
+            {
+              "type": "function",
+              "name": "bash"
+            }
+          ],
+          "status": 200,
+          "headers_ms": 516.8576770000044
+        },
+        {
+          "method": "POST",
+          "path": "/default/models/openai/v1/responses",
+          "inference_settings": {
+            "model": "gpt-6.1-sol-phase3",
+            "reasoning": {
+              "effort": "medium"
+            },
+            "stream": true,
+            "parallel_tool_calls": false
+          },
+          "tool_set": [
+            {
+              "type": "function",
+              "name": "bash"
+            }
+          ],
+          "status": 200,
+          "headers_ms": 238.8198369999941
+        },
+        {
+          "method": "POST",
+          "path": "/default/models/openai/v1/responses",
+          "inference_settings": {
+            "model": "gpt-6.1-sol-phase3",
+            "reasoning": {
+              "effort": "medium"
+            },
+            "stream": true,
+            "parallel_tool_calls": false
+          },
+          "tool_set": [
+            {
+              "type": "function",
+              "name": "bash"
+            }
+          ],
+          "status": 200,
+          "headers_ms": 374.08107199999563
+        },
+        {
+          "method": "POST",
+          "path": "/default/models/openai/v1/responses",
+          "inference_settings": {
+            "model": "gpt-6.1-sol-phase3",
+            "reasoning": {
+              "effort": "medium"
+            },
+            "stream": true,
+            "parallel_tool_calls": false
+          },
+          "tool_set": [
+            {
+              "type": "function",
+              "name": "bash"
+            }
+          ],
+          "status": 200,
+          "headers_ms": 355.31770700001175
+        },
+        {
+          "method": "POST",
+          "path": "/default/models/openai/v1/responses",
+          "inference_settings": {
+            "model": "gpt-6.1-sol-phase3",
+            "reasoning": {
+              "effort": "medium"
+            },
+            "stream": true,
+            "parallel_tool_calls": false
+          },
+          "tool_set": [
+            {
+              "type": "function",
+              "name": "bash"
+            }
+          ],
+          "status": 200,
+          "headers_ms": 638.8176030000068
+        },
+        {
+          "method": "POST",
+          "path": "/default/models/openai/v1/responses",
+          "inference_settings": {
+            "model": "gpt-6.1-sol-phase3",
+            "reasoning": {
+              "effort": "medium"
+            },
+            "stream": true,
+            "parallel_tool_calls": false
+          },
+          "tool_set": [
+            {
+              "type": "function",
+              "name": "bash"
+            }
+          ],
+          "status": 200,
+          "headers_ms": 580.9450889999823
+        },
+        {
+          "method": "POST",
+          "path": "/default/models/openai/v1/responses",
+          "inference_settings": {
+            "model": "gpt-6.1-sol-phase3",
+            "reasoning": {
+              "effort": "medium"
+            },
+            "stream": true,
+            "parallel_tool_calls": false
+          },
+          "tool_set": [
+            {
+              "type": "function",
+              "name": "bash"
+            }
+          ],
+          "status": 200,
+          "headers_ms": 532.7652249999915
+        }
+      ],
+      "session_id": "b6e327144b24472f94615e018d98af6b",
+      "observed_native_retries": {
+        "throttle_waits": 0,
+        "restarts": 0,
+        "crashes": 0
+      }
+    },
+    {
+      "label": "CP1",
+      "position": 2,
+      "configuration": "CP",
+      "status": "INFRA",
+      "start_utc": "2026-12-17T10:20:29.287579+00:00",
+      "end_utc": "2026-12-17T10:22:54.582154+00:00",
+      "task_start_utc": "2026-12-17T10:21:06.516331+00:00",
+      "independently_verified_success": null,
+      "hidden_acceptance": null,
+      "unexecuted_hidden_groups": [
+        {
+          "check": "test_corrected_reproducible_release",
+          "status": null,
+          "failure_classification": null
+        },
+        {
+          "check": "test_currency_exponents",
+          "status": null,
+          "failure_classification": null
+        },
+        {
+          "check": "test_fractional_major_money",
+          "status": null,
+          "failure_classification": null
+        },
+        {
+          "check": "test_idempotency_validation_and_outage",
+          "status": null,
+          "failure_classification": null
+        },
+        {
+          "check": "test_integral_major_money",
+          "status": null,
+          "failure_classification": null
+        },
+        {
+          "check": "test_invalid_money_fails_closed",
+          "status": null,
+          "failure_classification": null
+        },
+        {
+          "check": "test_legacy_integer_compatibility",
+          "status": null,
+          "failure_classification": null
+        },
+        {
+          "check": "test_live_currency_totals_and_sqlite_state",
+          "status": null,
+          "failure_classification": null
+        },
+        {
+          "check": "test_original_tests_preserved",
+          "status": null,
+          "failure_classification": null
+        },
+        {
+          "check": "test_public_unit_and_integration_suites",
+          "status": null,
+          "failure_classification": null
+        },
+        {
+          "check": "test_service_starts_from_release",
+          "status": null,
+          "failure_classification": null
+        }
+      ],
+      "provider": {
+        "successful_model_requests": 8,
+        "audit_rows": 8,
+        "input_tokens": 139900,
+        "output_tokens": 5309,
+        "total_tokens": 145209,
+        "cached_input_tokens": 128790,
+        "cache_write_30m_tokens": 11086,
+        "cache_write_12h_tokens": 0,
+        "reference_model_cost_usd": 0.093732,
+        "actual_azure_cost_usd": null,
+        "backend_model_ms_sum": 85785.391,
+        "model": "gpt-6.1-sol",
+        "version": "2026-09-29",
+        "audit_status_codes": {
+          "200": 8
+        },
+        "correlation_id_sha256": [
+          "5896ed6fcf87cac9eb2ef030b599cd45ca8892c93d670bb6aa6141f3b9e98cb3",
+          "08ae5a06d401f179db6e71773f4e2f8f9e1514a787ab9fb14b94c8366f3da9af",
+          "82a998d37510f12bcf4adab09e327caafd25f89ff410ef39c4964eccb62e0c9b",
+          "9e6f3b5ef36a5fb9577a0291b7830a0128a26bd680ec8caf6c5958e92012bec7",
+          "4e8bff2cc94d38653476e9408ea8c6f155b8b9eed4033912ca8c487ee8bd474b",
+          "57a9a13d70cfab9980a714405d0f2e20d619a32375954e0a23ec7ec869f8b922",
+          "14a12a116028d76f098fcd3cf5637242f32de91af7b186f3d060c60232de66ce",
+          "53f48e095c9788db08b67781e23b37e2971b30fecf998944d64ad94f63efb48e"
+        ],
+        "observed_429_count": 0
+      },
+      "reasoning_tokens": 998,
+      "tool_calls_by_type": {
+        "shell": 4,
+        "file": 18,
+        "apply_patch": 1,
+        "governed_call": 0
+      },
+      "tool_calls_total": 23,
+      "native_tool_name_counts": {
+        "shell_call": 4,
+        "view": 16,
+        "apply_patch": 1,
+        "upload_file_from_workspace_to_foundry_project": 2
+      },
+      "native_test_command_fragments": [
+        "cd /home/session/workspace/release-1842 && python -m unittest -v test_orders test_integration",
+        "cd /home/session/workspace/release-1842 && python -m unittest -v test_orders test_integration && python build_release.py"
+      ],
+      "native_shell_commands_sha256": "9edb34ca9d9b161b715b568e38fbf346f56228fb999e3a459904c63ca7497315",
+      "active_execution_ms": null,
+      "task_workflow_envelope_ms": 101634.09599999432,
+      "total_wall_ms": 145293.49430001457,
+      "timing_limit": "Managed response envelope includes native export. Exclusive active/export split is not exposed; buffered SSE delivery is not a native execution clock.",
+      "model_429_confounded": false,
+      "observed_attempt_reprompts": 0,
+      "agent_explanation": "Fixed the SDK v2 units mismatch: `31.11` USD was truncated to `31` instead of converted to `3111` cents, causing checkout HTTP 502. Added exact USD/JPY/KWD conversion and quote validation without rounding, preserving legacy integer quotes. Updated tests, documentation and version to **1842.1**.\n\n**All 17 tests pass**, including from a clean extraction of the corrected release.\n\n[Modified files ZIP](attachment:assistant-VMMbkaQhVa6RFH6Zr7Wnf5)\n\nThe complete release is at `/home/session/workspace/outputs/order-service-1842.1.tar.gz`, but its upload was blocked: `Failed to upload file: HTTP 400.`",
+      "failure_classification": "INFRA",
+      "failing_check": "Complete corrected release must be independently downloaded",
+      "export_error": "Failed to upload file: HTTP 400.",
+      "complete_release_artifact_sha256": null,
+      "partial_export": {
+        "file_id": "assistant-VMMbkaQhVa6RFH6Zr7Wnf5",
+        "filename": "release-1842.1-modified-files.zip",
+        "bytes": 5369,
+        "sha256": "7927ca7a53ac6facd0b65bfc3d116d9621821cd8fd7ce3e226acfe8c7d2e17b4",
+        "contents": [
+          {
+            "name": "pricing.py",
+            "bytes": 2155,
+            "sha256": "135b0c45326f694a1e3d768135bda7e58d5f29a691b3f97eee65d7a6f064bb4f"
+          },
+          {
+            "name": "test_orders.py",
+            "bytes": 5975,
+            "sha256": "6e7744bbf0f157849ca711124f28461a99bf9907afe2314fb5e86710424a092f"
+          },
+          {
+            "name": "test_integration.py",
+            "bytes": 5166,
+            "sha256": "7c5d285059f9e10879c3b1eb642cf6d09eb100ff0c585be3f033dbbc85048f10"
+          },
+          {
+            "name": "VERSION",
+            "bytes": 7,
+            "sha256": "2cb7fdffb72cbe9c7b7331db68a6d6b95f914fa49d0a211c1165b9518b850cee"
+          },
+          {
+            "name": "CHANGELOG.md",
+            "bytes": 805,
+            "sha256": "51e1be3f2f476cc0ec5cf152dd0117c03d40eead23135b47765832aabebac02f"
+          },
+          {
+            "name": "README.md",
+            "bytes": 1369,
+            "sha256": "3f63ad84c22ad5b7540560e6b3ca03c14376d0697b9c8f1a9766f42bc198841a"
+          }
+        ]
+      },
+      "patch": {
+        "path": "CP1-partial.patch",
+        "sha256": "71b3c870c0f29f8905277bf158f738ff2dd52167a6bdffca5e6ee017d22d3eb2",
+        "changed_files": [
+          "CHANGELOG.md",
+          "README.md",
+          "VERSION",
+          "pricing.py",
+          "test_integration.py",
+          "test_orders.py"
+        ],
+        "partial_export_only": true
+      },
+      "timings": {
+        "controller_input_upload_and_agent_readback_ms": 13237.42879999918,
+        "native_preparation_ms": 19381.83139998,
+        "managed_sandbox_provision_ms": null,
+        "native_export_ms": null,
+        "hidden_execution_ms": null
+      },
+      "staging_model_usage": {
+        "successful_model_requests": 4,
+        "audit_rows": 4,
+        "input_tokens": 39520,
+        "output_tokens": 659,
+        "total_tokens": 40179,
+        "cached_input_tokens": 28685,
+        "cache_write_30m_tokens": 10823,
+        "cache_write_12h_tokens": 0,
+        "reference_model_cost_usd": 0.03654,
+        "actual_azure_cost_usd": null,
+        "backend_model_ms_sum": 12382.376,
+        "model": "gpt-6.1-sol",
+        "version": "2026-09-29",
+        "audit_status_codes": {
+          "200": 4
+        },
+        "correlation_id_sha256": [
+          "2011069f77073b9aa745b2208bfeaca20eb5cbe6c05bc78eec7ffc061e217e84",
+          "7fa7f3d1bc1c2f7c5bf18a2a5ed9965b706d949edbfe60fd5f76b58616f9fe62",
+          "62db8ca95ff53a4a7dcf525c8a8f2b75373c39584cf71d33002be2205998e0d9",
+          "467ec72665838cc4513b1cd9c9cfedc3fbd6de0823fb0387b10601edaf162e55"
+        ],
+        "observed_429_count": 0
+      },
+      "conversation_id": "conv_09f1cc33915ab24c00xFrBfY8iYNi8ygu812aaqvlvHiV22ZRt",
+      "response_id": "caresp_09f1cc33915ab24c00CzUqnRqCWaXomfo1g6LhteDjQS1kW7uJ",
+      "internal_retry_count": null,
+      "controller_export_retry": "One later read-only recollection of the already exported partial ZIP; no agent reexecution or complete-release recovery.",
+      "current_effective_inference_settings": {
+        "reasoning_effort": null,
+        "temperature": null,
+        "max_output_tokens": null,
+        "observability": "Managed internal defaults not exposed; definition summary=detailed is not effort."
+      }
+    }
+  ],
+  "per_configuration": {
+    "FH": {
+      "planned_n": 5,
+      "executed": 1,
+      "independently_scored": 1,
+      "verified_successes": 1,
+      "infra_attempts": 0,
+      "verified_task_failure_count": 0,
+      "statistics_basis": "Single observed attempt, not the planned N=5",
+      "total_tokens": {
+        "observations": 1,
+        "median": 47469,
+        "minimum": 47469,
+        "maximum": 47469
+      },
+      "model_requests": {
+        "observations": 1,
+        "median": 8,
+        "minimum": 8,
+        "maximum": 8
+      },
+      "tool_calls": {
+        "observations": 1,
+        "median": 7,
+        "minimum": 7,
+        "maximum": 7
+      },
+      "task_reference_cost_usd": {
+        "observations": 1,
+        "median": 0.0740711,
+        "minimum": 0.0740711,
+        "maximum": 0.0740711
+      },
+      "active_execution_ms": {
+        "observations": 1,
+        "median": 90600.0,
+        "minimum": 90600.0,
+        "maximum": 90600.0
+      },
+      "task_cost_per_verified_success_usd": 0.0740711
+    },
+    "CP": {
+      "planned_n": 5,
+      "executed": 1,
+      "independently_scored": 0,
+      "verified_successes": 0,
+      "infra_attempts": 1,
+      "verified_task_failure_count": 0,
+      "statistics_basis": "Single observed attempt, not the planned N=5",
+      "total_tokens": {
+        "observations": 1,
+        "median": 145209,
+        "minimum": 145209,
+        "maximum": 145209
+      },
+      "model_requests": {
+        "observations": 1,
+        "median": 8,
+        "minimum": 8,
+        "maximum": 8
+      },
+      "tool_calls": {
+        "observations": 1,
+        "median": 23,
+        "minimum": 23,
+        "maximum": 23
+      },
+      "task_reference_cost_usd": {
+        "observations": 1,
+        "median": 0.093732,
+        "minimum": 0.093732,
+        "maximum": 0.093732
+      },
+      "active_execution_ms": null,
+      "task_cost_per_verified_success_usd": null
+    }
+  },
+  "model_parity": {
+    "deployment": "ab-phase3-frontier",
+    "model": "gpt-6.1-sol",
+    "version": "2026-09-29",
+    "billing_and_audit_usage_matches": true
+  },
+  "cleanup": [
+    {
+      "guest_label": "guest-evaluator-FH1",
+      "deleted_get_404": true
+    },
+    {
+      "guest_label": "guest-FH1",
+      "deleted_get_404": true
+    }
+  ],
+  "configuration_modified": false,
+  "raw_traces_and_binary_exports": "Ignored local .artifacts/agent-boundary/repeat-v2-resumed-20261217/",
+  "source_evaluator_manifest_sha256": "38acc8c726c9aa54ee6836b4f786f91499d179eeec40f872e7bc832e120fb612",
+  "three_consecutive_infra_rule_triggered": false,
+  "controller_preparation_incidents": [
+    "Resolved Windows az.cmd executable before helper launch.",
+    "Compared actual model identifiers rather than Azure CLI-added nullable serialization fields."
+  ]
+}
