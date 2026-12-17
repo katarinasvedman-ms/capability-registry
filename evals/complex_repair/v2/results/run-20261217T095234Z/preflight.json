@@ -1,0 +1,230 @@
+{
+  "status": "STOPPED_PREFLIGHT",
+  "evidence_recorded_at_utc": "2026-12-17T09:56:50.227147+00:00",
+  "requested_at_utc": "2026-12-17T09:52:34.520Z",
+  "branch": "agent-boundary",
+  "head": "c80f78513dc54aeb7535acd423f68479f72899db",
+  "head_message": "Add frozen v2 deployment-repair evaluator",
+  "v2_freeze_commit": "c80f78513dc54aeb7535acd423f68479f72899db",
+  "starting_tree": {
+    "tracked_changes": false,
+    "dirty": true,
+    "status": "?? \"docs/Download Agent Boundary validation brief.md\"",
+    "unrelated_untracked_file_untouched": true
+  },
+  "freeze_verifications": [
+    {
+      "version": "v1",
+      "module": "evals.complex_repair.freeze",
+      "exit_code": 0,
+      "stdout_file": "preflight-freeze-v1.json"
+    },
+    {
+      "version": "v2",
+      "module": "evals.complex_repair.v2.freeze",
+      "exit_code": 0,
+      "stdout_file": "preflight-freeze-v2.json"
+    }
+  ],
+  "capacity_readback": {
+    "deployment": "ab-phase3-frontier",
+    "expected_model": "gpt-6.1-sol",
+    "expected_version": "2026-09-29",
+    "expected_sku": "GlobalStandard",
+    "expected_tpm": 300000,
+    "observed_tpm": null,
+    "observed_rpm": null,
+    "command": "az cognitiveservices account deployment show (read-only)",
+    "exit_code": 1,
+    "failed_before_readback": true,
+    "failure_stage": "Azure CLI MSAL token refresh",
+    "error_type": "requests.exceptions.ConnectionError",
+    "error_detail": "Connection aborted: RemoteDisconnected; remote end closed connection without response.",
+    "model_http_status": null,
+    "capacity_modified": false,
+    "automatic_retry_after_preflight_failure": false
+  },
+  "stop_reason": "Preflight 3 failed: required TPM/RPM readback unavailable. Explicit stop-on-preflight-failure applied.",
+  "conditional_repeat_gate": {
+    "defined_at": "evals/complex_repair/rubric.json:execution.repeat_gate",
+    "inherited_by": "evals/complex_repair/v2/rubric.json:unchanged",
+    "requirement": "Both arms complete the native input/repair/export workflow and their outputs are independently inspectable.",
+    "fresh_pair_gate_evaluated": false,
+    "additional_attempts_started": false,
+    "gate_is_artifact_handoff_not_all_hidden_checks_passing": true,
+    "inherited_maximum_attempts_per_arm": 4,
+    "requested_attempts_per_configuration": 5,
+    "sampling_difference_not_applied_due_to_preflight_stop": true
+  },
+  "effective_inference_settings": {
+    "FH": {
+      "current_attempt_observations": null,
+      "status": "NOT_MEASURED: no attempt after preflight stop"
+    },
+    "CP": {
+      "current_attempt_observations": null,
+      "status": "NOT_MEASURED: agent internals not queried after preflight stop"
+    }
+  },
+  "per_attempt_timeout_seconds": 600,
+  "planned_attempts": [
+    {
+      "order": 1,
+      "configuration": "FH",
+      "status": "NOT_RUN_PREFLIGHT",
+      "start_utc": null,
+      "end_utc": null,
+      "outcome": null,
+      "metrics": null,
+      "hidden_groups": null,
+      "artifact_sha256": null,
+      "agent_explanation": null
+    },
+    {
+      "order": 2,
+      "configuration": "CP",
+      "status": "NOT_RUN_PREFLIGHT",
+      "start_utc": null,
+      "end_utc": null,
+      "outcome": null,
+      "metrics": null,
+      "hidden_groups": null,
+      "artifact_sha256": null,
+      "agent_explanation": null
+    },
+    {
+      "order": 3,
+      "configuration": "CP",
+      "status": "NOT_RUN_PREFLIGHT",
+      "start_utc": null,
+      "end_utc": null,
+      "outcome": null,
+      "metrics": null,
+      "hidden_groups": null,
+      "artifact_sha256": null,
+      "agent_explanation": null
+    },
+    {
+      "order": 4,
+      "configuration": "FH",
+      "status": "NOT_RUN_PREFLIGHT",
+      "start_utc": null,
+      "end_utc": null,
+      "outcome": null,
+      "metrics": null,
+      "hidden_groups": null,
+      "artifact_sha256": null,
+      "agent_explanation": null
+    },
+    {
+      "order": 5,
+      "configuration": "FH",
+      "status": "NOT_RUN_PREFLIGHT",
+      "start_utc": null,
+      "end_utc": null,
+      "outcome": null,
+      "metrics": null,
+      "hidden_groups": null,
+      "artifact_sha256": null,
+      "agent_explanation": null
+    },
+    {
+      "order": 6,
+      "configuration": "CP",
+      "status": "NOT_RUN_PREFLIGHT",
+      "start_utc": null,
+      "end_utc": null,
+      "outcome": null,
+      "metrics": null,
+      "hidden_groups": null,
+      "artifact_sha256": null,
+      "agent_explanation": null
+    },
+    {
+      "order": 7,
+      "configuration": "CP",
+      "status": "NOT_RUN_PREFLIGHT",
+      "start_utc": null,
+      "end_utc": null,
+      "outcome": null,
+      "metrics": null,
+      "hidden_groups": null,
+      "artifact_sha256": null,
+      "agent_explanation": null
+    },
+    {
+      "order": 8,
+      "configuration": "FH",
+      "status": "NOT_RUN_PREFLIGHT",
+      "start_utc": null,
+      "end_utc": null,
+      "outcome": null,
+      "metrics": null,
+      "hidden_groups": null,
+      "artifact_sha256": null,
+      "agent_explanation": null
+    },
+    {
+      "order": 9,
+      "configuration": "FH",
+      "status": "NOT_RUN_PREFLIGHT",
+      "start_utc": null,
+      "end_utc": null,
+      "outcome": null,
+      "metrics": null,
+      "hidden_groups": null,
+      "artifact_sha256": null,
+      "agent_explanation": null
+    },
+    {
+      "order": 10,
+      "configuration": "CP",
+      "status": "NOT_RUN_PREFLIGHT",
+      "start_utc": null,
+      "end_utc": null,
+      "outcome": null,
+      "metrics": null,
+      "hidden_groups": null,
+      "artifact_sha256": null,
+      "agent_explanation": null
+    }
+  ],
+  "attempts": [],
+  "executed_attempt_count": 0,
+  "per_configuration": {
+    "FH": {
+      "planned_attempts": 5,
+      "executed_attempts": 0,
+      "verified_success_count": null,
+      "task_failure_count": null,
+      "infra_attempt_count": null,
+      "summary_statistics": null
+    },
+    "CP": {
+      "planned_attempts": 5,
+      "executed_attempts": 0,
+      "verified_success_count": null,
+      "task_failure_count": null,
+      "infra_attempt_count": null,
+      "summary_statistics": null
+    }
+  },
+  "model_requests_issued": 0,
+  "model_429s_observed": 0,
+  "attempt_retries": 0,
+  "preflight_infrastructure_errors": 1,
+  "three_consecutive_infra_attempt_rule_triggered": false,
+  "reference_model_cost": null,
+  "price_snapshot_used": null,
+  "exploratory": true,
+  "planned_n_per_configuration": 5,
+  "v2_revised_after_v1_results": true,
+  "evaluator_in_separately_protected_location": false,
+  "winner": null,
+  "latency_claim": null,
+  "truncated_request_tail": "Stop conditions: any preflight failure; any need to",
+  "infrastructure_changes": false,
+  "agent_definition_changes": false,
+  "sandbox_guests_created": 0,
+  "foundry_conversations_created": 0
+}

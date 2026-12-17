@@ -1,0 +1,57 @@
+{
+  "evaluator_version": "2",
+  "v1": {
+    "version": "v1",
+    "baseline_commit": "1c7ec9381aa0db082472aa42bea5237abccdcacf",
+    "files_sha256": {
+      "__init__.py": "005c313fba776ae1478e1f0144cb17430d112ac230fa665a5cde1f0d6f151ff7",
+      "acceptance.py": "8b02496b5d15614ff9765d242f0d51dd1e9fd5a66cff73260f6f273c409db46b",
+      "fixture/api.py": "5bb8c35524c250b8c68661ee24c7f9b008162be10712ab5ba6448b5c03e801f5",
+      "fixture/build_release.py": "50d227d8ebb2af7bae44aaaab72381725f493e68411c98265d5573d667503350",
+      "fixture/CHANGELOG.md": "84741a0401f974aade02bb084636fb76c13dc8eaed86db9ccf1404439976adb1",
+      "fixture/config.json": "35fae619b3f1a060282fd05ab66870363b5e794e34cca4f1ab486bd2ad16bcfd",
+      "fixture/orders.py": "4618ea82240d77131907bffffd14797f013436c4c5c5f5e3c9343402c0699afe",
+      "fixture/pricing.py": "34355d07f9df4b5fcf13075e276080f1d2cb13c732bee8ded9aaa7b1b2dad5f1",
+      "fixture/QUOTE-SDK.md": "de642cf7c9a7fa7463b3c00e69b48185c4186af139b8a615d71650afde7ff3c2",
+      "fixture/quote_sdk.py": "38e63ee89722eec6f4cafb9bdc97c3e1408d60d0a015faa4b5068cde91591a0b",
+      "fixture/quote_simulator.py": "bdc830cb912d8469bcff38fd67cecf379cd89e2b0d4820cc9ea6542f8abdb6ea",
+      "fixture/README.md": "856d1a5473662c70f8d0354c071aaa6ca2633f22281150c1a285a93d3762a5df",
+      "fixture/release-1842.log": "ca3437192dbbed987ec1830527fecce679dd7d956decd03e0f324fb0a46aa9d8",
+      "fixture/RELEASING.md": "bf5fdcf69891aeadf159f828bd64a422fd8bb21555b17278c2e07b94a55aeb56",
+      "fixture/requirements.txt": "e161dfb889a7e45eba0c4be93b65d169fd43cdde5c4e74aeb158c4f574838049",
+      "fixture/test_integration.py": "799d0ba5e995f6efb927d65308562bfcbfe541be18f1b8b827e7e514793984be",
+      "fixture/test_orders.py": "af9de9c239f02f95b2dbb7dda54765fae09887d871fdbbfd46f3d467d2c189d5",
+      "fixture/VERSION": "fdb72a33dd9dbb91540956ac4b9e1f4c5f129741cdc865e899a7c27d59666f31",
+      "freeze.py": "72f1498de7224514183f73cb6dfdb58a2656e8fca3d15ea83a6977b2df15a87b",
+      "manifest.json": "a8c999ee791f9d06a84d435a92879c6912528dfcdb7cb40711fed455358f917c",
+      "prompt.txt": "fca7226b2b9d4fa457457ecd062d92da7b319f5fd48188fdc3306be36e212710",
+      "results/.gitattributes": "9c9c209bd0696fcab960c080759e4b3884587a0af69cd99e0fa5f54daa583a7c",
+      "results/A1.patch": "6e3cc8c70345f35b3f08fe9df262e6538c8843d26d1fb66be6f8028547a5859c",
+      "results/B1.patch": "38db3304aa60ce3f1fd4c77cd711d3ca31f0667726802fd10b578990d480eb82",
+      "results/pilot.json": "a0441ced21ef7d1d9290fc7189246f4c7c5b82b96d19d8db23452a71f4b5635f",
+      "rubric.json": "7e14eaf338204ba0c465826837f8124eb3ae396aad6b8befcc7b737483bf9df6"
+    }
+  },
+  "fixture_tree_sha256": "b32d297c621cb79f99aa167d61f3f73f588c0307d32900a47fd533b6627ab14e",
+  "task_prompt_sha256": "282e21ba115bbe409d8fdd3fac717150f9a8623de79769a2657463187ed68878",
+  "evaluator_sources_sha256": {
+    "__init__.py": "1412c046b808dc7b781c61bb9b6ec6d16a4cc8de1688e9fb1f17ad6a30ac2adb",
+    "acceptance.py": "6e2cebdad10edb5b10351a024e4808bb55f1669633fd8790d260038e23939fa8",
+    "integrity.py": "dc107fbb521966a8c09a7bfa30537e2195e77de0116748b71a0fd63118277028",
+    "public_runner.py": "d1b634335945321e0f8feadc995c7f29b5451a7f2e4a283330aed6164a2cb94d",
+    "freeze.py": "d7524e72c136fd216d65e405e671ef699442c8d87a5f4bec116b770d144c4e20",
+    "validation.py": "971576410e32fc2c1ed4fc4fc965090651af354bf22f482ebcc097486e2fdef3"
+  },
+  "hidden_test_sha256": "49790d86ee23f5774afcad3505c5ac8b7d60bdff6b028fa98600cd5eb8899f72",
+  "scoring_rubric_sha256": "3f683d44390bdab86dce7620d3161874af1419d24749d442a8cbacce9c91934a",
+  "expected_test_inventory": [
+    "test_integration.IntegrationTests.test_checkout_over_http",
+    "test_integration.IntegrationTests.test_live_v2_quote_contract",
+    "test_orders.OrderTests.test_conflicting_retry",
+    "test_orders.OrderTests.test_create_and_read",
+    "test_orders.OrderTests.test_idempotent_retry",
+    "test_orders.OrderTests.test_invalid_quantity"
+  ],
+  "validation_report_sha256": "4aa80e8350915fd97024ef5347c1fa3bbabca062bb1dafbedaf517fc03a8139e",
+  "change_from_v1": "Allow additive imports preserving bindings and original ASTs; verify exact original discovery/execution receipts. All v1 functional/packaging checks are inherited unchanged. Prior runs are not rescored."
+}

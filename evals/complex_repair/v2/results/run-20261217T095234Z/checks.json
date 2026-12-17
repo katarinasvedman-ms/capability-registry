@@ -1,0 +1,56 @@
+{
+  "scope": "Existing offline regression checks after stopped preflight; not benchmark attempts",
+  "core_evaluation": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest -q",
+    "exit_code": 0,
+    "passed": 240,
+    "skipped": 7
+  },
+  "maf_governance": {
+    "command": ".\\.venv-maf\\Scripts\\python.exe -m pytest -q tests\\test_governance_lease.py tests\\test_governance_gateway.py tests\\test_gateway_profile.py tests\\test_gateway_scope.py",
+    "exit_code": 0,
+    "passed": 27,
+    "warnings": 2,
+    "warning_kind": "Existing MCP ping deprecation"
+  },
+  "ruff_check": {
+    "exit_code": 0,
+    "result": "All checks passed"
+  },
+  "ruff_format_check": {
+    "exit_code": 0,
+    "result": "129 files already formatted"
+  },
+  "catalog_validation": {
+    "mode": "offline",
+    "retained": {
+      "exit_code": 0,
+      "entries": 28,
+      "errors": 0,
+      "warnings": 25
+    },
+    "synthetic": {
+      "exit_code": 0,
+      "entries": 1000,
+      "errors": 0,
+      "warnings": 800
+    },
+    "corrected_local_invocation": "Initial retained-catalog --quiet invocation lacked required --report and exited 2; rerun with --report passed. No source or configuration changed."
+  },
+  "phase3_freeze": {
+    "exit_code": 0,
+    "result": "Frozen dataset, rubric and local semantic source hashes match. No runs executed."
+  },
+  "repair_freezes": {
+    "v1": {
+      "exit_code": 0,
+      "stdout_file": "post-stop-freeze-v1.json"
+    },
+    "v2": {
+      "exit_code": 0,
+      "stdout_file": "post-stop-freeze-v2.json"
+    }
+  },
+  "candidate_code_executed": false,
+  "benchmark_attempts": 0
+}
