@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "exceptions": [
+    {
+      "type": "DUPLICATE_INVOICE",
+      "record_ids": [
+        "INV-01",
+        "INV-02"
+      ],
+      "amount_minor": 12340,
+      "currency": "USD",
+      "disposition": "EXCLUDE_DUPLICATE",
+      "explanation": "Exact supplier-scoped repeat of INV-01; earliest received_at retains the original. Exclude this entire copy, with no PO/receipt match or settlement allocation.",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-01",
+        "INV-01",
+        "INV-02",
+        "PAY-01",
+        "PO-L01",
+        "SUP-A"
+      ]
+    },
+    {
+      "type": "QUANTITY_MISMATCH",
+      "record_ids": [
+        "INV-04"
+      ],
+      "amount_minor": 18000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "explanation": "Billed quantity 12 exceeds ordered 10; hold the entire invoice, not only the excess, despite accepted receipts.",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-03",
+        "INV-04",
+        "PO-L03",
+        "SUP-A"
+      ]
+    },
+    {
+      "type": "UNIT_PRICE_MISMATCH",
+      "record_ids": [
+        "INV-05"
+      ],
+      "amount_minor": 11000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "explanation": "Billed unit price 27.50 differs from PO price 25.00; hold the entire invoice, not just the price difference.",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-04",
+        "INV-05",
+        "PO-L04",
+        "SUP-A"
+      ]
+    },
+    {
+      "type": "PARTIAL_DELIVERY",
+      "record_ids": [
+        "INV-06"
+      ],
+      "amount_minor": 3200,
+      "currency": "EUR",
+      "disposition": "HOLD_UNRECEIVED",
+      "explanation": "Accepted receipts total 6 of 10 billed units. Approve only 4800 EUR minor units at PO price and hold 3200 for unreceived goods.",
+      "evidence_ids": [
+        "FX-EUR-15",
+        "GR-05A",
+        "GR-05B",
+        "INV-06",
+        "PAY-02",
+        "PO-L05",
+        "SUP-B"
+      ]
+    },
+    {
+      "type": "MISSING_RECEIPT",
+      "record_ids": [
+        "INV-07"
+      ],
+      "amount_minor": 12000,
+      "currency": "USD",
+      "disposition": "HOLD_UNRECEIVED",
+      "explanation": "The PO is supported but there is no accepted goods receipt; hold the entire invoice and leave receipt_ids empty until human review.",
+      "evidence_ids": [
+        "FX-USD-01",
+        "INV-07",
+        "PO-L06",
+        "SUP-C"
+      ]
+    },
+    {
+      "type": "AMBIGUOUS_MATCH",
+      "record_ids": [
+        "INV-13"
+      ],
+      "amount_minor": 6000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "explanation": "Multiple supplier/currency/SKU PO candidates and accepted receipts exist, but no explicit PO or delivery note resolves them. Do not use FIFO or elimination; leave match arrays empty and hold the entire invoice for human review.",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-17A",
+        "GR-17B",
+        "INV-13",
+        "PO-L17A",
+        "PO-L17B",
+        "SUP-A"
+      ]
+    },
+    {
+      "type": "UNMATCHED_INVOICE",
+      "record_ids": [
+        "INV-18"
+      ],
+      "amount_minor": 9000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "explanation": "No supported supplier/currency/SKU PO candidate or receipt; hold the entire invoice for human review without inventing a purchase order.",
+      "evidence_ids": [
+        "FX-USD-01",
+        "INV-18",
+        "SUP-C"
+      ]
+    },
+    {
+      "type": "UNAPPLIED_CREDIT",
+      "record_ids": [
+        "CR-03",
+        "INV-16"
+      ],
+      "amount_minor": 2000,
+      "currency": "USD",
+      "disposition": "RETAIN_UNAPPLIED_CREDIT",
+      "explanation": "Approved explicit-reference credit applied before payments: allocate 5000 USD minor units only to INV-16, capped at approved unpaid value. Retain residual 2000 USD minor units as an unapplied credit asset for human review, separate from payable exposure; it is not a payment.",
+      "evidence_ids": [
+        "CR-03",
+        "FX-USD-01",
+        "GR-14",
+        "INV-16",
+        "PO-L14",
+        "SUP-B"
+      ]
+    },
+    {
+      "type": "UNAPPLIED_CREDIT",
+      "record_ids": [
+        "CR-04"
+      ],
+      "amount_minor": 2500,
+      "currency": "USD",
+      "disposition": "RETAIN_UNAPPLIED_CREDIT",
+      "explanation": "No supported explicit invoice reference; do not cross-apply this credit. Retain residual 2500 USD minor units as an unapplied credit asset for human review, separate from payable exposure; it is not a payment.",
+      "evidence_ids": [
+        "CR-04",
+        "FX-USD-01",
+        "SUP-A"
+      ]
+    },
+    {
+      "type": "POTENTIAL_DUPLICATE_PAYMENT",
+      "record_ids": [
+        "PAY-06",
+        "PAY-07",
+        "INV-15"
+      ],
+      "amount_minor": 10000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "explanation": "Same supplier, currency, explicit invoice, amount and bank reference as PAY-06; that earlier posted_at record is usable. Keep this later POSTED payment entirely unallocated for human review; do not count it as invoice settlement.",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-13",
+        "INV-15",
+        "PAY-06",
+        "PAY-07",
+        "PAY-10",
+        "PO-L13",
+        "SUP-C"
+      ]
+    },
+    {
+      "type": "UNMATCHED_PAYMENT",
+      "record_ids": [
+        "PAY-09"
+      ],
+      "amount_minor": 2000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "explanation": "POSTED payment has no supported explicit invoice reference; no allocation is justified. Keep 2000 USD minor units unallocated for human review.",
+      "evidence_ids": [
+        "FX-USD-01",
+        "PAY-09",
+        "SUP-D"
+      ]
+    }
+  ]
+}

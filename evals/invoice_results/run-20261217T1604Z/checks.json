@@ -1,0 +1,26 @@
+{
+  "core_tests": {"passed": 273, "skipped": 7},
+  "maf_tests": {"passed": 27, "existing_deprecation_warnings": 2},
+  "ruff_check": "PASS",
+  "ruff_format": {"status": "PASS", "files": 156},
+  "catalog_bindings": {"errors": 0, "warnings": 25},
+  "synthetic_1k_catalog": {"errors": 0, "warnings": 800},
+  "invoice_freeze_before_and_after": "PASS",
+  "invoice_manifest_sha256": "eee3daa1276ff0ffc27608937d493b0ee333d13acbc65b98b0a80921e9d1e914",
+  "release_v1_freeze_before_and_after": "PASS",
+  "release_v2_freeze_before_and_after": "PASS",
+  "frozen_files_changed_after_freeze": false,
+  "agent_guests": 10,
+  "separate_evaluator_guests": 10,
+  "all_guest_cleanup_get_404_observed": true,
+  "infrastructure_changes": false,
+  "conformance_repository_accessed": false,
+  "pushed": false,
+  "secret_scan": {
+    "scanner": "gitleaks 8.30.1",
+    "staged_changes_findings": 0,
+    "local_history_commits_scanned_before_final_commit": 2,
+    "local_history_findings": 0,
+    "rules_suppressed": false
+  }
+}

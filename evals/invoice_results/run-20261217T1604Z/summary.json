@@ -1,0 +1,201 @@
+{
+  "FH": {
+    "all_attempt_reference_cost_complete": true,
+    "attempted": 5,
+    "complete_usage_attempts": 5,
+    "cost_denominator": "All original attempts including INFRA spend / verified successes; never replace attempts.",
+    "cost_per_verified_success_usd": null,
+    "infra": 0,
+    "interrupted": 0,
+    "known_receipt_cost_per_success_usd": null,
+    "known_receipt_reference_cost_subtotal_usd": 0.5277954,
+    "metrics_all_original_attempts": {
+      "active_seconds": {
+        "max": 121.0,
+        "median": 78.1,
+        "min": 70.9,
+        "n_observed": 5
+      },
+      "apply_patch_calls": {
+        "max": 0,
+        "median": 0,
+        "min": 0,
+        "n_observed": 5
+      },
+      "cached_input_tokens": {
+        "max": 36290,
+        "median": 34715,
+        "min": 18938,
+        "n_observed": 5
+      },
+      "file_calls": {
+        "max": 0,
+        "median": 0,
+        "min": 0,
+        "n_observed": 5
+      },
+      "governed_calls": {
+        "max": 0,
+        "median": 0,
+        "min": 0,
+        "n_observed": 5
+      },
+      "input_tokens": {
+        "max": 55344,
+        "median": 53279,
+        "min": 37987,
+        "n_observed": 5
+      },
+      "model_requests": {
+        "max": 6,
+        "median": 6,
+        "min": 5,
+        "n_observed": 5
+      },
+      "output_tokens": {
+        "max": 5908,
+        "median": 5665,
+        "min": 5211,
+        "n_observed": 5
+      },
+      "reasoning_tokens": {
+        "max": 423,
+        "median": 319,
+        "min": 296,
+        "n_observed": 5
+      },
+      "reference_cost_usd": {
+        "max": 0.1095858,
+        "median": 0.10644730000000001,
+        "min": 0.1015368,
+        "n_observed": 5
+      },
+      "shell_calls": {
+        "max": 5,
+        "median": 5,
+        "min": 4,
+        "n_observed": 5
+      },
+      "supervised_process_seconds": {
+        "max": 121.25061088199999,
+        "median": 78.388138005,
+        "min": 71.20350746199999,
+        "n_observed": 5
+      },
+      "tool_calls": {
+        "max": 5,
+        "median": 5,
+        "min": 4,
+        "n_observed": 5
+      }
+    },
+    "outcomes": {
+      "FUNCTIONAL": 5
+    },
+    "reference_cost_observations": 5,
+    "scheduled": 5,
+    "scorable": 5,
+    "success_fraction": "0/5",
+    "verified_successes": 0
+  },
+  "SDK": {
+    "all_attempt_reference_cost_complete": false,
+    "attempted": 5,
+    "complete_usage_attempts": 0,
+    "cost_denominator": "All original attempts including INFRA spend / verified successes; never replace attempts.",
+    "cost_per_verified_success_usd": null,
+    "infra": 0,
+    "interrupted": 0,
+    "known_receipt_cost_per_success_usd": null,
+    "known_receipt_reference_cost_subtotal_usd": 0.6211061,
+    "metrics_all_original_attempts": {
+      "active_seconds": {
+        "max": 269.80857277100006,
+        "median": 227.44402850350002,
+        "min": 218.955530939,
+        "n_observed": 4
+      },
+      "apply_patch_calls": {
+        "max": 1,
+        "median": 1,
+        "min": 0,
+        "n_observed": 5
+      },
+      "cached_input_tokens": {
+        "max": 89097,
+        "median": 73378,
+        "min": 21649,
+        "n_observed": 5
+      },
+      "file_calls": {
+        "max": 9,
+        "median": 9,
+        "min": 9,
+        "n_observed": 5
+      },
+      "governed_calls": {
+        "max": 0,
+        "median": 0,
+        "min": 0,
+        "n_observed": 5
+      },
+      "input_tokens": {
+        "max": 114556,
+        "median": 95414,
+        "min": 27871,
+        "n_observed": 5
+      },
+      "model_requests": {
+        "max": 9,
+        "median": 7,
+        "min": 6,
+        "n_observed": 5
+      },
+      "output_tokens": {
+        "max": 9100,
+        "median": 8108,
+        "min": 1247,
+        "n_observed": 5
+      },
+      "reasoning_tokens": {
+        "max": 1013,
+        "median": 624,
+        "min": 393,
+        "n_observed": 5
+      },
+      "reference_cost_usd": {
+        "max": 0.16354670000000002,
+        "median": 0.1474103,
+        "min": 0.0301854,
+        "n_observed": 5
+      },
+      "shell_calls": {
+        "max": 4,
+        "median": 3,
+        "min": 2,
+        "n_observed": 5
+      },
+      "supervised_process_seconds": {
+        "max": 600.3198023780001,
+        "median": 235.71693154599998,
+        "min": 221.830037241,
+        "n_observed": 5
+      },
+      "tool_calls": {
+        "max": 14,
+        "median": 13,
+        "min": 11,
+        "n_observed": 5
+      }
+    },
+    "outcomes": {
+      "FUNCTIONAL": 4,
+      "NO_DELIVERABLE": 1
+    },
+    "reference_cost_observations": 5,
+    "scheduled": 5,
+    "scorable": 5,
+    "success_fraction": "0/5",
+    "verified_successes": 0
+  }
+}

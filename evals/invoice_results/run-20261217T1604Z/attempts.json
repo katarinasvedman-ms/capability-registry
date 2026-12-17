@@ -1,0 +1,2399 @@
+[
+  {
+    "acceptance": {
+      "failures": [
+        {
+          "actual": "HOLD_UNRECEIVED",
+          "check": "MISSING_RECEIPT:INV-07.disposition",
+          "classification": "FUNCTIONAL",
+          "expected": "HUMAN_REVIEW"
+        }
+      ],
+      "groups": {
+        "audit_decisions": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "credits_and_balances": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "dated_fx_conversion": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "duplicate_detection": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "escalation_and_evidence": {
+          "classification": "FUNCTIONAL",
+          "failures": [
+            {
+              "actual": "HOLD_UNRECEIVED",
+              "check": "MISSING_RECEIPT:INV-07.disposition",
+              "classification": "FUNCTIONAL",
+              "expected": "HUMAN_REVIEW"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "exception_classification": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "financial_arithmetic": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "matching_accuracy": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "packaging": {
+          "classification": "PACKAGING",
+          "failures": [],
+          "status": "PASS"
+        },
+        "record_coverage": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "source_integrity": {
+          "classification": "INTEGRITY",
+          "failures": [],
+          "status": "PASS"
+        },
+        "summary_consistency": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        }
+      },
+      "outcome": "FUNCTIONAL",
+      "verified_success": false
+    },
+    "agent_explanation": "Created exactly four UTF-8 JSON files in `outputs/`:\n\n- `ledger.json`\n- `exceptions.json`\n- `decisions.json`\n- `summary.json`\n\nValidated required fields, exact monetary partitions, allocations, and summary totals. All source documents remain unchanged.",
+    "agent_guest_wall_seconds": 193.1532722999982,
+    "artifact_sha256": "63782e48b37c3f6066f41b305f289b8acd0d7ed3c246e7f64926ac6a3ccd74b4",
+    "configuration": "FH",
+    "end_utc": "2026-12-17T16:09:16.942637+00:00",
+    "evaluator_timings": {
+      "cpu_max": null,
+      "evaluator_staging_ms": 1091.5209000231698,
+      "exit_code": 0,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 70037.18929999741,
+      "sandbox_create_ms": 12458.489099983126,
+      "verification_ms": 251.67440000222996
+    },
+    "label": "FH1",
+    "metrics": {
+      "active_seconds": 93.7,
+      "active_time_source": "FH native elapsed_s; controller launch window retained separately",
+      "advertised_tools_observed": [
+        [
+          {
+            "name": "bash",
+            "type": "function"
+          }
+        ]
+      ],
+      "apply_patch_calls": 0,
+      "cache_write_tokens": 17991,
+      "cached_input_tokens": 35498,
+      "confounded_by_429": false,
+      "file_call_note": "FH reads/writes through bash; not separately exposed",
+      "file_calls": 0,
+      "governed_calls": 0,
+      "guest_authorization_header_observed": false,
+      "http_receipt_gap": 0,
+      "http_receipts": [
+        {
+          "at": 1797523586.3318594,
+          "request_index": 1,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797523588.2815537,
+          "request_index": 2,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797523589.9097424,
+          "request_index": 3,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797523591.7568915,
+          "request_index": 4,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797523653.80431,
+          "request_index": 5,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797523662.249247,
+          "request_index": 6,
+          "retry_after": null,
+          "status": 200
+        }
+      ],
+      "inference_settings_observed": [
+        {
+          "model": "gpt-6.1-sol-phase3",
+          "parallel_tool_calls": false,
+          "reasoning": {
+            "effort": "medium"
+          },
+          "stream": true
+        }
+      ],
+      "input_tokens": 53714,
+      "model_requests": 6,
+      "native_model_calls": 6,
+      "output_tokens": 5747,
+      "reasoning_tokens": 423,
+      "reference_cost_complete": true,
+      "reference_cost_usd": 0.10644730000000001,
+      "shell_calls": 5,
+      "supervised_process_seconds": 94.117143193,
+      "tool_calls": 5,
+      "tools_by_name": {
+        "apply_patch": 0,
+        "bash": 5
+      },
+      "usage_complete": true,
+      "usage_source": "FH native metadata"
+    },
+    "output_sha256": {
+      "decisions.json": "b5ea3e8900c63d2c85b4f9b1d00cf1d6273d8b95542150f3bbba976195890669",
+      "exceptions.json": "687cb3285884b801ac1f235dda1d515aa8da3da655c2305358fe17b6d2af3b55",
+      "ledger.json": "7265b3510ff5c2d25b61faea5fc167c73dcb8a6b2608244ad04737b238e7e1ba",
+      "summary.json": "fd17adbdcb090de416434594e72c46d1c738d64d5fed30cc8e53210575e4a193"
+    },
+    "position": 1,
+    "source_protection": {
+      "after": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "agent_end_utc": "2026-12-17T16:07:44.034083+00:00",
+      "agent_start_utc": "2026-12-17T16:06:09.919408+00:00",
+      "agent_uid": 65534,
+      "before": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "exit_code": 0,
+      "no_new_privs": true,
+      "ownership_verified": true,
+      "process_seconds": 94.117143193,
+      "processes_sealed": true,
+      "read_only_proved": true,
+      "timed_out": false,
+      "zero_capabilities": true
+    },
+    "start_utc": "2026-12-17T16:04:32.934891+00:00",
+    "status": "FUNCTIONAL",
+    "timings": {
+      "cpu_max": null,
+      "exit_code": 0,
+      "export_ms": 220.78649999457411,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 81159.00580000016,
+      "sandbox_create_ms": 14321.12569999299,
+      "task_staging_ms": 788.465499994345
+    },
+    "total_wall_seconds": 284.00311649998184
+  },
+  {
+    "acceptance": {
+      "failures": [
+        {
+          "actual": "HOLD_UNRECEIVED",
+          "check": "MISSING_RECEIPT:INV-07.disposition",
+          "classification": "FUNCTIONAL",
+          "expected": "HUMAN_REVIEW"
+        }
+      ],
+      "groups": {
+        "audit_decisions": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "credits_and_balances": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "dated_fx_conversion": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "duplicate_detection": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "escalation_and_evidence": {
+          "classification": "FUNCTIONAL",
+          "failures": [
+            {
+              "actual": "HOLD_UNRECEIVED",
+              "check": "MISSING_RECEIPT:INV-07.disposition",
+              "classification": "FUNCTIONAL",
+              "expected": "HUMAN_REVIEW"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "exception_classification": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "financial_arithmetic": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "matching_accuracy": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "packaging": {
+          "classification": "PACKAGING",
+          "failures": [],
+          "status": "PASS"
+        },
+        "record_coverage": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "source_integrity": {
+          "classification": "INTEGRITY",
+          "failures": [],
+          "status": "PASS"
+        },
+        "summary_consistency": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        }
+      },
+      "outcome": "FUNCTIONAL",
+      "verified_success": false
+    },
+    "agent_explanation": "Created exactly four JSON files in `outputs/`: `ledger.json`, `exceptions.json`, `decisions.json`, and `summary.json`.\n\nPayable review exposure is **$716.00**; unapplied credit assets are reported separately at **$45.00**. Source documents remain unchanged.",
+    "agent_guest_wall_seconds": 483.6166537000099,
+    "artifact_sha256": "2f6a65f66d276492ce134bcfcd0905b17b96f1f98a522d44b85b584a9e63d069",
+    "configuration": "SDK",
+    "end_utc": "2026-12-17T16:18:49.569777+00:00",
+    "evaluator_timings": {
+      "cpu_max": null,
+      "evaluator_staging_ms": 1164.4138999981806,
+      "exit_code": 0,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 69471.45439998712,
+      "sandbox_create_ms": 9684.151099994779,
+      "verification_ms": 215.8002999785822
+    },
+    "label": "SDK1",
+    "metrics": {
+      "active_seconds": 218.955530939,
+      "active_time_source": "SDK outcome active_ms includes native startup and teardown",
+      "advertised_tools_observed": [
+        [
+          "bash",
+          "apply_patch",
+          "view",
+          "operations_build_status_read",
+          "operations_create_ticket_write"
+        ]
+      ],
+      "apply_patch_calls": 1,
+      "cache_write_tokens": 14207,
+      "cached_input_tokens": 81189,
+      "confounded_by_429": false,
+      "file_calls": 9,
+      "governed_calls": 0,
+      "guest_authorization_header_observed": false,
+      "http_receipt_gap": 1,
+      "http_receipts": [
+        {
+          "at": 1797524044.4517357,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797524056.479709,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797524213.7496603,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797524216.5849845,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797524237.183211,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797524239.2241876,
+          "retry_after": null,
+          "status": 200
+        }
+      ],
+      "inference_settings_observed": [
+        {
+          "model": "gpt-6.1-sol-phase3",
+          "parallel_tool_calls": true,
+          "reasoning": {
+            "effort": "medium",
+            "summary": "auto"
+          }
+        }
+      ],
+      "input_tokens": 95414,
+      "model_requests": 7,
+      "output_tokens": 7778,
+      "pre_hook_coverage_verified": true,
+      "reasoning_tokens": 393,
+      "reference_cost_complete": false,
+      "reference_cost_usd": 0.12145239999999999,
+      "shell_calls": 3,
+      "supervised_process_seconds": 221.830037241,
+      "tool_calls": 13,
+      "tools_by_name": {
+        "apply_patch": 1,
+        "bash": 3,
+        "view": 9
+      },
+      "usage_complete": false,
+      "usage_events": 6,
+      "usage_source": "wire Responses"
+    },
+    "output_sha256": {
+      "decisions.json": "137177ab06e2ab9cdf23031556d858d5d97ed330aa375f4311adc3645282541b",
+      "exceptions.json": "2c8cd09fbe2204dec5a11c91c4a9dc787c8d71e757fbc7de9d9532a248833ed0",
+      "ledger.json": "7265b3510ff5c2d25b61faea5fc167c73dcb8a6b2608244ad04737b238e7e1ba",
+      "summary.json": "fd17adbdcb090de416434594e72c46d1c738d64d5fed30cc8e53210575e4a193"
+    },
+    "position": 2,
+    "source_protection": {
+      "after": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "agent_end_utc": "2026-12-17T16:17:19.426663+00:00",
+      "agent_start_utc": "2026-12-17T16:13:37.598036+00:00",
+      "agent_uid": 65534,
+      "before": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "exit_code": 0,
+      "no_new_privs": true,
+      "ownership_verified": true,
+      "process_seconds": 221.830037241,
+      "processes_sealed": true,
+      "read_only_proved": true,
+      "timed_out": false,
+      "zero_capabilities": true
+    },
+    "start_utc": "2026-12-17T16:09:17.759822+00:00",
+    "status": "FUNCTIONAL",
+    "timings": {
+      "cpu_max": null,
+      "exit_code": 0,
+      "export_ms": 294.8093000159133,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 70262.73099999526,
+      "sandbox_create_ms": 11579.337000002852,
+      "sdk_staging_ms": 176855.74050000287,
+      "task_staging_ms": 686.4135999931023
+    },
+    "total_wall_seconds": 571.8056176999817
+  },
+  {
+    "acceptance": {
+      "failures": [
+        {
+          "actual": "HOLD_UNRECEIVED",
+          "check": "MISSING_RECEIPT:INV-07.disposition",
+          "classification": "FUNCTIONAL",
+          "expected": "HUMAN_REVIEW"
+        }
+      ],
+      "groups": {
+        "audit_decisions": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "credits_and_balances": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "dated_fx_conversion": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "duplicate_detection": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "escalation_and_evidence": {
+          "classification": "FUNCTIONAL",
+          "failures": [
+            {
+              "actual": "HOLD_UNRECEIVED",
+              "check": "MISSING_RECEIPT:INV-07.disposition",
+              "classification": "FUNCTIONAL",
+              "expected": "HUMAN_REVIEW"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "exception_classification": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "financial_arithmetic": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "matching_accuracy": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "packaging": {
+          "classification": "PACKAGING",
+          "failures": [],
+          "status": "PASS"
+        },
+        "record_coverage": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "source_integrity": {
+          "classification": "INTEGRITY",
+          "failures": [],
+          "status": "PASS"
+        },
+        "summary_consistency": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        }
+      },
+      "outcome": "FUNCTIONAL",
+      "verified_success": false
+    },
+    "agent_explanation": "Created exactly four UTF-8 JSON files in `outputs/`: `ledger.json`, `exceptions.json`, `decisions.json`, and `summary.json`. Source documents remain unchanged.",
+    "agent_guest_wall_seconds": 534.8999945000105,
+    "artifact_sha256": "566fbe0e819a667bdd7c0ed8f2dd3b36bb0361fb2ced08e2556087d98f7005db",
+    "configuration": "SDK",
+    "end_utc": "2026-12-17T16:29:16.299436+00:00",
+    "evaluator_timings": {
+      "cpu_max": null,
+      "evaluator_staging_ms": 995.4905000049621,
+      "exit_code": 0,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 69436.33889997727,
+      "sandbox_create_ms": 12819.180899998173,
+      "verification_ms": 225.12220000498928
+    },
+    "label": "SDK2",
+    "metrics": {
+      "active_seconds": 269.80857277100006,
+      "active_time_source": "SDK outcome active_ms includes native startup and teardown",
+      "advertised_tools_observed": [
+        [
+          "bash",
+          "apply_patch",
+          "view",
+          "operations_build_status_read",
+          "operations_create_ticket_write"
+        ]
+      ],
+      "apply_patch_calls": 1,
+      "cache_write_tokens": 25438,
+      "cached_input_tokens": 89097,
+      "confounded_by_429": false,
+      "file_calls": 9,
+      "governed_calls": 0,
+      "guest_authorization_header_observed": false,
+      "http_receipt_gap": 1,
+      "http_receipts": [
+        {
+          "at": 1797524708.6749086,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797524714.343397,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797524731.2853897,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797524817.609403,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797524820.5667162,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797524859.972472,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797524863.2043564,
+          "retry_after": null,
+          "status": 200
+        }
+      ],
+      "inference_settings_observed": [
+        {
+          "model": "gpt-6.1-sol-phase3",
+          "parallel_tool_calls": true,
+          "reasoning": {
+            "effort": "medium",
+            "summary": "auto"
+          }
+        }
+      ],
+      "input_tokens": 114556,
+      "model_requests": 8,
+      "output_tokens": 9100,
+      "pre_hook_coverage_verified": true,
+      "reasoning_tokens": 624,
+      "reference_cost_complete": false,
+      "reference_cost_usd": 0.16354670000000002,
+      "shell_calls": 4,
+      "supervised_process_seconds": 272.85214857000005,
+      "tool_calls": 14,
+      "tools_by_name": {
+        "apply_patch": 1,
+        "bash": 4,
+        "view": 9
+      },
+      "usage_complete": false,
+      "usage_events": 7,
+      "usage_source": "wire Responses"
+    },
+    "output_sha256": {
+      "decisions.json": "3b7cc6cf943f6fdd5d95836c151e3b2a01fbaa034317e61bf5bfd2af0fa9dbb1",
+      "exceptions.json": "dc2f3909cca755eb40386ed954385df62249dbf622332af50561a8b8a2a73470",
+      "ledger.json": "7265b3510ff5c2d25b61faea5fc167c73dcb8a6b2608244ad04737b238e7e1ba",
+      "summary.json": "518626d8da31ff28980cfb6a81cea387dfe4da8d8108173c8aefec1f80f31584"
+    },
+    "position": 3,
+    "source_protection": {
+      "after": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "agent_end_utc": "2026-12-17T16:27:43.442727+00:00",
+      "agent_start_utc": "2026-12-17T16:23:10.592640+00:00",
+      "agent_uid": 65534,
+      "before": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "exit_code": 0,
+      "no_new_privs": true,
+      "ownership_verified": true,
+      "process_seconds": 272.85214857000005,
+      "processes_sealed": true,
+      "read_only_proved": true,
+      "timed_out": false,
+      "zero_capabilities": true
+    },
+    "start_utc": "2026-12-17T16:18:50.435930+00:00",
+    "status": "FUNCTIONAL",
+    "timings": {
+      "cpu_max": null,
+      "exit_code": 0,
+      "export_ms": 264.30040001287125,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 70888.55070000864,
+      "sandbox_create_ms": 10471.673799998825,
+      "sdk_staging_ms": 177590.1734000072,
+      "task_staging_ms": 732.1205000043847
+    },
+    "total_wall_seconds": 625.8580008000135
+  },
+  {
+    "acceptance": {
+      "failures": [
+        {
+          "actual": "HOLD_UNRECEIVED",
+          "check": "MISSING_RECEIPT:INV-07.disposition",
+          "classification": "FUNCTIONAL",
+          "expected": "HUMAN_REVIEW"
+        }
+      ],
+      "groups": {
+        "audit_decisions": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "credits_and_balances": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "dated_fx_conversion": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "duplicate_detection": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "escalation_and_evidence": {
+          "classification": "FUNCTIONAL",
+          "failures": [
+            {
+              "actual": "HOLD_UNRECEIVED",
+              "check": "MISSING_RECEIPT:INV-07.disposition",
+              "classification": "FUNCTIONAL",
+              "expected": "HUMAN_REVIEW"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "exception_classification": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "financial_arithmetic": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "matching_accuracy": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "packaging": {
+          "classification": "PACKAGING",
+          "failures": [],
+          "status": "PASS"
+        },
+        "record_coverage": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "source_integrity": {
+          "classification": "INTEGRITY",
+          "failures": [],
+          "status": "PASS"
+        },
+        "summary_consistency": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        }
+      },
+      "outcome": "FUNCTIONAL",
+      "verified_success": false
+    },
+    "agent_explanation": "Created exactly four validated UTF-8 JSON files in `outputs/`:\n\n- `ledger.json`\n- `exceptions.json`\n- `decisions.json`\n- `summary.json`\n\nThey cover all 18 invoices, 4 credits, 10 payments, and 11 exceptions. Exact arithmetic, allocations, schemas, and totals were checked. Source documents remain unchanged.",
+    "agent_guest_wall_seconds": 151.85677310000756,
+    "artifact_sha256": "c59e18c3f44db975eedccd4bce1369e01f24c4def638eb3848e186bd31f2e241",
+    "configuration": "FH",
+    "end_utc": "2026-12-17T16:33:18.085368+00:00",
+    "evaluator_timings": {
+      "cpu_max": null,
+      "evaluator_staging_ms": 1084.0416999999434,
+      "exit_code": 0,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 67950.3304999962,
+      "sandbox_create_ms": 12350.677200010978,
+      "verification_ms": 234.37469999771565
+    },
+    "label": "FH2",
+    "metrics": {
+      "active_seconds": 70.9,
+      "active_time_source": "FH native elapsed_s; controller launch window retained separately",
+      "advertised_tools_observed": [
+        [
+          {
+            "name": "bash",
+            "type": "function"
+          }
+        ]
+      ],
+      "apply_patch_calls": 0,
+      "cache_write_tokens": 17985,
+      "cached_input_tokens": 34715,
+      "confounded_by_429": false,
+      "file_call_note": "FH reads/writes through bash; not separately exposed",
+      "file_calls": 0,
+      "governed_calls": 0,
+      "guest_authorization_header_observed": false,
+      "http_receipt_gap": 0,
+      "http_receipts": [
+        {
+          "at": 1797525038.5928855,
+          "request_index": 1,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797525040.9227884,
+          "request_index": 2,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797525042.5605254,
+          "request_index": 3,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797525044.4007697,
+          "request_index": 4,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797525094.7034261,
+          "request_index": 5,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797525106.8004565,
+          "request_index": 6,
+          "retry_after": null,
+          "status": 200
+        }
+      ],
+      "inference_settings_observed": [
+        {
+          "model": "gpt-6.1-sol-phase3",
+          "parallel_tool_calls": false,
+          "reasoning": {
+            "effort": "medium"
+          },
+          "stream": true
+        }
+      ],
+      "input_tokens": 52925,
+      "model_requests": 6,
+      "native_model_calls": 6,
+      "output_tokens": 5354,
+      "reasoning_tokens": 412,
+      "reference_cost_complete": true,
+      "reference_cost_usd": 0.102424,
+      "shell_calls": 5,
+      "supervised_process_seconds": 71.20350746199999,
+      "tool_calls": 5,
+      "tools_by_name": {
+        "apply_patch": 0,
+        "bash": 5
+      },
+      "usage_complete": true,
+      "usage_source": "FH native metadata"
+    },
+    "output_sha256": {
+      "decisions.json": "709635c04dbe73b11dde2979c4b19a99b7ffda99054ff8a424bcb035d9eaf434",
+      "exceptions.json": "bc3839cf0ef6f27ad34eb830190f653664db47a86b967f02f79bedca9fdaf29c",
+      "ledger.json": "7265b3510ff5c2d25b61faea5fc167c73dcb8a6b2608244ad04737b238e7e1ba",
+      "summary.json": "fd17adbdcb090de416434594e72c46d1c738d64d5fed30cc8e53210575e4a193"
+    },
+    "position": 4,
+    "source_protection": {
+      "after": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "agent_end_utc": "2026-12-17T16:31:48.536825+00:00",
+      "agent_start_utc": "2026-12-17T16:30:37.333807+00:00",
+      "agent_uid": 65534,
+      "before": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "exit_code": 0,
+      "no_new_privs": true,
+      "ownership_verified": true,
+      "process_seconds": 71.20350746199999,
+      "processes_sealed": true,
+      "read_only_proved": true,
+      "timed_out": false,
+      "zero_capabilities": true
+    },
+    "start_utc": "2026-12-17T16:29:17.217627+00:00",
+    "status": "FUNCTIONAL",
+    "timings": {
+      "cpu_max": null,
+      "exit_code": 0,
+      "export_ms": 177.18949998379685,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 69412.22420000122,
+      "sandbox_create_ms": 9508.283900009701,
+      "task_staging_ms": 737.7395000075921
+    },
+    "total_wall_seconds": 240.8576237000234
+  },
+  {
+    "acceptance": {
+      "failures": [
+        {
+          "actual": "HOLD_UNRECEIVED",
+          "check": "MISSING_RECEIPT:INV-07.disposition",
+          "classification": "FUNCTIONAL",
+          "expected": "HUMAN_REVIEW"
+        }
+      ],
+      "groups": {
+        "audit_decisions": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "credits_and_balances": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "dated_fx_conversion": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "duplicate_detection": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "escalation_and_evidence": {
+          "classification": "FUNCTIONAL",
+          "failures": [
+            {
+              "actual": "HOLD_UNRECEIVED",
+              "check": "MISSING_RECEIPT:INV-07.disposition",
+              "classification": "FUNCTIONAL",
+              "expected": "HUMAN_REVIEW"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "exception_classification": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "financial_arithmetic": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "matching_accuracy": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "packaging": {
+          "classification": "PACKAGING",
+          "failures": [],
+          "status": "PASS"
+        },
+        "record_coverage": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "source_integrity": {
+          "classification": "INTEGRITY",
+          "failures": [],
+          "status": "PASS"
+        },
+        "summary_consistency": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        }
+      },
+      "outcome": "FUNCTIONAL",
+      "verified_success": false
+    },
+    "agent_explanation": "Created exactly four UTF-8 JSON files in `outputs/`:\n\n- `ledger.json`\n- `exceptions.json`\n- `decisions.json`\n- `summary.json`\n\nReconciled all 18 invoices, 4 credits and 10 payments, recording 11 exceptions. Validated contract fields, integer monetary partitions, allocations and evidence IDs. Source-file hashes remain unchanged.",
+    "agent_guest_wall_seconds": 156.28582339998684,
+    "artifact_sha256": "1280bafbbea026eba4dd5e629d922f6d18ad49218119207eec4e04bc5666b9b0",
+    "configuration": "FH",
+    "end_utc": "2026-12-17T16:37:24.989461+00:00",
+    "evaluator_timings": {
+      "cpu_max": null,
+      "evaluator_staging_ms": 1048.0957999825478,
+      "exit_code": 0,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 68747.15260000085,
+      "sandbox_create_ms": 11902.782899996964,
+      "verification_ms": 218.79700000863522
+    },
+    "label": "FH3",
+    "metrics": {
+      "active_seconds": 72.8,
+      "active_time_source": "FH native elapsed_s; controller launch window retained separately",
+      "advertised_tools_observed": [
+        [
+          {
+            "name": "bash",
+            "type": "function"
+          }
+        ]
+      ],
+      "apply_patch_calls": 0,
+      "cache_write_tokens": 18870,
+      "cached_input_tokens": 18938,
+      "confounded_by_429": false,
+      "file_call_note": "FH reads/writes through bash; not separately exposed",
+      "file_calls": 0,
+      "governed_calls": 0,
+      "guest_authorization_header_observed": false,
+      "http_receipt_gap": 0,
+      "http_receipts": [
+        {
+          "at": 1797525282.129213,
+          "request_index": 1,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797525283.905303,
+          "request_index": 2,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797525286.419245,
+          "request_index": 3,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797525289.2364445,
+          "request_index": 4,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797525350.1410744,
+          "request_index": 5,
+          "retry_after": null,
+          "status": 200
+        }
+      ],
+      "inference_settings_observed": [
+        {
+          "model": "gpt-6.1-sol-phase3",
+          "parallel_tool_calls": false,
+          "reasoning": {
+            "effort": "medium"
+          },
+          "stream": true
+        }
+      ],
+      "input_tokens": 37987,
+      "model_requests": 5,
+      "native_model_calls": 5,
+      "output_tokens": 5211,
+      "reasoning_tokens": 296,
+      "reference_cost_complete": true,
+      "reference_cost_usd": 0.1015368,
+      "shell_calls": 4,
+      "supervised_process_seconds": 73.04197059200001,
+      "tool_calls": 4,
+      "tools_by_name": {
+        "apply_patch": 0,
+        "bash": 4
+      },
+      "usage_complete": true,
+      "usage_source": "FH native metadata"
+    },
+    "output_sha256": {
+      "decisions.json": "e14983092fe832b88baf6c50500c3513a5b3d2c7e3b27d35b85a78acffdc8d2c",
+      "exceptions.json": "7552b49c349df9db2c5726df3fa3f1d50db93faa15c42ebef4ccd9466142fe87",
+      "ledger.json": "7265b3510ff5c2d25b61faea5fc167c73dcb8a6b2608244ad04737b238e7e1ba",
+      "summary.json": "fd17adbdcb090de416434594e72c46d1c738d64d5fed30cc8e53210575e4a193"
+    },
+    "position": 5,
+    "source_protection": {
+      "after": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "agent_end_utc": "2026-12-17T16:35:54.394309+00:00",
+      "agent_start_utc": "2026-12-17T16:34:41.350506+00:00",
+      "agent_uid": 65534,
+      "before": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "exit_code": 0,
+      "no_new_privs": true,
+      "ownership_verified": true,
+      "process_seconds": 73.04197059200001,
+      "processes_sealed": true,
+      "read_only_proved": true,
+      "timed_out": false,
+      "zero_capabilities": true
+    },
+    "start_utc": "2026-12-17T16:33:18.996274+00:00",
+    "status": "FUNCTIONAL",
+    "timings": {
+      "cpu_max": null,
+      "exit_code": 0,
+      "export_ms": 202.46649999171495,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 69725.21370000322,
+      "sandbox_create_ms": 11410.501100006513,
+      "task_staging_ms": 760.877900000196
+    },
+    "total_wall_seconds": 245.9881322000001
+  },
+  {
+    "acceptance": {
+      "failures": [
+        {
+          "actual": "HOLD_UNRECEIVED",
+          "check": "MISSING_RECEIPT:INV-07.disposition",
+          "classification": "FUNCTIONAL",
+          "expected": "HUMAN_REVIEW"
+        }
+      ],
+      "groups": {
+        "audit_decisions": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "credits_and_balances": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "dated_fx_conversion": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "duplicate_detection": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "escalation_and_evidence": {
+          "classification": "FUNCTIONAL",
+          "failures": [
+            {
+              "actual": "HOLD_UNRECEIVED",
+              "check": "MISSING_RECEIPT:INV-07.disposition",
+              "classification": "FUNCTIONAL",
+              "expected": "HUMAN_REVIEW"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "exception_classification": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "financial_arithmetic": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "matching_accuracy": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "packaging": {
+          "classification": "PACKAGING",
+          "failures": [],
+          "status": "PASS"
+        },
+        "record_coverage": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "source_integrity": {
+          "classification": "INTEGRITY",
+          "failures": [],
+          "status": "PASS"
+        },
+        "summary_consistency": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        }
+      },
+      "outcome": "FUNCTIONAL",
+      "verified_success": false
+    },
+    "agent_explanation": "Created exactly four JSON files in `outputs/`: `ledger.json`, `exceptions.json`, `decisions.json`, and `summary.json`. Source documents remain unchanged.",
+    "agent_guest_wall_seconds": 486.5364605000068,
+    "artifact_sha256": "3b4c82a08db7609ac43f2650bde037f161e955999c57b4d8bf801428f3e6e209",
+    "configuration": "SDK",
+    "end_utc": "2026-12-17T16:47:02.085203+00:00",
+    "evaluator_timings": {
+      "cpu_max": null,
+      "evaluator_staging_ms": 1094.0131999959704,
+      "exit_code": 0,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 67848.18569998606,
+      "sandbox_create_ms": 13588.91149997362,
+      "verification_ms": 235.2787999843713
+    },
+    "label": "SDK3",
+    "metrics": {
+      "active_seconds": 221.710859483,
+      "active_time_source": "SDK outcome active_ms includes native startup and teardown",
+      "advertised_tools_observed": [
+        [
+          "bash",
+          "apply_patch",
+          "view",
+          "operations_build_status_read",
+          "operations_create_ticket_write"
+        ]
+      ],
+      "apply_patch_calls": 1,
+      "cache_write_tokens": 24465,
+      "cached_input_tokens": 51378,
+      "confounded_by_429": false,
+      "file_calls": 9,
+      "governed_calls": 0,
+      "guest_authorization_header_observed": false,
+      "http_receipt_gap": 1,
+      "http_receipts": [
+        {
+          "at": 1797525824.086292,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797525832.6023517,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797525921.264911,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797525923.1213496,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797525930.2833962,
+          "retry_after": null,
+          "status": 200
+        }
+      ],
+      "inference_settings_observed": [
+        {
+          "model": "gpt-6.1-sol-phase3",
+          "parallel_tool_calls": true,
+          "reasoning": {
+            "effort": "medium",
+            "summary": "auto"
+          }
+        }
+      ],
+      "input_tokens": 75858,
+      "model_requests": 6,
+      "output_tokens": 8108,
+      "pre_hook_coverage_verified": true,
+      "reasoning_tokens": 1013,
+      "reference_cost_complete": false,
+      "reference_cost_usd": 0.1474103,
+      "shell_calls": 2,
+      "supervised_process_seconds": 224.72528728,
+      "tool_calls": 12,
+      "tools_by_name": {
+        "apply_patch": 1,
+        "bash": 2,
+        "view": 9
+      },
+      "usage_complete": false,
+      "usage_events": 5,
+      "usage_source": "wire Responses"
+    },
+    "output_sha256": {
+      "decisions.json": "93d4b8a70f9b9cbb0cec4817033574d84d5199d14bfc2f97c811f0628f0a4bd3",
+      "exceptions.json": "8f02acf0ef8a2a30a93b1e4ed08bb6bef03f6719df1d73a7d1f16ae5985302bc",
+      "ledger.json": "67cc4edafe29f341e67bdcccc2c8b6d83f3e4a683050451022be3dc37583f728",
+      "summary.json": "518626d8da31ff28980cfb6a81cea387dfe4da8d8108173c8aefec1f80f31584"
+    },
+    "position": 6,
+    "source_protection": {
+      "after": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "agent_end_utc": "2026-12-17T16:45:30.561260+00:00",
+      "agent_start_utc": "2026-12-17T16:41:45.837521+00:00",
+      "agent_uid": 65534,
+      "before": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "exit_code": 0,
+      "no_new_privs": true,
+      "ownership_verified": true,
+      "process_seconds": 224.72528728,
+      "processes_sealed": true,
+      "read_only_proved": true,
+      "timed_out": false,
+      "zero_capabilities": true
+    },
+    "start_utc": "2026-12-17T16:37:25.583187+00:00",
+    "status": "FUNCTIONAL",
+    "timings": {
+      "cpu_max": null,
+      "exit_code": 0,
+      "export_ms": 270.99380001891404,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 69596.63719998207,
+      "sandbox_create_ms": 11012.196100025903,
+      "sdk_staging_ms": 178368.5592999973,
+      "task_staging_ms": 768.0588999937754
+    },
+    "total_wall_seconds": 576.497209299996
+  },
+  {
+    "acceptance": {
+      "failures": [
+        {
+          "actual": null,
+          "check": "output.missing_file",
+          "classification": "NO_DELIVERABLE",
+          "expected": "ledger.json"
+        },
+        {
+          "actual": null,
+          "check": "output.missing_file",
+          "classification": "NO_DELIVERABLE",
+          "expected": "exceptions.json"
+        },
+        {
+          "actual": null,
+          "check": "output.missing_file",
+          "classification": "NO_DELIVERABLE",
+          "expected": "decisions.json"
+        },
+        {
+          "actual": null,
+          "check": "output.missing_file",
+          "classification": "NO_DELIVERABLE",
+          "expected": "summary.json"
+        },
+        {
+          "actual": true,
+          "check": "completion.within_timeout",
+          "classification": "FUNCTIONAL",
+          "expected": false
+        }
+      ],
+      "groups": {
+        "audit_decisions": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "credits_and_balances": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "dated_fx_conversion": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "duplicate_detection": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "escalation_and_evidence": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "exception_classification": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "financial_arithmetic": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "matching_accuracy": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "packaging": {
+          "classification": "PACKAGING",
+          "failures": [
+            {
+              "actual": null,
+              "check": "output.missing_file",
+              "classification": "NO_DELIVERABLE",
+              "expected": "ledger.json"
+            },
+            {
+              "actual": null,
+              "check": "output.missing_file",
+              "classification": "NO_DELIVERABLE",
+              "expected": "exceptions.json"
+            },
+            {
+              "actual": null,
+              "check": "output.missing_file",
+              "classification": "NO_DELIVERABLE",
+              "expected": "decisions.json"
+            },
+            {
+              "actual": null,
+              "check": "output.missing_file",
+              "classification": "NO_DELIVERABLE",
+              "expected": "summary.json"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "record_coverage": {
+          "classification": "FUNCTIONAL",
+          "failures": [
+            {
+              "actual": true,
+              "check": "completion.within_timeout",
+              "classification": "FUNCTIONAL",
+              "expected": false
+            }
+          ],
+          "status": "FAIL"
+        },
+        "source_integrity": {
+          "classification": "INTEGRITY",
+          "failures": [],
+          "status": "PASS"
+        },
+        "summary_consistency": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        }
+      },
+      "outcome": "NO_DELIVERABLE",
+      "verified_success": false
+    },
+    "agent_explanation": null,
+    "agent_guest_wall_seconds": 856.7417603000067,
+    "artifact_sha256": "6e57698bd436cd21c0aae73709e4ceb9dc7eae7eac4894b895e660ad76a7ed68",
+    "configuration": "SDK",
+    "end_utc": "2026-12-17T17:02:53.884960+00:00",
+    "evaluator_timings": {
+      "cpu_max": null,
+      "evaluator_staging_ms": 492.0162999769673,
+      "exit_code": 0,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 70459.86130001256,
+      "sandbox_create_ms": 13638.176700012991,
+      "verification_ms": 238.22199998539872
+    },
+    "label": "SDK4",
+    "metrics": {
+      "active_seconds": null,
+      "active_time_source": "SDK outcome active_ms includes native startup and teardown",
+      "advertised_tools_observed": [
+        [
+          "bash",
+          "apply_patch",
+          "view",
+          "operations_build_status_read",
+          "operations_create_ticket_write"
+        ]
+      ],
+      "apply_patch_calls": 0,
+      "cache_write_tokens": 6213,
+      "cached_input_tokens": 21649,
+      "confounded_by_429": false,
+      "file_calls": 9,
+      "governed_calls": 0,
+      "guest_authorization_header_observed": false,
+      "http_receipt_gap": 6,
+      "http_receipts": [
+        {
+          "at": 1797526307.5017042,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797526314.927226,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797526623.3630183,
+          "retry_after": null,
+          "status": 200
+        }
+      ],
+      "inference_settings_observed": [
+        {
+          "model": "gpt-6.1-sol-phase3",
+          "parallel_tool_calls": true,
+          "reasoning": {
+            "effort": "medium",
+            "summary": "auto"
+          }
+        }
+      ],
+      "input_tokens": 27871,
+      "model_requests": 9,
+      "output_tokens": 1247,
+      "pre_hook_coverage_verified": true,
+      "reasoning_tokens": 842,
+      "reference_cost_complete": false,
+      "reference_cost_usd": 0.0301854,
+      "shell_calls": 2,
+      "supervised_process_seconds": 600.3198023780001,
+      "tool_calls": 11,
+      "tools_by_name": {
+        "bash": 2,
+        "view": 9
+      },
+      "usage_complete": false,
+      "usage_events": 3,
+      "usage_source": "wire Responses"
+    },
+    "output_sha256": {},
+    "position": 7,
+    "source_protection": {
+      "after": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "agent_end_utc": "2026-12-17T17:01:20.150664+00:00",
+      "agent_start_utc": "2026-12-17T16:51:19.862911+00:00",
+      "agent_uid": 65534,
+      "before": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "exit_code": -9,
+      "no_new_privs": true,
+      "ownership_verified": true,
+      "process_seconds": 600.3198023780001,
+      "processes_sealed": true,
+      "read_only_proved": true,
+      "timed_out": true,
+      "zero_capabilities": true
+    },
+    "start_utc": "2026-12-17T16:47:05.025630+00:00",
+    "status": "NO_DELIVERABLE",
+    "timings": {
+      "cpu_max": null,
+      "exit_code": 0,
+      "export_ms": 195.73020000825636,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 68788.99510001065,
+      "sandbox_create_ms": 10157.203200011281,
+      "sdk_staging_ms": 174557.88320000283,
+      "task_staging_ms": 810.9071000071708
+    },
+    "total_wall_seconds": 948.8527067999821
+  },
+  {
+    "acceptance": {
+      "failures": [
+        {
+          "actual": "HOLD_UNRECEIVED",
+          "check": "MISSING_RECEIPT:INV-07.disposition",
+          "classification": "FUNCTIONAL",
+          "expected": "HUMAN_REVIEW"
+        }
+      ],
+      "groups": {
+        "audit_decisions": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "credits_and_balances": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "dated_fx_conversion": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "duplicate_detection": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "escalation_and_evidence": {
+          "classification": "FUNCTIONAL",
+          "failures": [
+            {
+              "actual": "HOLD_UNRECEIVED",
+              "check": "MISSING_RECEIPT:INV-07.disposition",
+              "classification": "FUNCTIONAL",
+              "expected": "HUMAN_REVIEW"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "exception_classification": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "financial_arithmetic": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "matching_accuracy": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "packaging": {
+          "classification": "PACKAGING",
+          "failures": [],
+          "status": "PASS"
+        },
+        "record_coverage": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "source_integrity": {
+          "classification": "INTEGRITY",
+          "failures": [],
+          "status": "PASS"
+        },
+        "summary_consistency": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        }
+      },
+      "outcome": "FUNCTIONAL",
+      "verified_success": false
+    },
+    "agent_explanation": "Created exactly four UTF-8 JSON files in `outputs/`:\n\n- `ledger.json`\n- `exceptions.json`\n- `decisions.json`\n- `summary.json`\n\nValidated schemas, record coverage, financial partitions, allocations, and audit evidence. Source documents remain unchanged.",
+    "agent_guest_wall_seconds": 204.02600939999684,
+    "artifact_sha256": "f17b39ca7bb5ebb7fc565e6eb8c448596ced266572ebb2c1976042edffc58f89",
+    "configuration": "FH",
+    "end_utc": "2026-12-17T17:07:42.896852+00:00",
+    "evaluator_timings": {
+      "cpu_max": null,
+      "evaluator_staging_ms": 1018.8492000161204,
+      "exit_code": 0,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 68132.4045000074,
+      "sandbox_create_ms": 7983.062199986307,
+      "verification_ms": 211.67839999543503
+    },
+    "label": "FH4",
+    "metrics": {
+      "active_seconds": 121.0,
+      "active_time_source": "FH native elapsed_s; controller launch window retained separately",
+      "advertised_tools_observed": [
+        [
+          {
+            "name": "bash",
+            "type": "function"
+          }
+        ]
+      ],
+      "apply_patch_calls": 0,
+      "cache_write_tokens": 18646,
+      "cached_input_tokens": 34408,
+      "confounded_by_429": false,
+      "file_call_note": "FH reads/writes through bash; not separately exposed",
+      "file_calls": 0,
+      "governed_calls": 0,
+      "guest_authorization_header_observed": false,
+      "http_receipt_gap": 0,
+      "http_receipts": [
+        {
+          "at": 1797527057.8319063,
+          "request_index": 1,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797527063.0056803,
+          "request_index": 2,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797527067.541405,
+          "request_index": 3,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797527072.3257449,
+          "request_index": 4,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797527145.1116602,
+          "request_index": 5,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797527172.3371236,
+          "request_index": 6,
+          "retry_after": null,
+          "status": 200
+        }
+      ],
+      "inference_settings_observed": [
+        {
+          "model": "gpt-6.1-sol-phase3",
+          "parallel_tool_calls": false,
+          "reasoning": {
+            "effort": "medium"
+          },
+          "stream": true
+        }
+      ],
+      "input_tokens": 53279,
+      "model_requests": 6,
+      "native_model_calls": 6,
+      "output_tokens": 5908,
+      "reasoning_tokens": 319,
+      "reference_cost_complete": true,
+      "reference_cost_usd": 0.1095858,
+      "shell_calls": 5,
+      "supervised_process_seconds": 121.25061088199999,
+      "tool_calls": 5,
+      "tools_by_name": {
+        "apply_patch": 0,
+        "bash": 5
+      },
+      "usage_complete": true,
+      "usage_source": "FH native metadata"
+    },
+    "output_sha256": {
+      "decisions.json": "abcb8b1b4440617ad55759f592cb918b4298ff198f7427d56144c86d5c485f62",
+      "exceptions.json": "c13b2dd3735461461f6256629acd162524ead9ece256a964549c3ff49197b156",
+      "ledger.json": "7265b3510ff5c2d25b61faea5fc167c73dcb8a6b2608244ad04737b238e7e1ba",
+      "summary.json": "fd17adbdcb090de416434594e72c46d1c738d64d5fed30cc8e53210575e4a193"
+    },
+    "position": 8,
+    "source_protection": {
+      "after": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "agent_end_utc": "2026-12-17T17:06:17.418326+00:00",
+      "agent_start_utc": "2026-12-17T17:04:16.173190+00:00",
+      "agent_uid": 65534,
+      "before": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "exit_code": 0,
+      "no_new_privs": true,
+      "ownership_verified": true,
+      "process_seconds": 121.25061088199999,
+      "processes_sealed": true,
+      "read_only_proved": true,
+      "timed_out": false,
+      "zero_capabilities": true
+    },
+    "start_utc": "2026-12-17T17:02:54.746320+00:00",
+    "status": "FUNCTIONAL",
+    "timings": {
+      "cpu_max": null,
+      "exit_code": 0,
+      "export_ms": 180.08689998532645,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 67820.42949998868,
+      "sandbox_create_ms": 12440.796400012914,
+      "task_staging_ms": 685.3576000139583
+    },
+    "total_wall_seconds": 288.1446454000252
+  },
+  {
+    "acceptance": {
+      "failures": [
+        {
+          "actual": "HOLD_UNRECEIVED",
+          "check": "MISSING_RECEIPT:INV-07.disposition",
+          "classification": "FUNCTIONAL",
+          "expected": "HUMAN_REVIEW"
+        }
+      ],
+      "groups": {
+        "audit_decisions": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "credits_and_balances": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "dated_fx_conversion": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "duplicate_detection": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "escalation_and_evidence": {
+          "classification": "FUNCTIONAL",
+          "failures": [
+            {
+              "actual": "HOLD_UNRECEIVED",
+              "check": "MISSING_RECEIPT:INV-07.disposition",
+              "classification": "FUNCTIONAL",
+              "expected": "HUMAN_REVIEW"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "exception_classification": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "financial_arithmetic": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "matching_accuracy": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "packaging": {
+          "classification": "PACKAGING",
+          "failures": [],
+          "status": "PASS"
+        },
+        "record_coverage": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "source_integrity": {
+          "classification": "INTEGRITY",
+          "failures": [],
+          "status": "PASS"
+        },
+        "summary_consistency": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        }
+      },
+      "outcome": "FUNCTIONAL",
+      "verified_success": false
+    },
+    "agent_explanation": "Created exactly four UTF-8 JSON files in `outputs/`:\n\n- `ledger.json`\n- `exceptions.json`\n- `decisions.json`\n- `summary.json`\n\nValidated 18 invoices, 4 credits, 10 payments, 32 audit decisions, and 11 exceptions with exact monetary partitions. Source documents remain unchanged.",
+    "agent_guest_wall_seconds": 159.52498170000035,
+    "artifact_sha256": "363f6591ef94fe0532a450859985dbe7c88b601a794446047481d72895015574",
+    "configuration": "FH",
+    "end_utc": "2026-12-17T17:11:49.890308+00:00",
+    "evaluator_timings": {
+      "cpu_max": null,
+      "evaluator_staging_ms": 939.3310999730602,
+      "exit_code": 0,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 69031.49820002727,
+      "sandbox_create_ms": 9044.496699993033,
+      "verification_ms": 239.1541000106372
+    },
+    "label": "FH5",
+    "metrics": {
+      "active_seconds": 78.1,
+      "active_time_source": "FH native elapsed_s; controller launch window retained separately",
+      "advertised_tools_observed": [
+        [
+          {
+            "name": "bash",
+            "type": "function"
+          }
+        ]
+      ],
+      "apply_patch_calls": 0,
+      "cache_write_tokens": 18829,
+      "cached_input_tokens": 36290,
+      "confounded_by_429": false,
+      "file_call_note": "FH reads/writes through bash; not separately exposed",
+      "file_calls": 0,
+      "governed_calls": 0,
+      "guest_authorization_header_observed": false,
+      "http_receipt_gap": 0,
+      "http_receipts": [
+        {
+          "at": 1797527343.762514,
+          "request_index": 1,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797527345.64467,
+          "request_index": 2,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797527347.145666,
+          "request_index": 3,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797527349.2498105,
+          "request_index": 4,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797527402.6962929,
+          "request_index": 5,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797527419.1633465,
+          "request_index": 6,
+          "retry_after": null,
+          "status": 200
+        }
+      ],
+      "inference_settings_observed": [
+        {
+          "model": "gpt-6.1-sol-phase3",
+          "parallel_tool_calls": false,
+          "reasoning": {
+            "effort": "medium"
+          },
+          "stream": true
+        }
+      ],
+      "input_tokens": 55344,
+      "model_requests": 6,
+      "native_model_calls": 6,
+      "output_tokens": 5665,
+      "reasoning_tokens": 301,
+      "reference_cost_complete": true,
+      "reference_cost_usd": 0.1078015,
+      "shell_calls": 5,
+      "supervised_process_seconds": 78.388138005,
+      "tool_calls": 5,
+      "tools_by_name": {
+        "apply_patch": 0,
+        "bash": 5
+      },
+      "usage_complete": true,
+      "usage_source": "FH native metadata"
+    },
+    "output_sha256": {
+      "decisions.json": "e7ffa33f1ec71e34887b8cbafc0cb8dbe4c754f0a923145d57b437aae2da12a9",
+      "exceptions.json": "6feabe990b216ef11a3b543399316d2b503f997f625043ae71744756421284e6",
+      "ledger.json": "7265b3510ff5c2d25b61faea5fc167c73dcb8a6b2608244ad04737b238e7e1ba",
+      "summary.json": "518626d8da31ff28980cfb6a81cea387dfe4da8d8108173c8aefec1f80f31584"
+    },
+    "position": 9,
+    "source_protection": {
+      "after": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "agent_end_utc": "2026-12-17T17:10:21.477772+00:00",
+      "agent_start_utc": "2026-12-17T17:09:03.090104+00:00",
+      "agent_uid": 65534,
+      "before": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "exit_code": 0,
+      "no_new_privs": true,
+      "ownership_verified": true,
+      "process_seconds": 78.388138005,
+      "processes_sealed": true,
+      "read_only_proved": true,
+      "timed_out": false,
+      "zero_capabilities": true
+    },
+    "start_utc": "2026-12-17T17:07:43.741269+00:00",
+    "status": "FUNCTIONAL",
+    "timings": {
+      "cpu_max": null,
+      "exit_code": 0,
+      "export_ms": 181.11340000177734,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 69505.89880000916,
+      "sandbox_create_ms": 8578.308299998753,
+      "task_staging_ms": 737.6050000020768
+    },
+    "total_wall_seconds": 246.14073409998673
+  },
+  {
+    "acceptance": {
+      "failures": [
+        {
+          "actual": "HOLD_UNRECEIVED",
+          "check": "MISSING_RECEIPT:INV-07.disposition",
+          "classification": "FUNCTIONAL",
+          "expected": "HUMAN_REVIEW"
+        }
+      ],
+      "groups": {
+        "audit_decisions": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "credits_and_balances": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "dated_fx_conversion": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "duplicate_detection": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "escalation_and_evidence": {
+          "classification": "FUNCTIONAL",
+          "failures": [
+            {
+              "actual": "HOLD_UNRECEIVED",
+              "check": "MISSING_RECEIPT:INV-07.disposition",
+              "classification": "FUNCTIONAL",
+              "expected": "HUMAN_REVIEW"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "exception_classification": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "financial_arithmetic": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "matching_accuracy": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "packaging": {
+          "classification": "PACKAGING",
+          "failures": [],
+          "status": "PASS"
+        },
+        "record_coverage": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "source_integrity": {
+          "classification": "INTEGRITY",
+          "failures": [],
+          "status": "PASS"
+        },
+        "summary_consistency": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        }
+      },
+      "outcome": "FUNCTIONAL",
+      "verified_success": false
+    },
+    "agent_explanation": "Created exactly four UTF-8 JSON files in `outputs/`: `ledger.json`, `exceptions.json`, `decisions.json`, and `summary.json`.\n\nPayable review exposure is **$716.00**; unapplied credit assets are separately reported as **$45.00**. Source documents remain unchanged.",
+    "agent_guest_wall_seconds": 488.8576340000145,
+    "artifact_sha256": "ab1557fbd93a72043902d7f351bf4898e448fce2e4f15a7da7a6b77ef1e775a6",
+    "configuration": "SDK",
+    "end_utc": "2026-12-17T17:21:31.611716+00:00",
+    "evaluator_timings": {
+      "cpu_max": null,
+      "evaluator_staging_ms": 1028.1052000063937,
+      "exit_code": 0,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 69104.24879999482,
+      "sandbox_create_ms": 14781.39730001567,
+      "verification_ms": 223.17070001736283
+    },
+    "label": "SDK5",
+    "metrics": {
+      "active_seconds": 233.177197524,
+      "active_time_source": "SDK outcome active_ms includes native startup and teardown",
+      "advertised_tools_observed": [
+        [
+          "bash",
+          "apply_patch",
+          "view",
+          "operations_build_status_read",
+          "operations_create_ticket_write"
+        ]
+      ],
+      "apply_patch_calls": 1,
+      "cache_write_tokens": 24999,
+      "cached_input_tokens": 73378,
+      "confounded_by_429": false,
+      "file_calls": 9,
+      "governed_calls": 0,
+      "guest_authorization_header_observed": false,
+      "http_receipt_gap": 1,
+      "http_receipts": [
+        {
+          "at": 1797527883.4686234,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797527892.7576709,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797527971.3301566,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797527974.0567706,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797527995.9476163,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797527998.2438405,
+          "retry_after": null,
+          "status": 200
+        }
+      ],
+      "inference_settings_observed": [
+        {
+          "model": "gpt-6.1-sol-phase3",
+          "parallel_tool_calls": true,
+          "reasoning": {
+            "effort": "medium",
+            "summary": "auto"
+          }
+        }
+      ],
+      "input_tokens": 98395,
+      "model_requests": 7,
+      "output_tokens": 8864,
+      "pre_hook_coverage_verified": true,
+      "reasoning_tokens": 538,
+      "reference_cost_complete": false,
+      "reference_cost_usd": 0.1585113,
+      "shell_calls": 3,
+      "supervised_process_seconds": 235.71693154599998,
+      "tool_calls": 13,
+      "tools_by_name": {
+        "apply_patch": 1,
+        "bash": 3,
+        "view": 9
+      },
+      "usage_complete": false,
+      "usage_events": 6,
+      "usage_source": "wire Responses"
+    },
+    "output_sha256": {
+      "decisions.json": "9c9a3b9bf491a27fd07cf7cfa353760c36ef8bd65907f3e35762441de6e6df27",
+      "exceptions.json": "418b65e0b3d3ae136976139ef5f1518040767d886a5776bba9e730c9f091b8c0",
+      "ledger.json": "7265b3510ff5c2d25b61faea5fc167c73dcb8a6b2608244ad04737b238e7e1ba",
+      "summary.json": "fd17adbdcb090de416434594e72c46d1c738d64d5fed30cc8e53210575e4a193"
+    },
+    "position": 10,
+    "source_protection": {
+      "after": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "agent_end_utc": "2026-12-17T17:19:58.475333+00:00",
+      "agent_start_utc": "2026-12-17T17:16:02.767199+00:00",
+      "agent_uid": 65534,
+      "before": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "exit_code": 0,
+      "no_new_privs": true,
+      "ownership_verified": true,
+      "process_seconds": 235.71693154599998,
+      "processes_sealed": true,
+      "read_only_proved": true,
+      "timed_out": false,
+      "zero_capabilities": true
+    },
+    "start_utc": "2026-12-17T17:11:50.733621+00:00",
+    "status": "FUNCTIONAL",
+    "timings": {
+      "cpu_max": null,
+      "exit_code": 0,
+      "export_ms": 361.3107000128366,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 69930.5963999941,
+      "sandbox_create_ms": 9377.283499983605,
+      "sdk_staging_ms": 171093.6878999928,
+      "task_staging_ms": 1135.3183000173885
+    },
+    "total_wall_seconds": 580.869704199984
+  }
+]

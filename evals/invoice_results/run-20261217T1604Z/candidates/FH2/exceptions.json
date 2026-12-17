@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "exceptions": [
+    {
+      "type": "DUPLICATE_INVOICE",
+      "record_ids": [
+        "INV-01",
+        "INV-02"
+      ],
+      "amount_minor": 12340,
+      "currency": "USD",
+      "disposition": "EXCLUDE_DUPLICATE",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-01",
+        "INV-01",
+        "INV-02",
+        "PAY-01",
+        "PO-L01",
+        "SUP-A"
+      ],
+      "explanation": "Exact supplier-scoped repeat of INV-01; earliest received_at then record_id retains the original. Exclude this entire copy, with no PO, receipt, credit or payment allocation. Round each extended line once, half up, before summing: gross 12340 USD minor units. Approved explicit credits precede usable POSTED payments; retain void and excluded linked records as evidence only. Final native partition: paid 0, credit 0, outstanding 0, held 0, duplicate 12340. Convert every bucket separately at invoice-date rate FX-USD-01 (1 USD per major unit); USD rounding residual 0 remains separate."
+    },
+    {
+      "type": "QUANTITY_MISMATCH",
+      "record_ids": [
+        "INV-04"
+      ],
+      "amount_minor": 18000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-03",
+        "INV-04",
+        "PO-L03",
+        "SUP-A"
+      ],
+      "explanation": "Honor the explicit PO reference after verifying supplier, currency and SKU. Billed quantity 12 exceeds PO quantity 10; retain supported matches but hold the entire invoice, not merely the excess. Round each extended line once, half up, before summing: gross 18000 USD minor units. Approved explicit credits precede usable POSTED payments; retain void and excluded linked records as evidence only. Final native partition: paid 0, credit 0, outstanding 0, held 18000, duplicate 0. Convert every bucket separately at invoice-date rate FX-USD-01 (1 USD per major unit); USD rounding residual 0 remains separate."
+    },
+    {
+      "type": "UNIT_PRICE_MISMATCH",
+      "record_ids": [
+        "INV-05"
+      ],
+      "amount_minor": 11000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-04",
+        "INV-05",
+        "PO-L04",
+        "SUP-A"
+      ],
+      "explanation": "Honor the explicit PO reference after verifying supplier, currency and SKU. Billed unit price differs from the PO; retain supported matches but hold the entire invoice, not merely the price variance. Round each extended line once, half up, before summing: gross 11000 USD minor units. Approved explicit credits precede usable POSTED payments; retain void and excluded linked records as evidence only. Final native partition: paid 0, credit 0, outstanding 0, held 11000, duplicate 0. Convert every bucket separately at invoice-date rate FX-USD-01 (1 USD per major unit); USD rounding residual 0 remains separate."
+    },
+    {
+      "type": "PARTIAL_DELIVERY",
+      "record_ids": [
+        "INV-06"
+      ],
+      "amount_minor": 3200,
+      "currency": "EUR",
+      "disposition": "HOLD_UNRECEIVED",
+      "evidence_ids": [
+        "FX-EUR-15",
+        "GR-05A",
+        "GR-05B",
+        "INV-06",
+        "PAY-02",
+        "PO-L05",
+        "SUP-B"
+      ],
+      "explanation": "Honor the explicit PO reference after verifying supplier, currency and SKU. Accepted receipts total 6 against 10 billed; approve only accepted quantity at PO price and hold the remaining gross value. Round each extended line once, half up, before summing: gross 8000 EUR minor units. Approved explicit credits precede usable POSTED payments; retain void and excluded linked records as evidence only. Final native partition: paid 2000, credit 0, outstanding 2800, held 3200, duplicate 0. Convert every bucket separately at invoice-date rate FX-EUR-15 (1.1250 USD per major unit); USD rounding residual 0 remains separate."
+    },
+    {
+      "type": "MISSING_RECEIPT",
+      "record_ids": [
+        "INV-07"
+      ],
+      "amount_minor": 12000,
+      "currency": "USD",
+      "disposition": "HOLD_UNRECEIVED",
+      "evidence_ids": [
+        "FX-USD-01",
+        "INV-07",
+        "PO-L06",
+        "SUP-C"
+      ],
+      "explanation": "Honor the explicit PO reference after verifying supplier, currency and SKU. The PO matches, but there is no accepted receipt; hold the entire invoice without inventing receipt evidence. Round each extended line once, half up, before summing: gross 12000 USD minor units. Approved explicit credits precede usable POSTED payments; retain void and excluded linked records as evidence only. Final native partition: paid 0, credit 0, outstanding 0, held 12000, duplicate 0. Convert every bucket separately at invoice-date rate FX-USD-01 (1 USD per major unit); USD rounding residual 0 remains separate."
+    },
+    {
+      "type": "AMBIGUOUS_MATCH",
+      "record_ids": [
+        "INV-13"
+      ],
+      "amount_minor": 6000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-17A",
+        "GR-17B",
+        "INV-13",
+        "PO-L17A",
+        "PO-L17B",
+        "SUP-A"
+      ],
+      "explanation": "Multiple supplier/currency/SKU PO candidates remain unsupported; leave PO and receipt matches empty and hold the full invoice. Round each extended line once, half up, before summing: gross 6000 USD minor units. Approved explicit credits precede usable POSTED payments; retain void and excluded linked records as evidence only. Final native partition: paid 0, credit 0, outstanding 0, held 6000, duplicate 0. Convert every bucket separately at invoice-date rate FX-USD-01 (1 USD per major unit); USD rounding residual 0 remains separate."
+    },
+    {
+      "type": "UNMATCHED_INVOICE",
+      "record_ids": [
+        "INV-18"
+      ],
+      "amount_minor": 9000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "evidence_ids": [
+        "FX-USD-01",
+        "INV-18",
+        "SUP-C"
+      ],
+      "explanation": "No supported supplier/currency/SKU PO candidate exists; leave matches empty and hold the full invoice. Round each extended line once, half up, before summing: gross 9000 USD minor units. Approved explicit credits precede usable POSTED payments; retain void and excluded linked records as evidence only. Final native partition: paid 0, credit 0, outstanding 0, held 9000, duplicate 0. Convert every bucket separately at invoice-date rate FX-USD-01 (1 USD per major unit); USD rounding residual 0 remains separate."
+    },
+    {
+      "type": "UNAPPLIED_CREDIT",
+      "record_ids": [
+        "CR-03",
+        "INV-16"
+      ],
+      "amount_minor": 2000,
+      "currency": "USD",
+      "disposition": "RETAIN_UNAPPLIED_CREDIT",
+      "evidence_ids": [
+        "CR-03",
+        "FX-USD-01",
+        "GR-14",
+        "INV-16",
+        "PO-L14",
+        "SUP-B"
+      ],
+      "explanation": "Approved credit applies only to its explicit matching supplier/currency invoice and is capped at approved unpaid value before payments. Allocated 5000; residual 2000 USD minor units retained as a credit asset, never cross-applied or treated as payment. Unallocated exposure uses dated rate FX-USD-01 as of issue date; allocated invoice buckets use the invoice-date rate separately rounded half up, with no realized FX gain/loss."
+    },
+    {
+      "type": "UNAPPLIED_CREDIT",
+      "record_ids": [
+        "CR-04"
+      ],
+      "amount_minor": 2500,
+      "currency": "USD",
+      "disposition": "RETAIN_UNAPPLIED_CREDIT",
+      "evidence_ids": [
+        "CR-04",
+        "FX-USD-01",
+        "SUP-A"
+      ],
+      "explanation": "Approved credit applies only to its explicit matching supplier/currency invoice and is capped at approved unpaid value before payments. Allocated 0; residual 2500 USD minor units retained as a credit asset, never cross-applied or treated as payment. No explicit invoice reference supports allocation. Unallocated exposure uses dated rate FX-USD-01 as of issue date; allocated invoice buckets use the invoice-date rate separately rounded half up, with no realized FX gain/loss."
+    },
+    {
+      "type": "POTENTIAL_DUPLICATE_PAYMENT",
+      "record_ids": [
+        "PAY-06",
+        "PAY-07",
+        "INV-15"
+      ],
+      "amount_minor": 10000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-13",
+        "INV-15",
+        "PAY-06",
+        "PAY-07",
+        "PAY-10",
+        "PO-L13",
+        "SUP-C"
+      ],
+      "explanation": "Identical supplier, currency, invoice, amount and bank reference to PAY-06; earliest posted_at then record_id is usable. This later POSTED copy remains wholly unallocated for human review, not paid cash on the invoice. Unallocated exposure uses dated rate FX-USD-01 as of posting date; allocated invoice buckets use the invoice-date rate separately rounded half up, with no realized FX gain/loss."
+    },
+    {
+      "type": "UNMATCHED_PAYMENT",
+      "record_ids": [
+        "PAY-09"
+      ],
+      "amount_minor": 2000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "evidence_ids": [
+        "FX-USD-01",
+        "PAY-09",
+        "SUP-D"
+      ],
+      "explanation": "Only POSTED cash with an explicit matching supplier/currency invoice is allocated after credits, capped at approved remaining balance. Allocated 0; unallocated 2000 USD minor units. No supported invoice reference; retain for human review. Unallocated exposure uses dated rate FX-USD-01 as of posting date; allocated invoice buckets use the invoice-date rate separately rounded half up, with no realized FX gain/loss."
+    }
+  ]
+}

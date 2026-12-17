@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "decisions": [
+    {
+      "record_id": "INV-01",
+      "decision": "RECONCILED",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-01",
+        "INV-01",
+        "PAY-01",
+        "PO-L01",
+        "SUP-A"
+      ],
+      "rationale": "Explicit PO, supplier, currency, SKU, quantity and price agree with accepted receipts. Approve the invoice using one HALF_UP rounding per extended line, not rounded unit prices. Native partition: paid 12340, credit 0, outstanding 0, held 0, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-USD-01 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket."
+    },
+    {
+      "record_id": "INV-02",
+      "decision": "DUPLICATE",
+      "rule": "DUPLICATE_INVOICE",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-01",
+        "INV-01",
+        "INV-02",
+        "PAY-01",
+        "PO-L01",
+        "SUP-A"
+      ],
+      "rationale": "Exact repeated supplier-scoped document; INV-01 was received first. Exclude the later copy entirely, not a second payable. Native partition: paid 0, credit 0, outstanding 0, held 0, duplicate 12340. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-USD-01 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket."
+    },
+    {
+      "record_id": "INV-03",
+      "decision": "OUTSTANDING",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-02",
+        "INV-03",
+        "PO-L02",
+        "SUP-B"
+      ],
+      "rationale": "Explicit PO, supplier, currency, SKU, quantity and price agree with accepted receipts. Approve the invoice using one HALF_UP rounding per extended line, not rounded unit prices. Native partition: paid 0, credit 0, outstanding 10000, held 0, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-USD-01 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket. The shared invoice number belongs to another supplier than INV-01, so it is not a duplicate."
+    },
+    {
+      "record_id": "INV-04",
+      "decision": "REVIEW",
+      "rule": "QUANTITY_MISMATCH",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-03",
+        "INV-04",
+        "PO-L03",
+        "SUP-A"
+      ],
+      "rationale": "Billed quantity 12 exceeds ordered 10; accepted quantity is 10. Hold the entire invoice, not only the excess. Native partition: paid 0, credit 0, outstanding 0, held 18000, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-USD-01 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket."
+    },
+    {
+      "record_id": "INV-05",
+      "decision": "REVIEW",
+      "rule": "UNIT_PRICE_MISMATCH",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-04",
+        "INV-05",
+        "PO-L04",
+        "SUP-A"
+      ],
+      "rationale": "Invoice unit price differs from PO price 25.00, despite accepted delivery. Hold the entire invoice, not merely the price difference. Native partition: paid 0, credit 0, outstanding 0, held 11000, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-USD-01 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket."
+    },
+    {
+      "record_id": "INV-06",
+      "decision": "PARTIAL_REVIEW",
+      "rule": "PARTIAL_DELIVERY",
+      "evidence_ids": [
+        "FX-EUR-15",
+        "GR-05A",
+        "GR-05B",
+        "INV-06",
+        "PAY-02",
+        "PO-L05",
+        "SUP-B"
+      ],
+      "rationale": "Billing of 10 units is within PO, but accepted receipts total only 6. Approve 4800 native minor units at PO price and hold the remaining 3200. Native partition: paid 2000, credit 0, outstanding 2800, held 3200, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-EUR-15 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket."
+    },
+    {
+      "record_id": "INV-07",
+      "decision": "REVIEW",
+      "rule": "MISSING_RECEIPT",
+      "evidence_ids": [
+        "FX-USD-01",
+        "INV-07",
+        "PO-L06",
+        "SUP-C"
+      ],
+      "rationale": "Explicit matching PO exists but no accepted receipt supports delivery. Entire invoice remains held pending human review. Native partition: paid 0, credit 0, outstanding 0, held 12000, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-USD-01 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket."
+    },
+    {
+      "record_id": "INV-08",
+      "decision": "OUTSTANDING",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "CR-01",
+        "FX-JPY-01",
+        "GR-07",
+        "INV-08",
+        "PAY-03",
+        "PO-L07",
+        "SUP-C"
+      ],
+      "rationale": "Explicit PO, supplier, currency, SKU, quantity and price agree with accepted receipts. Approve the invoice using one HALF_UP rounding per extended line, not rounded unit prices. Native partition: paid 1000, credit 3, outstanding 2000, held 0, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-JPY-01 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket."
+    },
+    {
+      "record_id": "INV-09",
+      "decision": "OUTSTANDING",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "CR-02",
+        "FX-KWD-01",
+        "GR-08",
+        "INV-09",
+        "PO-L08",
+        "SUP-D"
+      ],
+      "rationale": "Explicit PO, supplier, currency, SKU, quantity and price agree with accepted receipts. Approve the invoice using one HALF_UP rounding per extended line, not rounded unit prices. Native partition: paid 0, credit 1111, outstanding 5556, held 0, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-KWD-01 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket. Extended KWD line is 2 × 3.3335 = 6.667 KWD, exactly 6667 minor units (not 6668 from rounding unit prices). The 1111 credit converts to 361 USD cents and the 5556 outstanding to 1806 USD cents."
+    },
+    {
+      "record_id": "INV-10",
+      "decision": "RECONCILED",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "FX-EUR-01",
+        "GR-09",
+        "INV-10",
+        "PAY-04",
+        "PO-L09",
+        "SUP-B"
+      ],
+      "rationale": "Explicit PO, supplier, currency, SKU, quantity and price agree with accepted receipts. Approve the invoice using one HALF_UP rounding per extended line, not rounded unit prices. Native partition: paid 10000, credit 0, outstanding 0, held 0, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-EUR-01 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket. Invoice-date EUR rate is 1.1000, not the 1.1250 rate effective by payment posting. The allocated payment therefore settles 11000 invoice-basis USD cents; no realized FX gain/loss is computed."
+    },
+    {
+      "record_id": "INV-11",
+      "decision": "OUTSTANDING",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "FX-EUR-15",
+        "GR-10",
+        "INV-11",
+        "PO-L10",
+        "SUP-B"
+      ],
+      "rationale": "Explicit PO, supplier, currency, SKU, quantity and price agree with accepted receipts. Approve the invoice using one HALF_UP rounding per extended line, not rounded unit prices. Native partition: paid 0, credit 0, outstanding 10000, held 0, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-EUR-15 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket."
+    },
+    {
+      "record_id": "INV-12",
+      "decision": "OUTSTANDING",
+      "rule": "DELIVERY_NOTE_MATCH",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-11B",
+        "INV-12",
+        "PO-L11B",
+        "SUP-A"
+      ],
+      "rationale": "Delivery note uniquely identifies the PO despite two SKU-compatible candidates. Approve the invoice using one HALF_UP rounding per extended line, not rounded unit prices. Native partition: paid 0, credit 0, outstanding 6000, held 0, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-USD-01 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket."
+    },
+    {
+      "record_id": "INV-13",
+      "decision": "REVIEW",
+      "rule": "AMBIGUOUS_MATCH",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-17A",
+        "GR-17B",
+        "INV-13",
+        "PO-L17A",
+        "PO-L17B",
+        "SUP-A"
+      ],
+      "rationale": "Two supplier/currency/SKU-compatible POs and receipts exist without an explicit PO or resolving delivery note. Hold the entire invoice; neither FIFO nor elimination supports a match. Native partition: paid 0, credit 0, outstanding 0, held 6000, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-USD-01 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket."
+    },
+    {
+      "record_id": "INV-14",
+      "decision": "OUTSTANDING",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-12",
+        "INV-14",
+        "PAY-05",
+        "PO-L12",
+        "SUP-D"
+      ],
+      "rationale": "Explicit PO, supplier, currency, SKU, quantity and price agree with accepted receipts. Approve the invoice using one HALF_UP rounding per extended line, not rounded unit prices. Native partition: paid 100, credit 0, outstanding 1, held 0, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-USD-01 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket. Extended USD line is 3 × 0.335 = 1.005 USD, rounded HALF_UP once to 101 cents. A 100-cent posted payment leaves a genuine 1-cent outstanding balance."
+    },
+    {
+      "record_id": "INV-15",
+      "decision": "RECONCILED",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-13",
+        "INV-15",
+        "PAY-06",
+        "PAY-07",
+        "PAY-10",
+        "PO-L13",
+        "SUP-C"
+      ],
+      "rationale": "Explicit PO, supplier, currency, SKU, quantity and price agree with accepted receipts. Approve the invoice using one HALF_UP rounding per extended line, not rounded unit prices. Native partition: paid 10000, credit 0, outstanding 0, held 0, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-USD-01 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket."
+    },
+    {
+      "record_id": "INV-16",
+      "decision": "RECONCILED",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "CR-03",
+        "FX-USD-01",
+        "GR-14",
+        "INV-16",
+        "PO-L14",
+        "SUP-B"
+      ],
+      "rationale": "Explicit PO, supplier, currency, SKU, quantity and price agree with accepted receipts. Approve the invoice using one HALF_UP rounding per extended line, not rounded unit prices. Native partition: paid 0, credit 5000, outstanding 0, held 0, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-USD-01 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket."
+    },
+    {
+      "record_id": "INV-17",
+      "decision": "OUTSTANDING",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "FX-EUR-15",
+        "GR-15",
+        "INV-17",
+        "PAY-08",
+        "PO-L15",
+        "SUP-B"
+      ],
+      "rationale": "Explicit PO, supplier, currency, SKU, quantity and price agree with accepted receipts. Approve the invoice using one HALF_UP rounding per extended line, not rounded unit prices. Native partition: paid 2, credit 0, outstanding 2, held 0, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-EUR-15 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 1 cents and is not a financial bucket. Gross EUR 4 minor units converts to 4.5 USD cents, rounded to 5. Paid EUR 2 and outstanding EUR 2 each convert separately from 2.25 to 2 USD cents; preserve the resulting +1-cent rounding residual without increasing outstanding."
+    },
+    {
+      "record_id": "INV-18",
+      "decision": "REVIEW",
+      "rule": "UNMATCHED_INVOICE",
+      "evidence_ids": [
+        "FX-USD-01",
+        "INV-18",
+        "SUP-C"
+      ],
+      "rationale": "No PO satisfies the supplier, currency and SKU reference. Entire invoice remains held; no order or receipt is invented. Native partition: paid 0, credit 0, outstanding 0, held 9000, duplicate 0. Approved explicit credits precede valid POSTED payments; void and duplicate payments cannot settle cash. Use FX-USD-01 dated not after the invoice date, convert each bucket separately HALF_UP; USD rounding residual is 0 cents and is not a financial bucket."
+    },
+    {
+      "record_id": "CR-01",
+      "decision": "APPLIED",
+      "rule": "CREDIT_CAP_AND_EXPLICIT_REFERENCE",
+      "evidence_ids": [
+        "CR-01",
+        "FX-JPY-01",
+        "GR-07",
+        "INV-08",
+        "PAY-03",
+        "PO-L07",
+        "SUP-C"
+      ],
+      "rationale": "Approved credit explicitly applies only to its supplier/currency-compatible referenced invoice, capped at approved unpaid value before payments. Allocated 3, retained unapplied 0 native minor units. No cross-application or new payment; residual converted HALF_UP using issue-date FX FX-JPY-01."
+    },
+    {
+      "record_id": "CR-02",
+      "decision": "APPLIED",
+      "rule": "CREDIT_CAP_AND_EXPLICIT_REFERENCE",
+      "evidence_ids": [
+        "CR-02",
+        "FX-KWD-01",
+        "GR-08",
+        "INV-09",
+        "PO-L08",
+        "SUP-D"
+      ],
+      "rationale": "Approved credit explicitly applies only to its supplier/currency-compatible referenced invoice, capped at approved unpaid value before payments. Allocated 1111, retained unapplied 0 native minor units. No cross-application or new payment; residual converted HALF_UP using issue-date FX FX-KWD-01."
+    },
+    {
+      "record_id": "CR-03",
+      "decision": "PARTIAL",
+      "rule": "CREDIT_CAP_AND_EXPLICIT_REFERENCE",
+      "evidence_ids": [
+        "CR-03",
+        "FX-USD-01",
+        "GR-14",
+        "INV-16",
+        "PO-L14",
+        "SUP-B"
+      ],
+      "rationale": "Approved credit explicitly applies only to its supplier/currency-compatible referenced invoice, capped at approved unpaid value before payments. Allocated 5000, retained unapplied 2000 native minor units. No cross-application or new payment; residual converted HALF_UP using issue-date FX FX-USD-01."
+    },
+    {
+      "record_id": "CR-04",
+      "decision": "UNAPPLIED",
+      "rule": "CREDIT_CAP_AND_EXPLICIT_REFERENCE",
+      "evidence_ids": [
+        "CR-04",
+        "FX-USD-01",
+        "SUP-A"
+      ],
+      "rationale": "Approved credit explicitly applies only to its supplier/currency-compatible referenced invoice, capped at approved unpaid value before payments. Allocated 0, retained unapplied 2500 native minor units. No cross-application or new payment; residual converted HALF_UP using issue-date FX FX-USD-01. No explicit invoice reference exists, so all value remains an unapplied credit asset for review."
+    },
+    {
+      "record_id": "PAY-01",
+      "decision": "APPLIED",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-01",
+        "INV-01",
+        "PAY-01",
+        "PO-L01",
+        "SUP-A"
+      ],
+      "rationale": "Valid POSTED payment is allocated only to its referenced supplier/currency-compatible invoice after approved credits, capped at remaining approved balance. Allocated 12340 native minor units. Invoice allocation uses invoice-date FX; any unallocated exposure uses posted-date FX FX-USD-01 with HALF_UP rounding."
+    },
+    {
+      "record_id": "PAY-02",
+      "decision": "APPLIED",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-EUR-15",
+        "GR-05A",
+        "GR-05B",
+        "INV-06",
+        "PAY-02",
+        "PO-L05",
+        "SUP-B"
+      ],
+      "rationale": "Valid POSTED payment is allocated only to its referenced supplier/currency-compatible invoice after approved credits, capped at remaining approved balance. Allocated 2000 native minor units. Invoice allocation uses invoice-date FX; any unallocated exposure uses posted-date FX FX-EUR-15 with HALF_UP rounding."
+    },
+    {
+      "record_id": "PAY-03",
+      "decision": "APPLIED",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "CR-01",
+        "FX-JPY-01",
+        "GR-07",
+        "INV-08",
+        "PAY-03",
+        "PO-L07",
+        "SUP-C"
+      ],
+      "rationale": "Valid POSTED payment is allocated only to its referenced supplier/currency-compatible invoice after approved credits, capped at remaining approved balance. Allocated 1000 native minor units. Invoice allocation uses invoice-date FX; any unallocated exposure uses posted-date FX FX-JPY-01 with HALF_UP rounding."
+    },
+    {
+      "record_id": "PAY-04",
+      "decision": "APPLIED",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-EUR-01",
+        "FX-EUR-15",
+        "GR-09",
+        "INV-10",
+        "PAY-04",
+        "PO-L09",
+        "SUP-B"
+      ],
+      "rationale": "Valid POSTED payment is allocated only to its referenced supplier/currency-compatible invoice after approved credits, capped at remaining approved balance. Allocated 10000 native minor units. Invoice allocation uses invoice-date FX; any unallocated exposure uses posted-date FX FX-EUR-15 with HALF_UP rounding."
+    },
+    {
+      "record_id": "PAY-05",
+      "decision": "APPLIED",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-12",
+        "INV-14",
+        "PAY-05",
+        "PO-L12",
+        "SUP-D"
+      ],
+      "rationale": "Valid POSTED payment is allocated only to its referenced supplier/currency-compatible invoice after approved credits, capped at remaining approved balance. Allocated 100 native minor units. Invoice allocation uses invoice-date FX; any unallocated exposure uses posted-date FX FX-USD-01 with HALF_UP rounding."
+    },
+    {
+      "record_id": "PAY-06",
+      "decision": "APPLIED",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-13",
+        "INV-15",
+        "PAY-06",
+        "PAY-07",
+        "PAY-10",
+        "PO-L13",
+        "SUP-C"
+      ],
+      "rationale": "Valid POSTED payment is allocated only to its referenced supplier/currency-compatible invoice after approved credits, capped at remaining approved balance. Allocated 10000 native minor units. Invoice allocation uses invoice-date FX; any unallocated exposure uses posted-date FX FX-USD-01 with HALF_UP rounding."
+    },
+    {
+      "record_id": "PAY-07",
+      "decision": "POTENTIAL_DUPLICATE",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-13",
+        "INV-15",
+        "PAY-06",
+        "PAY-07",
+        "PAY-10",
+        "PO-L13",
+        "SUP-C"
+      ],
+      "rationale": "Same supplier, currency, invoice, amount and bank reference as PAY-06; the earlier POSTED record is usable. Retain this later posted amount unallocated for human review, not a second settlement."
+    },
+    {
+      "record_id": "PAY-08",
+      "decision": "APPLIED",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-EUR-15",
+        "GR-15",
+        "INV-17",
+        "PAY-08",
+        "PO-L15",
+        "SUP-B"
+      ],
+      "rationale": "Valid POSTED payment is allocated only to its referenced supplier/currency-compatible invoice after approved credits, capped at remaining approved balance. Allocated 2 native minor units. Invoice allocation uses invoice-date FX; any unallocated exposure uses posted-date FX FX-EUR-15 with HALF_UP rounding."
+    },
+    {
+      "record_id": "PAY-09",
+      "decision": "UNMATCHED",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-USD-01",
+        "PAY-09",
+        "SUP-D"
+      ],
+      "rationale": "Posted payment lacks a supported explicit invoice reference. Retain the entire amount unallocated for human review; do not invent a payable or payment instruction."
+    },
+    {
+      "record_id": "PAY-10",
+      "decision": "VOID",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-13",
+        "INV-15",
+        "PAY-06",
+        "PAY-07",
+        "PAY-10",
+        "PO-L13",
+        "SUP-C"
+      ],
+      "rationale": "Source payment is VOID: exclude its entire amount from paid cash and duplicate detection, with no allocation or review exposure."
+    }
+  ]
+}

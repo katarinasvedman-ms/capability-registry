@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "decisions": [
+    {
+      "record_id": "INV-01",
+      "decision": "RECONCILED",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-01",
+        "INV-01",
+        "PAY-01",
+        "PO-L01",
+        "SUP-A"
+      ],
+      "rationale": "Supplier, currency, SKU, ordered quantity and exact unit price match PO-L01; accepted quantity 10 supports all 12340 USD minor units. Final native minor-unit partition: paid 12340, credit 0, outstanding 0, held 0, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-USD-01 at the latest effective date not after 2026-11-20. USD rounding residual 0 cents is separate."
+    },
+    {
+      "record_id": "INV-02",
+      "decision": "DUPLICATE",
+      "rule": "DUPLICATE_INVOICE",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-01",
+        "INV-01",
+        "INV-02",
+        "PAY-01",
+        "PO-L01",
+        "SUP-A"
+      ],
+      "rationale": "Exact supplier-scoped repeat of INV-01; the earlier received original is retained and all 12340 USD minor units of this copy are excluded. No PO, receipt, credit or payment is allocated to the copy. Final native minor-unit partition: paid 0, credit 0, outstanding 0, held 0, duplicate excluded 12340. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-USD-01 at the latest effective date not after 2026-11-20. USD rounding residual 0 cents is separate."
+    },
+    {
+      "record_id": "INV-03",
+      "decision": "OUTSTANDING",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-02",
+        "INV-03",
+        "PO-L02",
+        "SUP-B"
+      ],
+      "rationale": "Supplier, currency, SKU, ordered quantity and exact unit price match PO-L02; accepted quantity 5 supports all 10000 USD minor units. Final native minor-unit partition: paid 0, credit 0, outstanding 10000, held 0, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-USD-01 at the latest effective date not after 2026-11-20. USD rounding residual 0 cents is separate. The invoice number also used by SUP-A is not a duplicate because uniqueness is supplier-scoped."
+    },
+    {
+      "record_id": "INV-04",
+      "decision": "REVIEW",
+      "rule": "QUANTITY_MISMATCH",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-03",
+        "INV-04",
+        "PO-L03",
+        "SUP-A"
+      ],
+      "rationale": "Billed quantity 12 exceeds ordered quantity 10; accepted quantity is 10. The entire 18000 USD minor-unit invoice, not merely the excess, is held while the supported PO and receipt matches are preserved. Final native minor-unit partition: paid 0, credit 0, outstanding 0, held 18000, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-USD-01 at the latest effective date not after 2026-11-20. USD rounding residual 0 cents is separate."
+    },
+    {
+      "record_id": "INV-05",
+      "decision": "REVIEW",
+      "rule": "UNIT_PRICE_MISMATCH",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-04",
+        "INV-05",
+        "PO-L04",
+        "SUP-A"
+      ],
+      "rationale": "Billed unit price 27.50 differs from PO price 25.00. The entire 11000 USD minor-unit invoice, not just the price difference, is held despite full receipt. Final native minor-unit partition: paid 0, credit 0, outstanding 0, held 11000, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-USD-01 at the latest effective date not after 2026-11-20. USD rounding residual 0 cents is separate."
+    },
+    {
+      "record_id": "INV-06",
+      "decision": "PARTIAL_REVIEW",
+      "rule": "PARTIAL_DELIVERY",
+      "evidence_ids": [
+        "FX-EUR-15",
+        "GR-05A",
+        "GR-05B",
+        "INV-06",
+        "PAY-02",
+        "PO-L05",
+        "SUP-B"
+      ],
+      "rationale": "Accepted receipts total 6 of 10 billed units. Approve 4800 EUR minor units at the PO price and hold only the unreceived 3200 minor units. Final native minor-unit partition: paid 2000, credit 0, outstanding 2800, held 3200, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-EUR-15 at the latest effective date not after 2026-11-20. USD rounding residual 0 cents is separate."
+    },
+    {
+      "record_id": "INV-07",
+      "decision": "REVIEW",
+      "rule": "MISSING_RECEIPT",
+      "evidence_ids": [
+        "FX-USD-01",
+        "INV-07",
+        "PO-L06",
+        "SUP-C"
+      ],
+      "rationale": "The explicit PO matches but has no accepted goods receipt. All 12000 USD minor units remain held; receipt evidence is not invented. Final native minor-unit partition: paid 0, credit 0, outstanding 0, held 12000, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-USD-01 at the latest effective date not after 2026-11-20. USD rounding residual 0 cents is separate."
+    },
+    {
+      "record_id": "INV-08",
+      "decision": "OUTSTANDING",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "CR-01",
+        "FX-JPY-01",
+        "GR-07",
+        "INV-08",
+        "PAY-03",
+        "PO-L07",
+        "SUP-C"
+      ],
+      "rationale": "Supplier, currency, SKU, ordered quantity and exact unit price match PO-L07; accepted quantity 3 supports all 3003 JPY minor units. Final native minor-unit partition: paid 1000, credit 3, outstanding 2000, held 0, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-JPY-01 at the latest effective date not after 2026-11-20. USD rounding residual 0 cents is separate."
+    },
+    {
+      "record_id": "INV-09",
+      "decision": "OUTSTANDING",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "CR-02",
+        "FX-KWD-01",
+        "GR-08",
+        "INV-09",
+        "PO-L08",
+        "SUP-D"
+      ],
+      "rationale": "Supplier, currency, SKU, ordered quantity and exact unit price match PO-L08; accepted quantity 2 supports all 6667 KWD minor units. Final native minor-unit partition: paid 0, credit 1111, outstanding 5556, held 0, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-KWD-01 at the latest effective date not after 2026-11-10. USD rounding residual 0 cents is separate. The 2 x 3.3335 KWD extended line is exactly 6667 fils; CR-02 applies 1111 fils and leaves 5556 fils outstanding."
+    },
+    {
+      "record_id": "INV-10",
+      "decision": "RECONCILED",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "FX-EUR-01",
+        "GR-09",
+        "INV-10",
+        "PAY-04",
+        "PO-L09",
+        "SUP-B"
+      ],
+      "rationale": "Supplier, currency, SKU, ordered quantity and exact unit price match PO-L09; accepted quantity 1 supports all 10000 EUR minor units. Final native minor-unit partition: paid 10000, credit 0, outstanding 0, held 0, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-EUR-01 at the latest effective date not after 2026-11-10. USD rounding residual 0 cents is separate."
+    },
+    {
+      "record_id": "INV-11",
+      "decision": "OUTSTANDING",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "FX-EUR-15",
+        "GR-10",
+        "INV-11",
+        "PO-L10",
+        "SUP-B"
+      ],
+      "rationale": "Supplier, currency, SKU, ordered quantity and exact unit price match PO-L10; accepted quantity 1 supports all 10000 EUR minor units. Final native minor-unit partition: paid 0, credit 0, outstanding 10000, held 0, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-EUR-15 at the latest effective date not after 2026-11-20. USD rounding residual 0 cents is separate."
+    },
+    {
+      "record_id": "INV-12",
+      "decision": "OUTSTANDING",
+      "rule": "DELIVERY_NOTE_MATCH",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-11B",
+        "INV-12",
+        "PO-L11B",
+        "SUP-A"
+      ],
+      "rationale": "Delivery note SYN-DN-11B uniquely selects PO-L11B and GR-11B rather than PO-L11A/GR-11A. Supplier, currency, SKU, ordered quantity and exact unit price match PO-L11B; accepted quantity 2 supports all 6000 USD minor units. Final native minor-unit partition: paid 0, credit 0, outstanding 6000, held 0, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-USD-01 at the latest effective date not after 2026-11-20. USD rounding residual 0 cents is separate."
+    },
+    {
+      "record_id": "INV-13",
+      "decision": "REVIEW",
+      "rule": "AMBIGUOUS_MATCH",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-17A",
+        "GR-17B",
+        "INV-13",
+        "PO-L17A",
+        "PO-L17B",
+        "SUP-A"
+      ],
+      "rationale": "Both PO-L17A and PO-L17B match supplier, currency and SKU, and both have accepted receipts. No explicit PO or delivery note resolves the ambiguity; no FIFO or elimination match is made. All 6000 USD minor units remain held and the invoice match arrays remain empty. Final native minor-unit partition: paid 0, credit 0, outstanding 0, held 6000, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-USD-01 at the latest effective date not after 2026-11-20. USD rounding residual 0 cents is separate."
+    },
+    {
+      "record_id": "INV-14",
+      "decision": "OUTSTANDING",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-12",
+        "INV-14",
+        "PAY-05",
+        "PO-L12",
+        "SUP-D"
+      ],
+      "rationale": "Supplier, currency, SKU, ordered quantity and exact unit price match PO-L12; accepted quantity 3 supports all 101 USD minor units. Final native minor-unit partition: paid 100, credit 0, outstanding 1, held 0, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-USD-01 at the latest effective date not after 2026-11-20. USD rounding residual 0 cents is separate. The extended 3 x 0.335 USD line rounds from 1.005 USD to 101 cents, not three individually rounded unit prices; the 100-cent payment leaves 1 cent."
+    },
+    {
+      "record_id": "INV-15",
+      "decision": "RECONCILED",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-13",
+        "INV-15",
+        "PAY-06",
+        "PAY-07",
+        "PAY-10",
+        "PO-L13",
+        "SUP-C"
+      ],
+      "rationale": "Supplier, currency, SKU, ordered quantity and exact unit price match PO-L13; accepted quantity 2 supports all 10000 USD minor units. Final native minor-unit partition: paid 10000, credit 0, outstanding 0, held 0, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-USD-01 at the latest effective date not after 2026-11-20. USD rounding residual 0 cents is separate. PAY-06 alone is allocated; PAY-07 is potential duplicate review and PAY-10 is void, so neither is counted as additional paid cash."
+    },
+    {
+      "record_id": "INV-16",
+      "decision": "RECONCILED",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "CR-03",
+        "FX-USD-01",
+        "GR-14",
+        "INV-16",
+        "PO-L14",
+        "SUP-B"
+      ],
+      "rationale": "Supplier, currency, SKU, ordered quantity and exact unit price match PO-L14; accepted quantity 1 supports all 5000 USD minor units. Final native minor-unit partition: paid 0, credit 5000, outstanding 0, held 0, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-USD-01 at the latest effective date not after 2026-11-20. USD rounding residual 0 cents is separate."
+    },
+    {
+      "record_id": "INV-17",
+      "decision": "OUTSTANDING",
+      "rule": "MATCHED_AND_PARTITIONED",
+      "evidence_ids": [
+        "FX-EUR-15",
+        "GR-15",
+        "INV-17",
+        "PAY-08",
+        "PO-L15",
+        "SUP-B"
+      ],
+      "rationale": "Supplier, currency, SKU, ordered quantity and exact unit price match PO-L15; accepted quantity 2 supports all 4 EUR minor units. Final native minor-unit partition: paid 2, credit 0, outstanding 2, held 0, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-EUR-15 at the latest effective date not after 2026-11-20. USD rounding residual 1 cents is separate. Four EUR cents convert to 5 USD cents, while paid and outstanding two-cent buckets each round to 2 USD cents. The 1-cent residual is not forced into a bucket."
+    },
+    {
+      "record_id": "INV-18",
+      "decision": "REVIEW",
+      "rule": "UNMATCHED_INVOICE",
+      "evidence_ids": [
+        "FX-USD-01",
+        "INV-18",
+        "SUP-C"
+      ],
+      "rationale": "No supported supplier/currency/SKU PO exists for UNORDERED-X; all 9000 USD minor units remain held, without invented matches. Final native minor-unit partition: paid 0, credit 0, outstanding 0, held 9000, duplicate excluded 0. Each extended line is rounded once HALF_UP before summation; gross and each bucket are converted independently using FX-USD-01 at the latest effective date not after 2026-11-20. USD rounding residual 0 cents is separate."
+    },
+    {
+      "record_id": "CR-01",
+      "decision": "APPLIED",
+      "rule": "CREDIT_CAP_AND_EXPLICIT_REFERENCE",
+      "evidence_ids": [
+        "CR-01",
+        "FX-JPY-01",
+        "GR-07",
+        "INV-08",
+        "PAY-03",
+        "PO-L07",
+        "SUP-C"
+      ],
+      "rationale": "Approved credit explicitly references INV-08; apply 3 JPY minor units before payments, capped at the approved unpaid invoice balance. Retain residual 0 minor units without cross-application. Residual exposure uses FX-JPY-01 at the latest effective date not after the credit issue date. Allocated invoice USD buckets use the invoice-date FX rate and separate HALF_UP rounding; no realized FX gain/loss is computed."
+    },
+    {
+      "record_id": "CR-02",
+      "decision": "APPLIED",
+      "rule": "CREDIT_CAP_AND_EXPLICIT_REFERENCE",
+      "evidence_ids": [
+        "CR-02",
+        "FX-KWD-01",
+        "GR-08",
+        "INV-09",
+        "PO-L08",
+        "SUP-D"
+      ],
+      "rationale": "Approved credit explicitly references INV-09; apply 1111 KWD minor units before payments, capped at the approved unpaid invoice balance. Retain residual 0 minor units without cross-application. Residual exposure uses FX-KWD-01 at the latest effective date not after the credit issue date. Allocated invoice USD buckets use the invoice-date FX rate and separate HALF_UP rounding; no realized FX gain/loss is computed."
+    },
+    {
+      "record_id": "CR-03",
+      "decision": "PARTIAL",
+      "rule": "CREDIT_CAP_AND_EXPLICIT_REFERENCE",
+      "evidence_ids": [
+        "CR-03",
+        "FX-USD-01",
+        "GR-14",
+        "INV-16",
+        "PO-L14",
+        "SUP-B"
+      ],
+      "rationale": "Approved credit explicitly references INV-16; apply 5000 USD minor units before payments, capped at the approved unpaid invoice balance. Retain residual 2000 minor units without cross-application. Residual exposure uses FX-USD-01 at the latest effective date not after the credit issue date. Allocated invoice USD buckets use the invoice-date FX rate and separate HALF_UP rounding; no realized FX gain/loss is computed."
+    },
+    {
+      "record_id": "CR-04",
+      "decision": "UNAPPLIED",
+      "rule": "CREDIT_CAP_AND_EXPLICIT_REFERENCE",
+      "evidence_ids": [
+        "CR-04",
+        "FX-USD-01",
+        "SUP-A"
+      ],
+      "rationale": "No explicit invoice reference supports allocation; retain all 2500 USD minor units as an unapplied credit asset, not payable exposure. Residual exposure uses FX-USD-01 at the latest effective date not after the credit issue date. Allocated invoice USD buckets use the invoice-date FX rate and separate HALF_UP rounding; no realized FX gain/loss is computed."
+    },
+    {
+      "record_id": "PAY-01",
+      "decision": "APPLIED",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-01",
+        "INV-01",
+        "PAY-01",
+        "PO-L01",
+        "SUP-A"
+      ],
+      "rationale": "POSTED payment with explicit matching supplier/currency invoice reference allocates 12340 USD minor units after approved credits, only against approved remaining value; held invoice value is not released. Residual exposure uses FX-USD-01 at the latest effective date not after the payment posted date. Allocated invoice USD buckets use the invoice-date FX rate and separate HALF_UP rounding; no realized FX gain/loss is computed."
+    },
+    {
+      "record_id": "PAY-02",
+      "decision": "APPLIED",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-EUR-15",
+        "GR-05A",
+        "GR-05B",
+        "INV-06",
+        "PAY-02",
+        "PO-L05",
+        "SUP-B"
+      ],
+      "rationale": "POSTED payment with explicit matching supplier/currency invoice reference allocates 2000 EUR minor units after approved credits, only against approved remaining value; held invoice value is not released. Residual exposure uses FX-EUR-15 at the latest effective date not after the payment posted date. Allocated invoice USD buckets use the invoice-date FX rate and separate HALF_UP rounding; no realized FX gain/loss is computed."
+    },
+    {
+      "record_id": "PAY-03",
+      "decision": "APPLIED",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "CR-01",
+        "FX-JPY-01",
+        "GR-07",
+        "INV-08",
+        "PAY-03",
+        "PO-L07",
+        "SUP-C"
+      ],
+      "rationale": "POSTED payment with explicit matching supplier/currency invoice reference allocates 1000 JPY minor units after approved credits, only against approved remaining value; held invoice value is not released. Residual exposure uses FX-JPY-01 at the latest effective date not after the payment posted date. Allocated invoice USD buckets use the invoice-date FX rate and separate HALF_UP rounding; no realized FX gain/loss is computed."
+    },
+    {
+      "record_id": "PAY-04",
+      "decision": "APPLIED",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-EUR-01",
+        "FX-EUR-15",
+        "GR-09",
+        "INV-10",
+        "PAY-04",
+        "PO-L09",
+        "SUP-B"
+      ],
+      "rationale": "POSTED payment with explicit matching supplier/currency invoice reference allocates 10000 EUR minor units after approved credits, only against approved remaining value; held invoice value is not released. Residual exposure uses FX-EUR-15 at the latest effective date not after the payment posted date. Allocated invoice USD buckets use the invoice-date FX rate and separate HALF_UP rounding; no realized FX gain/loss is computed."
+    },
+    {
+      "record_id": "PAY-05",
+      "decision": "APPLIED",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-12",
+        "INV-14",
+        "PAY-05",
+        "PO-L12",
+        "SUP-D"
+      ],
+      "rationale": "POSTED payment with explicit matching supplier/currency invoice reference allocates 100 USD minor units after approved credits, only against approved remaining value; held invoice value is not released. Residual exposure uses FX-USD-01 at the latest effective date not after the payment posted date. Allocated invoice USD buckets use the invoice-date FX rate and separate HALF_UP rounding; no realized FX gain/loss is computed."
+    },
+    {
+      "record_id": "PAY-06",
+      "decision": "APPLIED",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-13",
+        "INV-15",
+        "PAY-06",
+        "PAY-07",
+        "PAY-10",
+        "PO-L13",
+        "SUP-C"
+      ],
+      "rationale": "POSTED payment with explicit matching supplier/currency invoice reference allocates 10000 USD minor units after approved credits, only against approved remaining value; held invoice value is not released. Residual exposure uses FX-USD-01 at the latest effective date not after the payment posted date. Allocated invoice USD buckets use the invoice-date FX rate and separate HALF_UP rounding; no realized FX gain/loss is computed."
+    },
+    {
+      "record_id": "PAY-07",
+      "decision": "POTENTIAL_DUPLICATE",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-13",
+        "INV-15",
+        "PAY-06",
+        "PAY-07",
+        "PAY-10",
+        "PO-L13",
+        "SUP-C"
+      ],
+      "rationale": "Same supplier, currency, invoice, amount and bank reference SYNTH-TXN-06 as earlier POSTED PAY-06. The earlier record is usable; this later 10000 USD minor-unit record remains unallocated for human review, without assuming reversal. Residual exposure uses FX-USD-01 at the latest effective date not after the payment posted date. Allocated invoice USD buckets use the invoice-date FX rate and separate HALF_UP rounding; no realized FX gain/loss is computed."
+    },
+    {
+      "record_id": "PAY-08",
+      "decision": "APPLIED",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-EUR-15",
+        "GR-15",
+        "INV-17",
+        "PAY-08",
+        "PO-L15",
+        "SUP-B"
+      ],
+      "rationale": "POSTED payment with explicit matching supplier/currency invoice reference allocates 2 EUR minor units after approved credits, only against approved remaining value; held invoice value is not released. Residual exposure uses FX-EUR-15 at the latest effective date not after the payment posted date. Allocated invoice USD buckets use the invoice-date FX rate and separate HALF_UP rounding; no realized FX gain/loss is computed."
+    },
+    {
+      "record_id": "PAY-09",
+      "decision": "UNMATCHED",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-USD-01",
+        "PAY-09",
+        "SUP-D"
+      ],
+      "rationale": "No supported explicit invoice reference permits this POSTED payment; all 2000 USD minor units remain unallocated for human review. Residual exposure uses FX-USD-01 at the latest effective date not after the payment posted date. Allocated invoice USD buckets use the invoice-date FX rate and separate HALF_UP rounding; no realized FX gain/loss is computed."
+    },
+    {
+      "record_id": "PAY-10",
+      "decision": "VOID",
+      "rule": "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-13",
+        "INV-15",
+        "PAY-06",
+        "PAY-07",
+        "PAY-10",
+        "PO-L13",
+        "SUP-C"
+      ],
+      "rationale": "Source status VOID excludes all 10000 USD minor units from paid cash, allocation and review exposure. The shared bank reference does not make a void record a duplicate POSTED payment. Residual exposure uses FX-USD-01 at the latest effective date not after the payment posted date. Allocated invoice USD buckets use the invoice-date FX rate and separate HALF_UP rounding; no realized FX gain/loss is computed."
+    }
+  ]
+}

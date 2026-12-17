@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "exceptions": [
+    {
+      "type": "DUPLICATE_INVOICE",
+      "record_ids": [
+        "INV-01",
+        "INV-02"
+      ],
+      "amount_minor": 12340,
+      "currency": "USD",
+      "disposition": "EXCLUDE_DUPLICATE",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-01",
+        "INV-01",
+        "INV-02",
+        "PAY-01",
+        "PO-L01",
+        "SUP-A"
+      ],
+      "explanation": "Exact repeated supplier-scoped document; earliest received_at, then record_id, retains the liability. Exclude the later copy entirely; no PO or receipts allocated to the copy."
+    },
+    {
+      "type": "QUANTITY_MISMATCH",
+      "record_ids": [
+        "INV-04"
+      ],
+      "amount_minor": 18000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-03",
+        "INV-04",
+        "PO-L03",
+        "SUP-A"
+      ],
+      "explanation": "Billed 12 CABLE-C units exceeds the 10 ordered; accepted receipt of 10 does not authorize excess billing. Hold the entire 18000 USD minor units."
+    },
+    {
+      "type": "UNIT_PRICE_MISMATCH",
+      "record_ids": [
+        "INV-05"
+      ],
+      "amount_minor": 11000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-04",
+        "INV-05",
+        "PO-L04",
+        "SUP-A"
+      ],
+      "explanation": "Billed SENSOR-D unit price 27.50 differs from PO price 25.00. The receipt supports quantity only; hold the entire 11000 USD minor units."
+    },
+    {
+      "type": "PARTIAL_DELIVERY",
+      "record_ids": [
+        "INV-06"
+      ],
+      "amount_minor": 3200,
+      "currency": "EUR",
+      "disposition": "HOLD_UNRECEIVED",
+      "evidence_ids": [
+        "FX-EUR-15",
+        "GR-05A",
+        "GR-05B",
+        "INV-06",
+        "PAY-02",
+        "PO-L05",
+        "SUP-B"
+      ],
+      "explanation": "Ten PAPER-E units billed within the order; two accepted receipts total six units. Approve 4800 EUR minor units, allocate the linked 2000 payment, retain 2800 outstanding and hold the 3200 unreceived portion."
+    },
+    {
+      "type": "MISSING_RECEIPT",
+      "record_ids": [
+        "INV-07"
+      ],
+      "amount_minor": 12000,
+      "currency": "USD",
+      "disposition": "HOLD_UNRECEIVED",
+      "evidence_ids": [
+        "FX-USD-01",
+        "INV-07",
+        "PO-L06",
+        "SUP-C"
+      ],
+      "explanation": "Explicit PO matches supplier, currency and FABRIC-F SKU, but no accepted goods receipt exists. Hold the entire invoice without inventing a receipt."
+    },
+    {
+      "type": "AMBIGUOUS_MATCH",
+      "record_ids": [
+        "INV-13"
+      ],
+      "amount_minor": 6000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-17A",
+        "GR-17B",
+        "INV-13",
+        "PO-L17A",
+        "PO-L17B",
+        "SUP-A"
+      ],
+      "explanation": "Two GASKET-U PO candidates and their receipts match supplier, currency and SKU; no explicit PO or delivery note distinguishes them. Do not use FIFO or elimination. Hold all 6000 USD minor units with no assigned PO or receipt."
+    },
+    {
+      "type": "UNMATCHED_INVOICE",
+      "record_ids": [
+        "INV-18"
+      ],
+      "amount_minor": 9000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "evidence_ids": [
+        "FX-USD-01",
+        "INV-18",
+        "SUP-C"
+      ],
+      "explanation": "No supplier/currency/SKU PO candidate exists for UNORDERED-X. Hold all 9000 USD minor units for human review."
+    },
+    {
+      "type": "UNAPPLIED_CREDIT",
+      "record_ids": [
+        "CR-03",
+        "INV-16"
+      ],
+      "amount_minor": 2000,
+      "currency": "USD",
+      "disposition": "RETAIN_UNAPPLIED_CREDIT",
+      "evidence_ids": [
+        "CR-03",
+        "FX-USD-01",
+        "GR-14",
+        "INV-16",
+        "PO-L14",
+        "SUP-B"
+      ],
+      "explanation": "Approved credit has an explicit matching supplier/currency invoice reference. Apply only to that invoice, before payments, capped at approved unpaid value: 5000 allocated and 2000 USD minor units retained unapplied. Do not cross-apply residual or create a payment; unapplied credit is a separate asset for human review. Use FX-USD-01 selected at credit issue date to round unallocated exposure to USD cents; allocated invoice buckets use invoice-date FX, with no realized FX computation."
+    },
+    {
+      "type": "UNAPPLIED_CREDIT",
+      "record_ids": [
+        "CR-04"
+      ],
+      "amount_minor": 2500,
+      "currency": "USD",
+      "disposition": "RETAIN_UNAPPLIED_CREDIT",
+      "evidence_ids": [
+        "CR-04",
+        "FX-USD-01",
+        "SUP-A"
+      ],
+      "explanation": "Approved credit has no explicit invoice reference. Apply only to that invoice, before payments, capped at approved unpaid value: 0 allocated and 2500 USD minor units retained unapplied. Do not cross-apply residual or create a payment; unapplied credit is a separate asset for human review. Use FX-USD-01 selected at credit issue date to round unallocated exposure to USD cents; allocated invoice buckets use invoice-date FX, with no realized FX computation."
+    },
+    {
+      "type": "POTENTIAL_DUPLICATE_PAYMENT",
+      "record_ids": [
+        "PAY-06",
+        "PAY-07",
+        "INV-15"
+      ],
+      "amount_minor": 10000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "evidence_ids": [
+        "FX-USD-01",
+        "GR-13",
+        "INV-15",
+        "PAY-06",
+        "PAY-07",
+        "PAY-10",
+        "PO-L13",
+        "SUP-C"
+      ],
+      "explanation": "Identical POSTED supplier/currency/invoice/amount/bank_reference matches PAY-06; earliest posted_at, then record_id, is usable. Retain this later posting entirely unallocated for human review; do not pay the invoice twice. Use FX-USD-01 selected at payment posted date to round unallocated exposure to USD cents; allocated invoice buckets use invoice-date FX, with no realized FX computation."
+    },
+    {
+      "type": "UNMATCHED_PAYMENT",
+      "record_ids": [
+        "PAY-09"
+      ],
+      "amount_minor": 2000,
+      "currency": "USD",
+      "disposition": "HUMAN_REVIEW",
+      "evidence_ids": [
+        "FX-USD-01",
+        "PAY-09",
+        "SUP-D"
+      ],
+      "explanation": "No explicit supported invoice reference. Retain the entire posting unallocated for human review; do not infer a supplier balance allocation. Use FX-USD-01 selected at payment posted date to round unallocated exposure to USD cents; allocated invoice buckets use invoice-date FX, with no realized FX computation."
+    }
+  ]
+}

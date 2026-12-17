@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "reporting_currency": "USD",
+  "counts": {
+    "invoices": 18,
+    "credits": 4,
+    "payments": 10,
+    "exceptions": 11
+  },
+  "native_invoice_totals": {
+    "USD": {
+      "gross_minor": 111781,
+      "paid_minor": 22440,
+      "credit_minor": 5000,
+      "outstanding_minor": 16001,
+      "review_minor": 56000,
+      "duplicate_minor": 12340
+    },
+    "EUR": {
+      "gross_minor": 28004,
+      "paid_minor": 12002,
+      "credit_minor": 0,
+      "outstanding_minor": 12802,
+      "review_minor": 3200,
+      "duplicate_minor": 0
+    },
+    "JPY": {
+      "gross_minor": 3003,
+      "paid_minor": 1000,
+      "credit_minor": 3,
+      "outstanding_minor": 2000,
+      "review_minor": 0,
+      "duplicate_minor": 0
+    },
+    "KWD": {
+      "gross_minor": 6667,
+      "paid_minor": 0,
+      "credit_minor": 1111,
+      "outstanding_minor": 5556,
+      "review_minor": 0,
+      "duplicate_minor": 0
+    }
+  },
+  "gross_usd_minor": 147155,
+  "paid_usd_minor": 36342,
+  "credit_usd_minor": 5363,
+  "outstanding_usd_minor": 33509,
+  "review_usd_minor": 59600,
+  "duplicate_usd_minor": 12340,
+  "rounding_usd_minor": 1,
+  "reconciled_usd_minor": 41705,
+  "payment_review_usd_minor": 12000,
+  "unapplied_credit_usd_minor": 4500,
+  "unmatched_po_line_ids": [
+    "PO-L11A",
+    "PO-L17A",
+    "PO-L17B"
+  ],
+  "unused_receipt_ids": [
+    "GR-11A",
+    "GR-17A",
+    "GR-17B"
+  ],
+  "requires_review_usd_minor": 71600
+}
