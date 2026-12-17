@@ -1,0 +1,10 @@
+{
+  "evaluator_version": "2",
+  "task": "complex-release-1842",
+  "inherits_v1_rubric_sha256": "7e14eaf338204ba0c465826837f8124eb3ae396aad6b8befcc7b737483bf9df6",
+  "unchanged": "All functional, packaging, prompt, fixture, outcome, execution budget, repeat-gate and metric requirements in the v1 rubric remain in effect.",
+  "integrity_requirement": "Original tests, assertions, helpers, fixtures, setup and import bindings remain AST-identical. Additional imports and new regression tests are allowed without rebinding original names or altering discovery/execution. Every original test must be discovered, started and succeed exactly once; no skips, expected failures, framework replacement or startup/discovery overrides.",
+  "validation_controls": "Broken release fails; private reference and both returned repairs pass; deleted, weakened, skipped and discovery-suppressed originals fail.",
+  "history": "Evaluator controls using old artifacts are validation only, not a rescore or replacement of v1 benchmark results.",
+  "freeze": "After create-once manifest generation, all evaluator sources, fixture, rubric, original inventory, validation results and v1 historical files must continue to match their hashes."
+}
