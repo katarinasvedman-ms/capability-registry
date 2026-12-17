@@ -1,0 +1,164 @@
+[
+  {
+    "record_id": "GR-01",
+    "po_line_id": "PO-L01",
+    "sku": "WIDGET-A",
+    "quantity": 10,
+    "delivery_note": "SYN-DN-01",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-02",
+    "po_line_id": "PO-L02",
+    "sku": "OFFICE-B",
+    "quantity": 5,
+    "delivery_note": "SYN-DN-02",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-03",
+    "po_line_id": "PO-L03",
+    "sku": "CABLE-C",
+    "quantity": 10,
+    "delivery_note": "SYN-DN-03",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-04",
+    "po_line_id": "PO-L04",
+    "sku": "SENSOR-D",
+    "quantity": 4,
+    "delivery_note": "SYN-DN-04",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-05A",
+    "po_line_id": "PO-L05",
+    "sku": "PAPER-E",
+    "quantity": 4,
+    "delivery_note": "SYN-DN-05A",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-05B",
+    "po_line_id": "PO-L05",
+    "sku": "PAPER-E",
+    "quantity": 2,
+    "delivery_note": "SYN-DN-05B",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-07",
+    "po_line_id": "PO-L07",
+    "sku": "BOLT-G",
+    "quantity": 3,
+    "delivery_note": "SYN-DN-07",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-08",
+    "po_line_id": "PO-L08",
+    "sku": "VALVE-H",
+    "quantity": 2,
+    "delivery_note": "SYN-DN-08",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-09",
+    "po_line_id": "PO-L09",
+    "sku": "CASE-I",
+    "quantity": 1,
+    "delivery_note": "SYN-DN-09",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-10",
+    "po_line_id": "PO-L10",
+    "sku": "CASE-J",
+    "quantity": 1,
+    "delivery_note": "SYN-DN-10",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-11A",
+    "po_line_id": "PO-L11A",
+    "sku": "GASKET-Z",
+    "quantity": 2,
+    "delivery_note": "SYN-DN-11A",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-11B",
+    "po_line_id": "PO-L11B",
+    "sku": "GASKET-Z",
+    "quantity": 2,
+    "delivery_note": "SYN-DN-11B",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-12",
+    "po_line_id": "PO-L12",
+    "sku": "MICRO-L",
+    "quantity": 3,
+    "delivery_note": "SYN-DN-12",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-13",
+    "po_line_id": "PO-L13",
+    "sku": "SWITCH-M",
+    "quantity": 2,
+    "delivery_note": "SYN-DN-13",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-14",
+    "po_line_id": "PO-L14",
+    "sku": "CREDIT-N",
+    "quantity": 1,
+    "delivery_note": "SYN-DN-14",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-15",
+    "po_line_id": "PO-L15",
+    "sku": "FX-MICRO-O",
+    "quantity": 2,
+    "delivery_note": "SYN-DN-15",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-17A",
+    "po_line_id": "PO-L17A",
+    "sku": "GASKET-U",
+    "quantity": 2,
+    "delivery_note": "SYN-DN-17A",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  },
+  {
+    "record_id": "GR-17B",
+    "po_line_id": "PO-L17B",
+    "sku": "GASKET-U",
+    "quantity": 2,
+    "delivery_note": "SYN-DN-17B",
+    "received_at": "2026-11-05T10:00:00Z",
+    "status": "ACCEPTED"
+  }
+]

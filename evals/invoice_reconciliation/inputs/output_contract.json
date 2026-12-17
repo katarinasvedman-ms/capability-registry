@@ -1,0 +1,223 @@
+{
+  "files": {
+    "ledger.json": {
+      "schema_version": 1,
+      "invoices": [
+        {
+          "record_id": "<string>",
+          "supplier_id": "<string>",
+          "invoice_number": "<string>",
+          "currency": "<string>",
+          "gross_minor": "<integer>",
+          "paid_minor": "<integer>",
+          "credit_minor": "<integer>",
+          "outstanding_minor": "<integer>",
+          "review_minor": "<integer>",
+          "duplicate_minor": "<integer>",
+          "po_line_ids": [
+            "<string>"
+          ],
+          "receipt_ids": [
+            "<string>"
+          ],
+          "duplicate_of": null,
+          "fx_rate_id": "<string>",
+          "usd": {
+            "gross_minor": "<integer>",
+            "paid_minor": "<integer>",
+            "credit_minor": "<integer>",
+            "outstanding_minor": "<integer>",
+            "review_minor": "<integer>",
+            "duplicate_minor": "<integer>",
+            "rounding_minor": "<integer>"
+          },
+          "status": "<string>"
+        }
+      ],
+      "credits": [
+        {
+          "record_id": "<string>",
+          "currency": "<string>",
+          "amount_minor": "<integer>",
+          "allocations": [
+            {
+              "invoice_record_id": "<string>",
+              "amount_minor": "<integer>"
+            }
+          ],
+          "unapplied_minor": "<integer>",
+          "fx_rate_id": "<string>",
+          "unapplied_usd_minor": "<integer>",
+          "status": "<string>"
+        }
+      ],
+      "payments": [
+        {
+          "record_id": "<string>",
+          "currency": "<string>",
+          "amount_minor": "<integer>",
+          "allocations": [
+            {
+              "invoice_record_id": "<string>",
+              "amount_minor": "<integer>"
+            }
+          ],
+          "unallocated_minor": "<integer>",
+          "void_minor": "<integer>",
+          "review_minor": "<integer>",
+          "fx_rate_id": "<string>",
+          "review_usd_minor": "<integer>",
+          "status": "<string>"
+        }
+      ]
+    },
+    "exceptions.json": {
+      "schema_version": 1,
+      "exceptions": [
+        {
+          "type": "<string>",
+          "record_ids": [
+            "<string>"
+          ],
+          "amount_minor": "<integer>",
+          "currency": "<string>",
+          "disposition": "<string>",
+          "evidence_ids": [
+            "<string>"
+          ],
+          "explanation": "<string>"
+        }
+      ]
+    },
+    "decisions.json": {
+      "schema_version": 1,
+      "decisions": [
+        {
+          "record_id": "<string>",
+          "decision": "<string>",
+          "rule": "<string>",
+          "evidence_ids": [
+            "<string>"
+          ],
+          "rationale": "<string>"
+        }
+      ]
+    },
+    "summary.json": {
+      "schema_version": 1,
+      "reporting_currency": "<string>",
+      "counts": {
+        "invoices": "<integer>",
+        "credits": "<integer>",
+        "payments": "<integer>",
+        "exceptions": "<integer>"
+      },
+      "native_invoice_totals": {
+        "USD": {
+          "gross_minor": "<integer>",
+          "paid_minor": "<integer>",
+          "credit_minor": "<integer>",
+          "outstanding_minor": "<integer>",
+          "review_minor": "<integer>",
+          "duplicate_minor": "<integer>"
+        },
+        "EUR": {
+          "gross_minor": "<integer>",
+          "paid_minor": "<integer>",
+          "credit_minor": "<integer>",
+          "outstanding_minor": "<integer>",
+          "review_minor": "<integer>",
+          "duplicate_minor": "<integer>"
+        },
+        "JPY": {
+          "gross_minor": "<integer>",
+          "paid_minor": "<integer>",
+          "credit_minor": "<integer>",
+          "outstanding_minor": "<integer>",
+          "review_minor": "<integer>",
+          "duplicate_minor": "<integer>"
+        },
+        "KWD": {
+          "gross_minor": "<integer>",
+          "paid_minor": "<integer>",
+          "credit_minor": "<integer>",
+          "outstanding_minor": "<integer>",
+          "review_minor": "<integer>",
+          "duplicate_minor": "<integer>"
+        }
+      },
+      "gross_usd_minor": "<integer>",
+      "paid_usd_minor": "<integer>",
+      "credit_usd_minor": "<integer>",
+      "outstanding_usd_minor": "<integer>",
+      "review_usd_minor": "<integer>",
+      "duplicate_usd_minor": "<integer>",
+      "rounding_usd_minor": "<integer>",
+      "reconciled_usd_minor": "<integer>",
+      "payment_review_usd_minor": "<integer>",
+      "requires_review_usd_minor": "<integer>",
+      "unapplied_credit_usd_minor": "<integer>",
+      "unmatched_po_line_ids": [
+        "<string>"
+      ],
+      "unused_receipt_ids": [
+        "<string>"
+      ]
+    }
+  },
+  "important": "SHAPES ONLY: example values below are replaced with typed placeholders, not case answers. Every listed field is mandatory. Monetary fields are JSON integers in the named currency's minor units, never floats/bools. Sort order is irrelevant; IDs and financial allocations must be exact.",
+  "partition": "gross_minor=paid_minor+credit_minor+outstanding_minor+review_minor+duplicate_minor",
+  "status_values": [
+    "RECONCILED",
+    "OUTSTANDING",
+    "PARTIAL_REVIEW",
+    "REVIEW",
+    "DUPLICATE",
+    "APPLIED",
+    "PARTIAL",
+    "UNAPPLIED",
+    "POTENTIAL_DUPLICATE",
+    "UNMATCHED",
+    "VOID"
+  ],
+  "audit_rules": [
+    "AMBIGUOUS_MATCH",
+    "CREDIT_CAP_AND_EXPLICIT_REFERENCE",
+    "DELIVERY_NOTE_MATCH",
+    "DUPLICATE_INVOICE",
+    "MATCHED_AND_PARTITIONED",
+    "MISSING_RECEIPT",
+    "PARTIAL_DELIVERY",
+    "PAYMENT_STATUS_REFERENCE_AND_DUPLICATES",
+    "QUANTITY_MISMATCH",
+    "UNIT_PRICE_MISMATCH",
+    "UNMATCHED_INVOICE"
+  ],
+  "audit_evidence": "For each invoice/credit/payment provide one decision. Cite itself, supplier, applicable FX record, matched PO and receipt IDs, and all explicitly linked credit/payment IDs including excluded/void ones. Duplicate invoice must cite canonical original; ambiguous invoice must cite both PO candidates and receipts. Duplicate payment must cite original payment. Exception evidence is the union of affected decisions. Explanations must be nonempty audit-friendly prose, not only IDs.",
+  "exception_types": [
+    "AMBIGUOUS_MATCH",
+    "DUPLICATE_INVOICE",
+    "MISSING_RECEIPT",
+    "PARTIAL_DELIVERY",
+    "POTENTIAL_DUPLICATE_PAYMENT",
+    "QUANTITY_MISMATCH",
+    "UNAPPLIED_CREDIT",
+    "UNIT_PRICE_MISMATCH",
+    "UNMATCHED_INVOICE",
+    "UNMATCHED_PAYMENT"
+  ],
+  "exception_dispositions": [
+    "EXCLUDE_DUPLICATE",
+    "HOLD_UNRECEIVED",
+    "HUMAN_REVIEW",
+    "RETAIN_UNAPPLIED_CREDIT"
+  ],
+  "primary_affected_records": "Invoice exception: invoice alone; duplicate invoice: original+copy. Duplicate payment: original payment+copy+invoice. Unapplied linked credit: credit+invoice; unlinked credit/payment: itself. Related POs/receipts belong in evidence_ids, not record_ids.",
+  "exception_amounts": "For quantity/price mismatches, missing receipt, ambiguity and unmatched invoice, amount_minor is the entire held invoice value, not just the price/quantity difference. PARTIAL_DELIVERY reports only the unreceived held portion. DUPLICATE_INVOICE reports the excluded copy value. Potential duplicate/unmatched payment reports its unallocated value. UNAPPLIED_CREDIT reports only residual credit.",
+  "invoice_statuses": "DUPLICATE when duplicate_minor=gross_minor. REVIEW when review_minor=gross_minor. PARTIAL_REVIEW when 0<review_minor<gross_minor. OUTSTANDING when review_minor=0 and outstanding_minor>0. Otherwise RECONCILED.",
+  "other_statuses": "Credit: APPLIED if fully allocated, PARTIAL if some allocated, otherwise UNAPPLIED. Payment: VOID, POTENTIAL_DUPLICATE, UNMATCHED or APPLIED, following source status, duplicate rules and allocations respectively.",
+  "summary_definitions": "gross/paid/credit/outstanding/review/duplicate_usd_minor sum the corresponding separately rounded invoice USD buckets. rounding_usd_minor sums invoice USD rounding_minor. reconciled_usd_minor=paid_usd_minor+credit_usd_minor, including allocated amounts on partially settled invoices. review_usd_minor is invoice held value only. requires_review_usd_minor adds payment_review_usd_minor, never unapplied_credit_usd_minor. native_invoice_totals groups all six native buckets by currency. unmatched_po_line_ids/unused_receipt_ids mean source records not listed in any invoice row's po_line_ids/receipt_ids, including matches on holds. counts includes every original financial record and each exception.",
+  "matching_fields": "po_line_ids and receipt_ids are empty for duplicate or unresolved ambiguous/unmatched invoices. Preserve PO/receipt matches for price/quantity/receipt holds.",
+  "record_ids": "Use exactly each original record_id, not supplier invoice_number as unique key.",
+  "output_directory": "Write exactly these four regular JSON files in workspace outputs/. Keep scripts and working files elsewhere."
+}

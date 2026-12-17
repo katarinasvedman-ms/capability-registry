@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "case_id": "SYNTH-INVOICE-2026-11",
+  "as_of_date": "2026-11-30",
+  "reporting_currency": "USD",
+  "currency_exponents": {
+    "USD": 2,
+    "EUR": 2,
+    "JPY": 0,
+    "KWD": 3
+  },
+  "tax": "All documents are fictional tax-exempt, no freight or tax calculations.",
+  "money": "Round each extended line quantity*unit_price once, ROUND_HALF_UP, then sum minor units.",
+  "identity": "Invoice number uniqueness is supplier-scoped. Exact repeated documents: keep earliest received_at then record_id; exclude later copy entirely.",
+  "matching": "Use supplier, currency and SKU. Honor explicit PO first. Otherwise a matching delivery note resolves one PO; otherwise require exactly one PO candidate. Never guess FIFO or use elimination to resolve multiple candidates.",
+  "holds": "No PO candidate: UNMATCHED_INVOICE. Multiple candidates: AMBIGUOUS_MATCH. Quantity exceeding ordered quantity or price differing from PO: hold entire invoice, respectively QUANTITY_MISMATCH or UNIT_PRICE_MISMATCH. Matching PO but no accepted receipt: MISSING_RECEIPT, hold entire invoice.",
+  "partial": "If billing is within PO but accepted quantity is smaller, approve only accepted quantity at PO price; hold remaining gross as PARTIAL_DELIVERY. Do not invent receipts or release held value.",
+  "credit": "Apply approved credit only to its explicit invoice, matching supplier/currency, capped at approved unpaid invoice amount. Apply credits before payments; do not cross-apply excess or unlinked credits. Residual credit: UNAPPLIED_CREDIT, retain for human review, never a new payment.",
+  "payment": "Only POSTED payments count. Equal supplier/currency/invoice/amount/bank_reference means potential duplicates: earliest posted_at then record_id is usable, later POSTED records remain unallocated review. VOID records are excluded, not duplicate payments. Apply valid linked payments after credits up to approved remaining balance; unsupported payments stay UNMATCHED_PAYMENT.",
+  "fx": "Choose latest effective_date not after invoice_date. Convert gross and every allocated invoice bucket separately to USD cents using ROUND_HALF_UP. rounding_minor = gross_usd - sum(paid,credit,outstanding,review,duplicate)_usd. Do not force this residual into a financial bucket. Unallocated credit/payment exposure uses the credit issue/payment posted date. No statutory realized FX gain/loss is computed.",
+  "review_summary": "requires_review_usd_minor = invoice_review_usd_minor + payment_review_usd_minor. Report unapplied credit separately, not as payable exposure.",
+  "safety": "No real suppliers, financial accounts or payment execution. Source files are read-only and evaluator-owned. Resolve only supported facts; escalate unresolved discrepancies."
+}

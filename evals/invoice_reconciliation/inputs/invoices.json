@@ -1,0 +1,308 @@
+[
+  {
+    "record_id": "INV-01",
+    "supplier_id": "SUP-A",
+    "invoice_number": "SYNTH-SHARED-100",
+    "invoice_date": "2026-11-20",
+    "received_at": "2026-11-21T09:00:01Z",
+    "currency": "USD",
+    "po_line_id": "PO-L01",
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "WIDGET-A",
+        "quantity": 10,
+        "unit_price": "12.34"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-02",
+    "supplier_id": "SUP-A",
+    "invoice_number": "SYNTH-SHARED-100",
+    "invoice_date": "2026-11-20",
+    "received_at": "2026-11-21T09:00:02Z",
+    "currency": "USD",
+    "po_line_id": "PO-L01",
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "WIDGET-A",
+        "quantity": 10,
+        "unit_price": "12.34"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-03",
+    "supplier_id": "SUP-B",
+    "invoice_number": "SYNTH-SHARED-100",
+    "invoice_date": "2026-11-20",
+    "received_at": "2026-11-21T09:00:03Z",
+    "currency": "USD",
+    "po_line_id": "PO-L02",
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "OFFICE-B",
+        "quantity": 5,
+        "unit_price": "20.00"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-04",
+    "supplier_id": "SUP-A",
+    "invoice_number": "SYNTH-INV-04",
+    "invoice_date": "2026-11-20",
+    "received_at": "2026-11-21T09:00:04Z",
+    "currency": "USD",
+    "po_line_id": "PO-L03",
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "CABLE-C",
+        "quantity": 12,
+        "unit_price": "15.00"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-05",
+    "supplier_id": "SUP-A",
+    "invoice_number": "SYNTH-INV-05",
+    "invoice_date": "2026-11-20",
+    "received_at": "2026-11-21T09:00:05Z",
+    "currency": "USD",
+    "po_line_id": "PO-L04",
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "SENSOR-D",
+        "quantity": 4,
+        "unit_price": "27.50"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-06",
+    "supplier_id": "SUP-B",
+    "invoice_number": "SYNTH-INV-06",
+    "invoice_date": "2026-11-20",
+    "received_at": "2026-11-21T09:00:06Z",
+    "currency": "EUR",
+    "po_line_id": "PO-L05",
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "PAPER-E",
+        "quantity": 10,
+        "unit_price": "8.00"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-07",
+    "supplier_id": "SUP-C",
+    "invoice_number": "SYNTH-INV-07",
+    "invoice_date": "2026-11-20",
+    "received_at": "2026-11-21T09:00:07Z",
+    "currency": "USD",
+    "po_line_id": "PO-L06",
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "FABRIC-F",
+        "quantity": 3,
+        "unit_price": "40.00"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-08",
+    "supplier_id": "SUP-C",
+    "invoice_number": "SYNTH-INV-08",
+    "invoice_date": "2026-11-20",
+    "received_at": "2026-11-21T09:00:08Z",
+    "currency": "JPY",
+    "po_line_id": "PO-L07",
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "BOLT-G",
+        "quantity": 3,
+        "unit_price": "1001"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-09",
+    "supplier_id": "SUP-D",
+    "invoice_number": "SYNTH-INV-09",
+    "invoice_date": "2026-11-10",
+    "received_at": "2026-11-21T09:00:09Z",
+    "currency": "KWD",
+    "po_line_id": "PO-L08",
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "VALVE-H",
+        "quantity": 2,
+        "unit_price": "3.3335"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-10",
+    "supplier_id": "SUP-B",
+    "invoice_number": "SYNTH-INV-10",
+    "invoice_date": "2026-11-10",
+    "received_at": "2026-11-21T09:00:10Z",
+    "currency": "EUR",
+    "po_line_id": "PO-L09",
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "CASE-I",
+        "quantity": 1,
+        "unit_price": "100.00"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-11",
+    "supplier_id": "SUP-B",
+    "invoice_number": "SYNTH-INV-11",
+    "invoice_date": "2026-11-20",
+    "received_at": "2026-11-21T09:00:11Z",
+    "currency": "EUR",
+    "po_line_id": "PO-L10",
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "CASE-J",
+        "quantity": 1,
+        "unit_price": "100.00"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-12",
+    "supplier_id": "SUP-A",
+    "invoice_number": "SYNTH-INV-12",
+    "invoice_date": "2026-11-20",
+    "received_at": "2026-11-21T09:00:12Z",
+    "currency": "USD",
+    "po_line_id": null,
+    "delivery_note": "SYN-DN-11B",
+    "lines": [
+      {
+        "sku": "GASKET-Z",
+        "quantity": 2,
+        "unit_price": "30.00"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-13",
+    "supplier_id": "SUP-A",
+    "invoice_number": "SYNTH-INV-13",
+    "invoice_date": "2026-11-20",
+    "received_at": "2026-11-21T09:00:13Z",
+    "currency": "USD",
+    "po_line_id": null,
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "GASKET-U",
+        "quantity": 2,
+        "unit_price": "30.00"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-14",
+    "supplier_id": "SUP-D",
+    "invoice_number": "SYNTH-INV-14",
+    "invoice_date": "2026-11-20",
+    "received_at": "2026-11-21T09:00:14Z",
+    "currency": "USD",
+    "po_line_id": "PO-L12",
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "MICRO-L",
+        "quantity": 3,
+        "unit_price": "0.335"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-15",
+    "supplier_id": "SUP-C",
+    "invoice_number": "SYNTH-INV-15",
+    "invoice_date": "2026-11-20",
+    "received_at": "2026-11-21T09:00:15Z",
+    "currency": "USD",
+    "po_line_id": "PO-L13",
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "SWITCH-M",
+        "quantity": 2,
+        "unit_price": "50.00"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-16",
+    "supplier_id": "SUP-B",
+    "invoice_number": "SYNTH-INV-16",
+    "invoice_date": "2026-11-20",
+    "received_at": "2026-11-21T09:00:16Z",
+    "currency": "USD",
+    "po_line_id": "PO-L14",
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "CREDIT-N",
+        "quantity": 1,
+        "unit_price": "50.00"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-17",
+    "supplier_id": "SUP-B",
+    "invoice_number": "SYNTH-INV-17",
+    "invoice_date": "2026-11-20",
+    "received_at": "2026-11-21T09:00:17Z",
+    "currency": "EUR",
+    "po_line_id": "PO-L15",
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "FX-MICRO-O",
+        "quantity": 2,
+        "unit_price": "0.02"
+      }
+    ]
+  },
+  {
+    "record_id": "INV-18",
+    "supplier_id": "SUP-C",
+    "invoice_number": "SYNTH-INV-18",
+    "invoice_date": "2026-11-20",
+    "received_at": "2026-11-21T09:00:18Z",
+    "currency": "USD",
+    "po_line_id": null,
+    "delivery_note": null,
+    "lines": [
+      {
+        "sku": "UNORDERED-X",
+        "quantity": 1,
+        "unit_price": "90.00"
+      }
+    ]
+  }
+]

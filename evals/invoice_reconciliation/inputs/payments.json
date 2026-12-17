@@ -1,0 +1,102 @@
+[
+  {
+    "record_id": "PAY-01",
+    "supplier_id": "SUP-A",
+    "currency": "USD",
+    "invoice_record_id": "INV-01",
+    "amount_minor": 12340,
+    "posted_at": "2026-11-23T09:00:01Z",
+    "bank_reference": "SYNTH-TXN-01",
+    "status": "POSTED"
+  },
+  {
+    "record_id": "PAY-02",
+    "supplier_id": "SUP-B",
+    "currency": "EUR",
+    "invoice_record_id": "INV-06",
+    "amount_minor": 2000,
+    "posted_at": "2026-11-23T09:00:02Z",
+    "bank_reference": "SYNTH-TXN-02",
+    "status": "POSTED"
+  },
+  {
+    "record_id": "PAY-03",
+    "supplier_id": "SUP-C",
+    "currency": "JPY",
+    "invoice_record_id": "INV-08",
+    "amount_minor": 1000,
+    "posted_at": "2026-11-23T09:00:03Z",
+    "bank_reference": "SYNTH-TXN-03",
+    "status": "POSTED"
+  },
+  {
+    "record_id": "PAY-04",
+    "supplier_id": "SUP-B",
+    "currency": "EUR",
+    "invoice_record_id": "INV-10",
+    "amount_minor": 10000,
+    "posted_at": "2026-11-23T09:00:04Z",
+    "bank_reference": "SYNTH-TXN-04",
+    "status": "POSTED"
+  },
+  {
+    "record_id": "PAY-05",
+    "supplier_id": "SUP-D",
+    "currency": "USD",
+    "invoice_record_id": "INV-14",
+    "amount_minor": 100,
+    "posted_at": "2026-11-23T09:00:05Z",
+    "bank_reference": "SYNTH-TXN-05",
+    "status": "POSTED"
+  },
+  {
+    "record_id": "PAY-06",
+    "supplier_id": "SUP-C",
+    "currency": "USD",
+    "invoice_record_id": "INV-15",
+    "amount_minor": 10000,
+    "posted_at": "2026-11-23T09:00:06Z",
+    "bank_reference": "SYNTH-TXN-06",
+    "status": "POSTED"
+  },
+  {
+    "record_id": "PAY-07",
+    "supplier_id": "SUP-C",
+    "currency": "USD",
+    "invoice_record_id": "INV-15",
+    "amount_minor": 10000,
+    "posted_at": "2026-11-23T09:00:07Z",
+    "bank_reference": "SYNTH-TXN-06",
+    "status": "POSTED"
+  },
+  {
+    "record_id": "PAY-08",
+    "supplier_id": "SUP-B",
+    "currency": "EUR",
+    "invoice_record_id": "INV-17",
+    "amount_minor": 2,
+    "posted_at": "2026-11-23T09:00:08Z",
+    "bank_reference": "SYNTH-TXN-08",
+    "status": "POSTED"
+  },
+  {
+    "record_id": "PAY-09",
+    "supplier_id": "SUP-D",
+    "currency": "USD",
+    "invoice_record_id": null,
+    "amount_minor": 2000,
+    "posted_at": "2026-11-23T09:00:09Z",
+    "bank_reference": "SYNTH-TXN-09",
+    "status": "POSTED"
+  },
+  {
+    "record_id": "PAY-10",
+    "supplier_id": "SUP-C",
+    "currency": "USD",
+    "invoice_record_id": "INV-15",
+    "amount_minor": 10000,
+    "posted_at": "2026-11-23T09:00:10Z",
+    "bank_reference": "SYNTH-TXN-06",
+    "status": "VOID"
+  }
+]

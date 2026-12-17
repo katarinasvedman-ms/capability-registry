@@ -1,0 +1,38 @@
+{
+  "acceptance_groups": 12,
+  "files": {
+    "__init__.py": "4b86d12a743904166d19a22543a759083151d8d81048e36b634b2837e8737b03",
+    "author.py": "36746cbad35a79dd685c0e6922858a7ffb66acce5b0742fac4fbb62917be595d",
+    "evaluate.py": "92ecc350c21c0c5264dd5b4c04dff59210b05647d0c854a66bd23efb38c7b3d4",
+    "expected.json": "a8183026683e33b89d85443ddd000cd520c50b357188f4e8f546c3983b6b902f",
+    "freeze.py": "a37d19f1df088d97fc039ff624b9f7dc898ebf19c18682d0ec92ac5460666ea3",
+    "inputs/credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+    "inputs/fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+    "inputs/goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+    "inputs/invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+    "inputs/output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+    "inputs/payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+    "inputs/purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+    "inputs/rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+    "inputs/suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce",
+    "rubric.json": "2db42b6f769dffe3aea64053606633ee1ecf27fcc1e8f3fcc27b915273a2dc22",
+    "task_prompt.txt": "f76a8f00767b1c1d3ce26a9f4e5797a4a64f4ca8431d7fe7d90e2bf7a89273fa",
+    "validate.py": "bb27f4496273ffadf1d5f96c101e4512b610e64afe04fe0b2399af56dcff0a51",
+    "validation-results.json": "c899405f31f12307c299e7983bb8d45613c1e4e144a82d17db48056330108d84"
+  },
+  "frozen_at": "2026-12-17T15:38:51.967517+00:00",
+  "inputs": {
+    "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+    "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+    "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+    "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+    "output_contract.json": "bba5604a5d8ff2e992a2c39428d8bbb4194a1cf0ccc1a1c094d9f788387cc556",
+    "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+    "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+    "rules.json": "f173c57b46ae031b2e96c3017c4d8c08cf0c760b12983659036b7cfe4d249983",
+    "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+  },
+  "synthetic_only": true,
+  "task": "complex-invoice-reconciliation",
+  "version": "1"
+}
