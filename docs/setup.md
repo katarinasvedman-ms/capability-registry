@@ -70,6 +70,26 @@ operational data; the default output path is ignored.
 
 The optional decision model is configured under `selection` in `GOV_CONFIG`.
 Supply `project_endpoint`, `deployment`, `model`, `model_version`,
-`minimum_request_interval_seconds`, `max_requests`, `temperature`, `seed`,
+`minimum_request_interval_seconds`, `max_requests`, `temperature`,
 `max_output_tokens` and `timeout_seconds`. Without explicit model settings,
 the consumer permits static/BM25 selection but rejects model mode.
+
+Selection inference now uses the trusted Foundry project's Responses API,
+not Chat Completions or a sandbox gateway route. Set `project_endpoint` to
+the HTTPS project base, for example
+`https://example.services.ai.azure.com/api/projects/example` (no trailing slash);
+the client appends `/openai/v1/responses`. Configure a deployment that supports
+Responses, strict JSON Schema output through `text.format`, `store=false`,
+`max_output_tokens` and the configured `temperature`. Keep `model` and
+`model_version` aligned with that deployment; its alias, model name or
+model-version name must match the returned model identity.
+
+Remove any legacy non-null `seed`: it is rejected before authentication or a
+request. Omitted or null `seed` is not sent. Chat-only settings such as
+`messages`, `response_format` and `max_tokens` are not selector configuration
+fields; use the documented settings above. Unsupported deployment parameters
+or HTTP errors fail the request; they are not silently removed or retried.
+Incomplete, refused or malformed output fails closed. There is no Chat
+Completions fallback. Static/BM25 selection and policy filtering are unchanged.
+This migration requires operator verification of deployment support, not an
+automatic cloud configuration change.
