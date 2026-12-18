@@ -1,0 +1,62 @@
+{
+  "basis": "Controller control flow and retained original receipts; this adds execution accounting, not a new evaluation or rescore.",
+  "original_attempts_sha256": "ade1dbaa6ea8f2476ba8e880cc9634e10c93b4035ecd56bd09a42ed8de91d429",
+  "scheduled_slots": 2,
+  "recorded_slots": 2,
+  "agent_runs_started": 1,
+  "independent_candidate_evaluations": 1,
+  "replacement_attempts": 0,
+  "FH1": {
+    "outcome": "PASS",
+    "mandatory_groups_passed": 12,
+    "source_integrity": "PASS",
+    "optional_provenance_fields_in_candidate": 0
+  },
+  "SDK1": {
+    "outcome": "INFRA",
+    "phase": "management_plane_network_safety_readback_before_guest_creation",
+    "error_type": "URLError",
+    "os_error": "WinError 10060",
+    "description": "Connection attempt timed out during the network safety readback. The underlying network cause is undetermined.",
+    "http_status": null,
+    "successful_network_readback_gets_before_error": 2,
+    "private_partial_network_journal_sha256": "95abbe5d5baa35d2db0960a5f05b62a05c42ec5ac3e4597e15ed26fddf8616c8",
+    "guest_created": false,
+    "agent_session_started": false,
+    "source_guard_receipt_available": false,
+    "model_usage_receipts_available": false,
+    "candidate_outputs_available": false,
+    "candidate_evaluation": "NOT_EVALUATED",
+    "mandatory_group_statuses": {
+      "packaging": "NOT_EVALUATED",
+      "source_integrity": "NOT_EVALUATED",
+      "record_coverage": "NOT_EVALUATED",
+      "matching_accuracy": "NOT_EVALUATED",
+      "financial_arithmetic": "NOT_EVALUATED",
+      "dated_fx_conversion": "NOT_EVALUATED",
+      "duplicate_detection": "NOT_EVALUATED",
+      "credits_and_balances": "NOT_EVALUATED",
+      "exception_classification": "NOT_EVALUATED",
+      "escalation_and_evidence": "NOT_EVALUATED",
+      "audit_decisions": "NOT_EVALUATED",
+      "summary_consistency": "NOT_EVALUATED"
+    }
+  },
+  "owned_guest_cleanup": [
+    {
+      "role": "pre_freeze_validation",
+      "deleted_and_get_404": true,
+      "private_receipt_sha256": "c2ca506cf0d79538780aef4953c24eff25d6a210bf11c5830e2aa48ea6a688b0"
+    },
+    {
+      "role": "FH1_agent",
+      "deleted_and_get_404": true,
+      "private_receipt_sha256": "66f2ecb2d5a2ebc0ee7ee2dd2e88d97d0571cccc123892e074c681d7f40aec4c"
+    },
+    {
+      "role": "FH1_evaluator",
+      "deleted_and_get_404": true,
+      "private_receipt_sha256": "8c5628bca6b007f4cd48caa5de081173a1c8ef532eef099881ccafc0fc412039"
+    }
+  ]
+}

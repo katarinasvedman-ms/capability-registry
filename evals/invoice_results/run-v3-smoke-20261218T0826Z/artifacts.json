@@ -1,0 +1,19 @@
+{
+  "FH1": {
+    "output_sha256": {
+      "decisions.json": "e26b6b25972acff2eaffed09a332de00d166a574120cc84ea780d48ebf3c8476",
+      "exceptions.json": "a6ffff06da63f3ffe9ccb0cc60af3e5fe758aad3e75f60c8cc317d9f214276ba",
+      "ledger.json": "7265b3510ff5c2d25b61faea5fc167c73dcb8a6b2608244ad04737b238e7e1ba",
+      "summary.json": "fd17adbdcb090de416434594e72c46d1c738d64d5fed30cc8e53210575e4a193"
+    },
+    "retained_private_archive": "FH1-workspace.tar.gz",
+    "retained_private_evidence": "FH1-private.json",
+    "workspace_archive_sha256": "4fd715de4b190487fabf7244178693edae245bb0b639bfad4ad1f64daf9110bf"
+  },
+  "SDK1": {
+    "output_sha256": null,
+    "retained_private_archive": "SDK1-workspace.tar.gz",
+    "retained_private_evidence": "SDK1-private.json",
+    "workspace_archive_sha256": null
+  }
+}

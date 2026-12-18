@@ -1,0 +1,18 @@
+{
+  "actual_azure_cost_usd": null,
+  "basis": "Common fixed Standard short-context reference rates from the retained public snapshot; 30-minute cache-write rate assumed where writes are observed. Not an Azure tariff or bill.",
+  "currency": "USD",
+  "first_model_row": "| gpt-6.1-sol | $2.00 | $10.00 | $0.10 | $2.50 | $5.00 | $4.00 | $15.00 | $0.20 | $5.00 | $10.00 |",
+  "per_million_tokens": {
+    "cache_write_12h": 5,
+    "cache_write_30m": 2.5,
+    "cached_input": 0.1,
+    "output": 10,
+    "uncached_nonwrite_input": 2
+  },
+  "retrieved_at": "2026-12-16T14:44:47.345738+00:00",
+  "scope": "OpenAI Standard short-context reference estimate, not Azure invoice/tariff",
+  "sha256": "90cf651d892771946e30bc821237c81e91666e1103491abe80000e2b36e5051d",
+  "source": "https://developers.openai.com/api/docs/pricing.md",
+  "status": 200
+}

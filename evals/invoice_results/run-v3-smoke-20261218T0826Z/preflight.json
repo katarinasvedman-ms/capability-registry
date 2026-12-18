@@ -1,0 +1,28 @@
+{
+  "frozen_commit": "5473ab2e540ab0055d404a0e4db1a09d459e1d63",
+  "head": "5473ab2e540ab0055d404a0e4db1a09d459e1d63",
+  "main": "81ddbcb2801a6d0fecb20eeff8879b1f631e5438",
+  "manifest_sha256": "5a3d42e76cea5a1573bfcf3bc2db8a29875cd926fe81dc9bf65d781cb6926967",
+  "model": {
+    "model": {
+      "format": "OpenAI",
+      "name": "gpt-6.1-sol",
+      "version": "2026-09-29"
+    },
+    "rate_limits": {
+      "request": 300.0,
+      "token": 300000.0
+    },
+    "sku": {
+      "capacity": 300,
+      "name": "GlobalStandard"
+    }
+  },
+  "order": [
+    "FH",
+    "SDK"
+  ],
+  "prompt_sha256": "dac646e38eddceab5a93d9c7cb1538296ff2c8dfd5c5ffbbeb2cb89192441fe9",
+  "recorded_at": "2026-12-18T08:26:05.130191+00:00",
+  "timeout_seconds": 600
+}

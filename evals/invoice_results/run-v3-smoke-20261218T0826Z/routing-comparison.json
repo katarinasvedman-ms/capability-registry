@@ -1,0 +1,33 @@
+{
+  "after": {
+    "model": {
+      "format": "OpenAI",
+      "name": "gpt-6.1-sol",
+      "version": "2026-09-29"
+    },
+    "rate_limits": {
+      "request": 300.0,
+      "token": 300000.0
+    },
+    "sku": {
+      "capacity": 300,
+      "name": "GlobalStandard"
+    }
+  },
+  "before": {
+    "model": {
+      "format": "OpenAI",
+      "name": "gpt-6.1-sol",
+      "version": "2026-09-29"
+    },
+    "rate_limits": {
+      "request": 300.0,
+      "token": 300000.0
+    },
+    "sku": {
+      "capacity": 300,
+      "name": "GlobalStandard"
+    }
+  },
+  "unchanged": true
+}
