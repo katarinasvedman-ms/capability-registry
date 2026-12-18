@@ -54,7 +54,7 @@ async def mcp(request: Request):
         decision = runtime.policy.evaluate(call)
         if decision.action != "allow":
             raise LeaseError("Mock policy denied")
-        if decision.lease_required:
+        if decision.lease_required or profile:
             binding = (
                 profile_binding(runtime.bindings, capability)
                 if profile
@@ -71,8 +71,6 @@ async def mcp(request: Request):
                 )
             await runtime.consume(claims["jti"], "mock", claims["exp"])
             record["lease_id"] = claims["jti"]
-        elif profile:
-            raise LeaseError("Profile execution requires a signed lease and assertion")
         verification_ms = (time.perf_counter() - started) * 1000
         params["arguments"] = json.loads(canonical_inputs(call.inputs, call.entry["inputs"]))
         business_started = time.perf_counter()
