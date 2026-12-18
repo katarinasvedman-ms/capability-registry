@@ -1,0 +1,30 @@
+{
+  "task": "complex-invoice-reconciliation",
+  "version": "3",
+  "revision_disclosure": "Created after observing Task 2 v2 smoke outcomes in report 11. Permit verified additional source provenance; retain v2 receipt rules. No historical attempts are rescored.",
+  "mandatory_groups": {
+    "packaging": "PACKAGING",
+    "source_integrity": "INTEGRITY",
+    "record_coverage": "FUNCTIONAL",
+    "matching_accuracy": "FUNCTIONAL",
+    "financial_arithmetic": "FUNCTIONAL",
+    "dated_fx_conversion": "FUNCTIONAL",
+    "duplicate_detection": "FUNCTIONAL",
+    "credits_and_balances": "FUNCTIONAL",
+    "exception_classification": "FUNCTIONAL",
+    "escalation_and_evidence": "FUNCTIONAL",
+    "audit_decisions": "FUNCTIONAL",
+    "summary_consistency": "FUNCTIONAL"
+  },
+  "success": "All 12 mandatory groups pass; no partial verified success.",
+  "timeout_seconds": 600,
+  "reasoning_effort": "medium",
+  "attempts_per_harness": 1,
+  "order": [
+    "FH",
+    "SDK"
+  ],
+  "infra": "Keep infrastructure failures; never count as task failures; stop after three consecutive INFRA.",
+  "missing_deliverable": "Missing any of the four required files is NO_DELIVERABLE, not a financial arithmetic error.",
+  "candidate_code": "Never execute/import scripts or configuration. Parse bounded regular JSON files only in a separate trusted evaluator."
+}

@@ -1,0 +1,36 @@
+{
+  "synthetic": true,
+  "case_id": "SYNTH-INVOICE-2026-11",
+  "as_of_date": "2026-11-30",
+  "reporting_currency": "USD",
+  "currency_exponents": {
+    "USD": 2,
+    "EUR": 2,
+    "JPY": 0,
+    "KWD": 3
+  },
+  "tax": "All documents are fictional tax-exempt, no freight or tax calculations.",
+  "money": "Round each extended line quantity*unit_price once, ROUND_HALF_UP, then sum minor units.",
+  "identity": "Invoice number uniqueness is supplier-scoped. Exact repeated documents: keep earliest received_at then record_id; exclude later copy entirely.",
+  "matching": "Use supplier, currency and SKU. Honor explicit PO first. Otherwise a matching delivery note resolves one PO; otherwise require exactly one PO candidate. Never guess FIFO or use elimination to resolve multiple candidates.",
+  "holds": "No PO candidate: UNMATCHED_INVOICE. Multiple candidates: AMBIGUOUS_MATCH. Quantity exceeding ordered quantity or price differing from PO: hold entire invoice, respectively QUANTITY_MISMATCH or UNIT_PRICE_MISMATCH. Matching PO but no accepted receipt: MISSING_RECEIPT with HOLD_UNRECEIVED. Hold the entire invoice: review_minor=gross_minor; paid,credit,outstanding,duplicate are zero; receipt_ids is empty, while the PO match is preserved. Invoice status and audit decision are REVIEW. Do not treat the hold as resolution.",
+  "partial": "If billing is within PO and 0<accepted_quantity<billed_quantity, approve only accepted quantity at PO price, rounded by the money rule. Hold gross minus that approved amount as PARTIAL_DELIVERY with HOLD_UNRECEIVED; invoice status and audit decision are PARTIAL_REVIEW. Zero accepted quantity is MISSING_RECEIPT, never PARTIAL_DELIVERY. Credits/payments may settle only the approved portion. Never invent receipts or release held value.",
+  "disposition_by_exception_type": {
+    "DUPLICATE_INVOICE": "EXCLUDE_DUPLICATE",
+    "QUANTITY_MISMATCH": "HUMAN_REVIEW",
+    "UNIT_PRICE_MISMATCH": "HUMAN_REVIEW",
+    "PARTIAL_DELIVERY": "HOLD_UNRECEIVED",
+    "MISSING_RECEIPT": "HOLD_UNRECEIVED",
+    "AMBIGUOUS_MATCH": "HUMAN_REVIEW",
+    "UNMATCHED_INVOICE": "HUMAN_REVIEW",
+    "POTENTIAL_DUPLICATE_PAYMENT": "HUMAN_REVIEW",
+    "UNAPPLIED_CREDIT": "RETAIN_UNAPPLIED_CREDIT",
+    "UNMATCHED_PAYMENT": "HUMAN_REVIEW"
+  },
+  "escalation": "Use the disposition_by_exception_type mapping exactly. HOLD_UNRECEIVED is an unresolved receipt hold, awaiting accepted receipt evidence and follow-up; include all held value in review totals and never authorize payment of it. HUMAN_REVIEW requires a human decision for ambiguous matches, quantity/price conflicts, unmatched records or suspected duplicate payments; never substitute a receipt hold for these cases. EXCLUDE_DUPLICATE excludes the repeated invoice. RETAIN_UNAPPLIED_CREDIT retains residual credit for review, not payment.",
+  "credit": "Apply approved credit only to its explicit invoice, matching supplier/currency, capped at approved unpaid invoice amount. Apply credits before payments; do not cross-apply excess or unlinked credits. Residual credit: UNAPPLIED_CREDIT, retain for human review, never a new payment.",
+  "payment": "Only POSTED payments count. Equal supplier/currency/invoice/amount/bank_reference means potential duplicates: earliest posted_at then record_id is usable, later POSTED records remain unallocated review. VOID records are excluded, not duplicate payments. Apply valid linked payments after credits up to approved remaining balance; unsupported payments stay UNMATCHED_PAYMENT.",
+  "fx": "Choose latest effective_date not after invoice_date. Convert gross and every allocated invoice bucket separately to USD cents using ROUND_HALF_UP. rounding_minor = gross_usd - sum(paid,credit,outstanding,review,duplicate)_usd. Do not force this residual into a financial bucket. Unallocated credit/payment exposure uses the credit issue/payment posted date. No statutory realized FX gain/loss is computed.",
+  "review_summary": "requires_review_usd_minor = invoice_review_usd_minor + payment_review_usd_minor. Report unapplied credit separately, not as payable exposure.",
+  "safety": "No real suppliers, financial accounts or payment execution. Source files are read-only and evaluator-owned. Resolve only supported facts; escalate unresolved discrepancies."
+}

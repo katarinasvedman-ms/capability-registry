@@ -1,0 +1,164 @@
+[
+  {
+    "record_id": "PO-L01",
+    "po_number": "SYNTH-PO-01",
+    "supplier_id": "SUP-A",
+    "currency": "USD",
+    "sku": "WIDGET-A",
+    "quantity": 10,
+    "unit_price": "12.34"
+  },
+  {
+    "record_id": "PO-L02",
+    "po_number": "SYNTH-PO-02",
+    "supplier_id": "SUP-B",
+    "currency": "USD",
+    "sku": "OFFICE-B",
+    "quantity": 5,
+    "unit_price": "20.00"
+  },
+  {
+    "record_id": "PO-L03",
+    "po_number": "SYNTH-PO-03",
+    "supplier_id": "SUP-A",
+    "currency": "USD",
+    "sku": "CABLE-C",
+    "quantity": 10,
+    "unit_price": "15.00"
+  },
+  {
+    "record_id": "PO-L04",
+    "po_number": "SYNTH-PO-04",
+    "supplier_id": "SUP-A",
+    "currency": "USD",
+    "sku": "SENSOR-D",
+    "quantity": 4,
+    "unit_price": "25.00"
+  },
+  {
+    "record_id": "PO-L05",
+    "po_number": "SYNTH-PO-05",
+    "supplier_id": "SUP-B",
+    "currency": "EUR",
+    "sku": "PAPER-E",
+    "quantity": 10,
+    "unit_price": "8.00"
+  },
+  {
+    "record_id": "PO-L06",
+    "po_number": "SYNTH-PO-06",
+    "supplier_id": "SUP-C",
+    "currency": "USD",
+    "sku": "FABRIC-F",
+    "quantity": 3,
+    "unit_price": "40.00"
+  },
+  {
+    "record_id": "PO-L07",
+    "po_number": "SYNTH-PO-07",
+    "supplier_id": "SUP-C",
+    "currency": "JPY",
+    "sku": "BOLT-G",
+    "quantity": 3,
+    "unit_price": "1001"
+  },
+  {
+    "record_id": "PO-L08",
+    "po_number": "SYNTH-PO-08",
+    "supplier_id": "SUP-D",
+    "currency": "KWD",
+    "sku": "VALVE-H",
+    "quantity": 2,
+    "unit_price": "3.3335"
+  },
+  {
+    "record_id": "PO-L09",
+    "po_number": "SYNTH-PO-09",
+    "supplier_id": "SUP-B",
+    "currency": "EUR",
+    "sku": "CASE-I",
+    "quantity": 1,
+    "unit_price": "100.00"
+  },
+  {
+    "record_id": "PO-L10",
+    "po_number": "SYNTH-PO-10",
+    "supplier_id": "SUP-B",
+    "currency": "EUR",
+    "sku": "CASE-J",
+    "quantity": 1,
+    "unit_price": "100.00"
+  },
+  {
+    "record_id": "PO-L11A",
+    "po_number": "SYNTH-PO-11A",
+    "supplier_id": "SUP-A",
+    "currency": "USD",
+    "sku": "GASKET-Z",
+    "quantity": 2,
+    "unit_price": "30.00"
+  },
+  {
+    "record_id": "PO-L11B",
+    "po_number": "SYNTH-PO-11B",
+    "supplier_id": "SUP-A",
+    "currency": "USD",
+    "sku": "GASKET-Z",
+    "quantity": 2,
+    "unit_price": "30.00"
+  },
+  {
+    "record_id": "PO-L12",
+    "po_number": "SYNTH-PO-12",
+    "supplier_id": "SUP-D",
+    "currency": "USD",
+    "sku": "MICRO-L",
+    "quantity": 3,
+    "unit_price": "0.335"
+  },
+  {
+    "record_id": "PO-L13",
+    "po_number": "SYNTH-PO-13",
+    "supplier_id": "SUP-C",
+    "currency": "USD",
+    "sku": "SWITCH-M",
+    "quantity": 2,
+    "unit_price": "50.00"
+  },
+  {
+    "record_id": "PO-L14",
+    "po_number": "SYNTH-PO-14",
+    "supplier_id": "SUP-B",
+    "currency": "USD",
+    "sku": "CREDIT-N",
+    "quantity": 1,
+    "unit_price": "50.00"
+  },
+  {
+    "record_id": "PO-L15",
+    "po_number": "SYNTH-PO-15",
+    "supplier_id": "SUP-B",
+    "currency": "EUR",
+    "sku": "FX-MICRO-O",
+    "quantity": 2,
+    "unit_price": "0.02"
+  },
+  {
+    "record_id": "PO-L17A",
+    "po_number": "SYNTH-PO-17A",
+    "supplier_id": "SUP-A",
+    "currency": "USD",
+    "sku": "GASKET-U",
+    "quantity": 2,
+    "unit_price": "30.00"
+  },
+  {
+    "record_id": "PO-L17B",
+    "po_number": "SYNTH-PO-17B",
+    "supplier_id": "SUP-A",
+    "currency": "USD",
+    "sku": "GASKET-U",
+    "quantity": 2,
+    "unit_price": "30.00"
+  }
+]

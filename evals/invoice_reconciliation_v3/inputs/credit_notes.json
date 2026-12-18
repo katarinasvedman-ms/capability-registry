@@ -1,0 +1,42 @@
+[
+  {
+    "record_id": "CR-01",
+    "supplier_id": "SUP-C",
+    "currency": "JPY",
+    "invoice_record_id": "INV-08",
+    "amount_minor": 3,
+    "issued_date": "2026-11-22",
+    "status": "APPROVED",
+    "description": "Supplier-approved allowance"
+  },
+  {
+    "record_id": "CR-02",
+    "supplier_id": "SUP-D",
+    "currency": "KWD",
+    "invoice_record_id": "INV-09",
+    "amount_minor": 1111,
+    "issued_date": "2026-11-22",
+    "status": "APPROVED",
+    "description": "Supplier-approved allowance"
+  },
+  {
+    "record_id": "CR-03",
+    "supplier_id": "SUP-B",
+    "currency": "USD",
+    "invoice_record_id": "INV-16",
+    "amount_minor": 7000,
+    "issued_date": "2026-11-22",
+    "status": "APPROVED",
+    "description": "Credit exceeds invoice balance"
+  },
+  {
+    "record_id": "CR-04",
+    "supplier_id": "SUP-A",
+    "currency": "USD",
+    "invoice_record_id": null,
+    "amount_minor": 2500,
+    "issued_date": "2026-11-22",
+    "status": "APPROVED",
+    "description": "No supported invoice reference"
+  }
+]

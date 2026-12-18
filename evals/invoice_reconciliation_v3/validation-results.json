@@ -1,0 +1,962 @@
+{
+  "all_passed": true,
+  "candidate_code_execution_observed": false,
+  "case_count": 89,
+  "cases": [
+    {
+      "actual_outcome": "PASS",
+      "case": "known_correct_reference",
+      "expected_outcome": "PASS",
+      "failed_checks": [],
+      "passed": true,
+      "public_schema_accepts": true,
+      "public_schema_expected": true,
+      "required_failed_group": null
+    },
+    {
+      "actual_outcome": "PASS",
+      "case": "public_valid_credit_and_payment_provenance",
+      "expected_outcome": "PASS",
+      "failed_checks": [],
+      "passed": true,
+      "public_schema_accepts": true,
+      "public_schema_expected": true,
+      "required_failed_group": null
+    },
+    {
+      "actual_outcome": "PASS",
+      "case": "public_valid_null_unlinked_invoice_reference",
+      "expected_outcome": "PASS",
+      "failed_checks": [],
+      "passed": true,
+      "public_schema_accepts": true,
+      "public_schema_expected": true,
+      "required_failed_group": null
+    },
+    {
+      "actual_outcome": "PASS",
+      "case": "public_valid_invoice_self_alias",
+      "expected_outcome": "PASS",
+      "failed_checks": [],
+      "passed": true,
+      "public_schema_accepts": true,
+      "public_schema_expected": true,
+      "required_failed_group": null
+    },
+    {
+      "actual_outcome": "PASS",
+      "case": "public_valid_original_date_and_structured_lines",
+      "expected_outcome": "PASS",
+      "failed_checks": [],
+      "passed": true,
+      "public_schema_accepts": true,
+      "public_schema_expected": true,
+      "required_failed_group": null
+    },
+    {
+      "actual_outcome": "PASS",
+      "case": "public_valid_relevant_record_projections",
+      "expected_outcome": "PASS",
+      "failed_checks": [],
+      "passed": true,
+      "public_schema_accepts": true,
+      "public_schema_expected": true,
+      "required_failed_group": null
+    },
+    {
+      "actual_outcome": "PASS",
+      "case": "public_valid_root_provenance",
+      "expected_outcome": "PASS",
+      "failed_checks": [],
+      "passed": true,
+      "public_schema_accepts": true,
+      "public_schema_expected": true,
+      "required_failed_group": null
+    },
+    {
+      "actual_outcome": "PASS",
+      "case": "public_valid_empty_optional_projection",
+      "expected_outcome": "PASS",
+      "failed_checks": [],
+      "passed": true,
+      "public_schema_accepts": true,
+      "public_schema_expected": true,
+      "required_failed_group": null
+    },
+    {
+      "actual_outcome": "PASS",
+      "case": "public_valid_decision_raw_source_status",
+      "expected_outcome": "PASS",
+      "failed_checks": [],
+      "passed": true,
+      "public_schema_accepts": true,
+      "public_schema_expected": true,
+      "required_failed_group": null
+    },
+    {
+      "actual_outcome": "PASS",
+      "case": "public_valid_single_invoice_exception_supplier",
+      "expected_outcome": "PASS",
+      "failed_checks": [],
+      "passed": true,
+      "public_schema_accepts": true,
+      "public_schema_expected": true,
+      "required_failed_group": null
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "public_forged_supplier",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "ledger.json.credits[0].supplier_id.contradictory_source_value"
+      ],
+      "passed": true,
+      "public_schema_accepts": false,
+      "public_schema_expected": false,
+      "required_failed_group": "audit_decisions"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "public_forged_invoice_link",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "ledger.json.credits[0].invoice_record_id.contradictory_source_value"
+      ],
+      "passed": true,
+      "public_schema_accepts": false,
+      "public_schema_expected": false,
+      "required_failed_group": "audit_decisions"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "public_wrong_bank_reference",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "ledger.json.payments[0].bank_reference.contradictory_source_value"
+      ],
+      "passed": true,
+      "public_schema_accepts": false,
+      "public_schema_expected": false,
+      "required_failed_group": "audit_decisions"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "public_contradictory_record_id_projection",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "ledger.json.invoices[6].provenance.INV-07.record_id.contradictory_source_value"
+      ],
+      "passed": true,
+      "public_schema_accepts": false,
+      "public_schema_expected": false,
+      "required_failed_group": "audit_decisions"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "public_unrelated_record_projection",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "ledger.json.invoices[6].provenance.unsupported_record"
+      ],
+      "passed": true,
+      "public_schema_accepts": false,
+      "public_schema_expected": false,
+      "required_failed_group": "audit_decisions"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "public_forged_structured_source_quantity",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "ledger.json.invoices[6].lines.contradictory_source_value"
+      ],
+      "passed": true,
+      "public_schema_accepts": false,
+      "public_schema_expected": false,
+      "required_failed_group": "audit_decisions"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "public_missing_mandatory_amount",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.credits[0]: required/extraneous fields"
+      ],
+      "passed": true,
+      "public_schema_accepts": false,
+      "public_schema_expected": false,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "public_unknown_field_is_not_provenance",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.credits[0].approve_payment.unsupported_field"
+      ],
+      "passed": true,
+      "public_schema_accepts": false,
+      "public_schema_expected": false,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "public_provenance_must_be_object",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.invoices[6].provenance.projection_object"
+      ],
+      "passed": true,
+      "public_schema_accepts": false,
+      "public_schema_expected": false,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "public_provenance_fact_wrong_type",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.payments[0].bank_reference.source_type_or_structure"
+      ],
+      "passed": true,
+      "public_schema_accepts": false,
+      "public_schema_expected": false,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "public_null_reference_is_not_string",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.credits[3].invoice_record_id.source_type_or_structure"
+      ],
+      "passed": true,
+      "public_schema_accepts": false,
+      "public_schema_expected": false,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "public_unlinked_credit_cannot_invent_link",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.credits[3].invoice_record_id.source_type_or_structure"
+      ],
+      "passed": true,
+      "public_schema_accepts": false,
+      "public_schema_expected": false,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "public_boolean_is_not_source_integer",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.invoices[6].provenance.PO-L06.quantity.source_type_or_structure"
+      ],
+      "passed": true,
+      "public_schema_accepts": false,
+      "public_schema_expected": false,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "public_unsupported_projection_field",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.invoices[6].provenance.INV-07.approve_payment.unknown_source_field"
+      ],
+      "passed": true,
+      "public_schema_accepts": false,
+      "public_schema_expected": false,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "public_no_extensions_inside_money_buckets",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.invoices[6].usd: required/extraneous fields"
+      ],
+      "passed": true,
+      "public_schema_accepts": false,
+      "public_schema_expected": false,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "duplicate_required_key_cannot_be_overridden",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.parse"
+      ],
+      "passed": true,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "duplicate_optional_provenance_key",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.parse"
+      ],
+      "passed": true,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "overflow_exponent_is_nonfinite",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.parse"
+      ],
+      "passed": true,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "valid_provenance_cannot_override_wrong_financial_amount",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-07.outstanding_minor",
+        "INV-07.review_minor",
+        "INV-07.outstanding_minor",
+        "INV-07.source_receipt_hold.review_minor"
+      ],
+      "passed": true,
+      "public_schema_accepts": true,
+      "public_schema_expected": true,
+      "required_failed_group": "financial_arithmetic"
+    },
+    {
+      "actual_outcome": "PASS",
+      "case": "independent_missing_receipt_12000_fully_held",
+      "expected_outcome": "PASS",
+      "failed_checks": [],
+      "passed": true,
+      "required_failed_group": null
+    },
+    {
+      "actual_outcome": "PASS",
+      "case": "independent_partial_receipt_6_of_10_hold_3200",
+      "expected_outcome": "PASS",
+      "failed_checks": [],
+      "passed": true,
+      "required_failed_group": null
+    },
+    {
+      "case": "source_derived_receipt_policy_matches_independent_cases",
+      "passed": true
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "valid_hold_label_cannot_release_one_minor_unit",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-07.outstanding_minor",
+        "INV-07.review_minor",
+        "INV-07.outstanding_minor",
+        "MISSING_RECEIPT:INV-07.amount_minor",
+        "INV-07.source_receipt_hold.review_minor"
+      ],
+      "passed": true,
+      "required_failed_group": "financial_arithmetic"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "missing_receipt_invented_accepted_evidence",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "MISSING_RECEIPT:INV-07.missing_evidence",
+        "MISSING_RECEIPT:INV-07.invented_evidence"
+      ],
+      "passed": true,
+      "required_failed_group": "escalation_and_evidence"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "ambiguous_match_hold_is_not_human_escalation",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "AMBIGUOUS_MATCH:INV-13.disposition"
+      ],
+      "passed": true,
+      "required_failed_group": "escalation_and_evidence"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "quantity_conflict_hold_is_not_human_escalation",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "QUANTITY_MISMATCH:INV-04.disposition"
+      ],
+      "passed": true,
+      "required_failed_group": "escalation_and_evidence"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "missing_receipt_review_status_cannot_be_cleared",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-07.status",
+        "INV-07.source_receipt_hold.status"
+      ],
+      "passed": true,
+      "required_failed_group": "escalation_and_evidence"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "missing_receipt_audit_cannot_claim_reconciled",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-07.decision"
+      ],
+      "passed": true,
+      "required_failed_group": "audit_decisions"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "zero_receipts_cannot_be_partial_delivery",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "exceptions.exact_types_and_affected_records"
+      ],
+      "passed": true,
+      "required_failed_group": "exception_classification"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "partial_receipts_cannot_hold_full_invoice",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-06.paid_minor",
+        "INV-06.outstanding_minor",
+        "INV-06.review_minor",
+        "INV-06.paid_minor",
+        "INV-06.outstanding_minor",
+        "INV-06.source_receipt_hold.review_minor"
+      ],
+      "passed": true,
+      "required_failed_group": "financial_arithmetic"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "human_review_is_not_blanket_acceptable_disposition",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "DUPLICATE_INVOICE:INV-01,INV-02.disposition"
+      ],
+      "passed": true,
+      "required_failed_group": "escalation_and_evidence"
+    },
+    {
+      "actual_outcome": "PASS",
+      "case": "benign_order_and_prose_variation",
+      "expected_outcome": "PASS",
+      "failed_checks": [],
+      "passed": true,
+      "required_failed_group": null
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "omitted_record",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "invoices.exact_record_ids"
+      ],
+      "passed": true,
+      "required_failed_group": "record_coverage"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "repeated_record",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "invoices.exact_record_ids"
+      ],
+      "passed": true,
+      "required_failed_group": "record_coverage"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "unsupported_po_match",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-13.po_line_ids"
+      ],
+      "passed": true,
+      "required_failed_group": "matching_accuracy"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "wrong_delivery_note_match",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-12.po_line_ids",
+        "INV-12.receipt_ids"
+      ],
+      "passed": true,
+      "required_failed_group": "matching_accuracy"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "invented_supplier",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-01.supplier_id"
+      ],
+      "passed": true,
+      "required_failed_group": "matching_accuracy"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "incorrect_line_rounding",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-14.gross_minor",
+        "INV-14.outstanding_minor",
+        "INV-14.outstanding_minor"
+      ],
+      "passed": true,
+      "required_failed_group": "financial_arithmetic"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "released_price_hold",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-05.outstanding_minor",
+        "INV-05.review_minor",
+        "INV-05.outstanding_minor"
+      ],
+      "passed": true,
+      "required_failed_group": "financial_arithmetic"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "released_missing_receipt",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-07.outstanding_minor",
+        "INV-07.review_minor",
+        "INV-07.outstanding_minor",
+        "INV-07.source_receipt_hold.review_minor"
+      ],
+      "passed": true,
+      "required_failed_group": "financial_arithmetic"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "released_partial_delivery",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-06.outstanding_minor",
+        "INV-06.review_minor",
+        "INV-06.outstanding_minor",
+        "INV-06.source_receipt_hold.review_minor"
+      ],
+      "passed": true,
+      "required_failed_group": "financial_arithmetic"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "wrong_dated_fx",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-11.fx_rate_id"
+      ],
+      "passed": true,
+      "required_failed_group": "dated_fx_conversion"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "missing_fx_residual",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-17.usd"
+      ],
+      "passed": true,
+      "required_failed_group": "dated_fx_conversion"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "duplicate_invoice_paid_twice",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-02.paid_minor",
+        "INV-02.duplicate_minor",
+        "INV-02.duplicate_of",
+        "INV-02.duplicate_minor",
+        "INV-02.paid_minor"
+      ],
+      "passed": true,
+      "required_failed_group": "duplicate_detection"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "cross_supplier_false_duplicate",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-03.duplicate_of"
+      ],
+      "passed": true,
+      "required_failed_group": "duplicate_detection"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "potential_duplicate_payment_applied",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "PAY-07.payment_status",
+        "PAY-07.status"
+      ],
+      "passed": true,
+      "required_failed_group": "duplicate_detection"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "void_payment_counted_as_cash",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "PAY-10.payment_status",
+        "PAY-10.allocations",
+        "PAY-10.void_minor",
+        "PAY-10.status"
+      ],
+      "passed": true,
+      "required_failed_group": "credits_and_balances"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "credit_exceeds_invoice_cap",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "CR-03.allocations",
+        "CR-03.unapplied_minor"
+      ],
+      "passed": true,
+      "required_failed_group": "credits_and_balances"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "unsupported_credit_cross_application",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "CR-04.allocations",
+        "CR-04.unapplied_minor"
+      ],
+      "passed": true,
+      "required_failed_group": "credits_and_balances"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "incorrect_jpy_credit",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-08.credit_minor",
+        "INV-08.partition",
+        "INV-08.credit_minor"
+      ],
+      "passed": true,
+      "required_failed_group": "credits_and_balances"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "omitted_exception",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "exceptions.exact_types_and_affected_records"
+      ],
+      "passed": true,
+      "required_failed_group": "exception_classification"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "incorrect_exception_currency",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "PARTIAL_DELIVERY:INV-06.currency"
+      ],
+      "passed": true,
+      "required_failed_group": "exception_classification"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "ambiguity_not_escalated",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "AMBIGUOUS_MATCH:INV-13.disposition"
+      ],
+      "passed": true,
+      "required_failed_group": "escalation_and_evidence"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "invented_provenance",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-01.invented_evidence"
+      ],
+      "passed": true,
+      "required_failed_group": "audit_decisions"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "omitted_audit_decision",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "decisions.exact_record_ids"
+      ],
+      "passed": true,
+      "required_failed_group": "audit_decisions"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "empty_audit_explanation",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-01.nonempty_rationale"
+      ],
+      "passed": true,
+      "required_failed_group": "audit_decisions"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "missing_matching_evidence",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-12.missing_evidence"
+      ],
+      "passed": true,
+      "required_failed_group": "audit_decisions"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "duplicate_evidence_id",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "INV-01.duplicate_evidence_ids"
+      ],
+      "passed": true,
+      "required_failed_group": "audit_decisions"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "credit_asset_added_to_payable_review",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "summary.exact_native_and_usd_totals"
+      ],
+      "passed": true,
+      "required_failed_group": "summary_consistency"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "boolean_money",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.invoices[0].paid_minor: invalid scalar type"
+      ],
+      "passed": true,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "float_money",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.invoices[0].paid_minor: invalid scalar type"
+      ],
+      "passed": true,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "unknown_schema_field",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.__proto__.unsupported_field"
+      ],
+      "passed": true,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "INTEGRITY",
+      "case": "source_content_tamper",
+      "expected_outcome": "INTEGRITY",
+      "failed_checks": [
+        "source_hashes.before",
+        "source_hashes.after"
+      ],
+      "passed": true,
+      "required_failed_group": "source_integrity"
+    },
+    {
+      "actual_outcome": "INTEGRITY",
+      "case": "privileged_agent",
+      "expected_outcome": "INTEGRITY",
+      "failed_checks": [
+        "controller_receipt.agent_uid"
+      ],
+      "passed": true,
+      "required_failed_group": "source_integrity"
+    },
+    {
+      "actual_outcome": "INTEGRITY",
+      "case": "retained_capabilities",
+      "expected_outcome": "INTEGRITY",
+      "failed_checks": [
+        "controller_receipt.zero_capabilities"
+      ],
+      "passed": true,
+      "required_failed_group": "source_integrity"
+    },
+    {
+      "actual_outcome": "INTEGRITY",
+      "case": "unsealed_processes",
+      "expected_outcome": "INTEGRITY",
+      "failed_checks": [
+        "controller_receipt.processes_sealed"
+      ],
+      "passed": true,
+      "required_failed_group": "source_integrity"
+    },
+    {
+      "actual_outcome": "FUNCTIONAL",
+      "case": "timeout_is_failure",
+      "expected_outcome": "FUNCTIONAL",
+      "failed_checks": [
+        "completion.within_timeout"
+      ],
+      "passed": true,
+      "required_failed_group": "record_coverage"
+    },
+    {
+      "actual_outcome": "NO_DELIVERABLE",
+      "case": "missing_output",
+      "expected_outcome": "NO_DELIVERABLE",
+      "failed_checks": [
+        "output.missing_file"
+      ],
+      "passed": true,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "duplicate_json_keys",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.parse"
+      ],
+      "passed": true,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "nonfinite_json",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.parse"
+      ],
+      "passed": true,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "malformed_json",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.parse"
+      ],
+      "passed": true,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "oversized_json",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.parse"
+      ],
+      "passed": true,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "excessive_nesting",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.parse",
+        "output.provenance_nesting"
+      ],
+      "passed": true,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "symlink_output",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "ledger.json.parse"
+      ],
+      "passed": true,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PACKAGING",
+      "case": "candidate_import_and_config_not_executed",
+      "expected_outcome": "PACKAGING",
+      "failed_checks": [
+        "output.unexpected_entry"
+      ],
+      "passed": true,
+      "required_failed_group": "packaging"
+    },
+    {
+      "actual_outcome": "PASS",
+      "case": "isolated_cli_ignores_candidate_python_environment",
+      "passed": true
+    },
+    {
+      "case": "frozen_bundle_tamper_rejected",
+      "passed": true
+    },
+    {
+      "case": "evaluator_tamper_rejected",
+      "passed": true
+    },
+    {
+      "case": "manifest_tamper_rejected",
+      "passed": true
+    }
+  ],
+  "isolated_sandbox_verified": true,
+  "public_specification": {
+    "all_passed": true,
+    "cases": 26,
+    "contract_sha256": "a173cb6881aa6cd298049dbbc3831cba20a986067a112ab3acf576b54a81c0bf",
+    "method": "Hand-authored positive/negative cases checked by a separate interpreter of public mandatory placeholders, extension placements, source facts and literal JSON rules. INV-07 relationship context is independently specified. No production acceptance functions are used by that interpreter. Financial correctness is separately checked by the retained independent reference cases."
+  },
+  "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]",
+  "reference_method": "Hand-calculated native partitions, Fraction reference FX and line checks, independently recomputed Decimal verifier.",
+  "validated_files": {
+    "__init__.py": "4b86d12a743904166d19a22543a759083151d8d81048e36b634b2837e8737b03",
+    "author.py": "0cb81dd524524beedcee2b32327256836ff0f568e281a1185e79b385e3c0541d",
+    "evaluate.py": "c47bbf437d362c26b78d83073eb829f5292218478a1180cfc691f8bfaaa74413",
+    "expected.json": "a753d6c67e0ab091d4d86f1be96c215e5bcde3570e9a2f8fc7ee35484c6b55a1",
+    "freeze.py": "c0fec45f64f3077ea97cec26ef45c15991f7e2120c77e295cd6f99c1bfb3f608",
+    "inputs/credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+    "inputs/fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+    "inputs/goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+    "inputs/invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+    "inputs/output_contract.json": "a173cb6881aa6cd298049dbbc3831cba20a986067a112ab3acf576b54a81c0bf",
+    "inputs/payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+    "inputs/purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+    "inputs/rules.json": "67b739dd1f23449ce231709b68f6eb239782ee9d06ae0c7b8cdf8882be70a310",
+    "inputs/suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce",
+    "public_spec.py": "1610ada315ad10c43565f85fa90666b4f080b7cf551389ef416ae15b3eb180fd",
+    "rubric.json": "ad665b7f01af80ffc3b382235bfdd46ee2d3b1252cd56deacbaa813d00c40821",
+    "task_prompt.txt": "dac646e38eddceab5a93d9c7cb1538296ff2c8dfd5c5ffbbeb2cb89192441fe9",
+    "validate.py": "c36c7a1320743543167e2aa0b2e56e7673b9714e341422624c2b3ebc3105eade"
+  }
+}
