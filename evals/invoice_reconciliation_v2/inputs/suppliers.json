@@ -1,0 +1,22 @@
+[
+  {
+    "record_id": "SUP-A",
+    "name": "Fictional Asterquill Components",
+    "synthetic": true
+  },
+  {
+    "record_id": "SUP-B",
+    "name": "Fictional Brambleecho Office",
+    "synthetic": true
+  },
+  {
+    "record_id": "SUP-C",
+    "name": "Fictional Copperlark Goods",
+    "synthetic": true
+  },
+  {
+    "record_id": "SUP-D",
+    "name": "Fictional Dawnkestrel",
+    "synthetic": true
+  }
+]

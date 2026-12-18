@@ -1,0 +1,32 @@
+[
+  {
+    "record_id": "FX-USD-01",
+    "currency": "USD",
+    "effective_date": "2026-11-01",
+    "usd_per_major": "1"
+  },
+  {
+    "record_id": "FX-EUR-01",
+    "currency": "EUR",
+    "effective_date": "2026-11-01",
+    "usd_per_major": "1.1000"
+  },
+  {
+    "record_id": "FX-EUR-15",
+    "currency": "EUR",
+    "effective_date": "2026-11-15",
+    "usd_per_major": "1.1250"
+  },
+  {
+    "record_id": "FX-JPY-01",
+    "currency": "JPY",
+    "effective_date": "2026-11-01",
+    "usd_per_major": "0.0065"
+  },
+  {
+    "record_id": "FX-KWD-01",
+    "currency": "KWD",
+    "effective_date": "2026-11-01",
+    "usd_per_major": "3.25"
+  }
+]

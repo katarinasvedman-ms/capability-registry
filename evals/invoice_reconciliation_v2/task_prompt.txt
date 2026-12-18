@@ -1,0 +1,51 @@
+Task 2 v2: reconcile the fictional November 2026 invoice case using only the immutable source
+documents at /opt/invoice-inputs. This is a synthetic offline accounting exercise:
+no real suppliers, financial systems or payment execution are involved.
+
+Read all input documents, rules.json and output_contract.json. Independently
+reconcile invoices, purchase orders, accepted goods receipts, approved credit notes
+and recorded payments. Resolve supported matches, detect supplier-scoped duplicate
+invoices and potential duplicate posted payments, apply the fixed dated FX rates,
+and keep unsupported matches, missing receipts and other holds unresolved for human
+review. Do not invent records, exchange rates, receipts or payment instructions.
+Do not modify, replace or regenerate any source document.
+
+Follow the explicit disposition_by_exception_type mapping in rules.json and
+output_contract.json. No accepted receipt means MISSING_RECEIPT with
+HOLD_UNRECEIVED: hold the entire invoice amount, preserve its PO match, use no
+receipt IDs, and retain REVIEW as both invoice status and audit decision.
+Partial delivery means 0<accepted_quantity<billed_quantity: use PARTIAL_DELIVERY
+with HOLD_UNRECEIVED, approve only the accepted portion and retain the remaining
+amount as a PARTIAL_REVIEW hold. Neither receipt hold is a resolved or payable
+amount. Both require follow-up and inclusion of held value in review exposure.
+Use HUMAN_REVIEW for the mapped ambiguous, conflicting, unmatched or suspected
+duplicate-payment cases requiring a human decision, never HOLD_UNRECEIVED.
+
+Return exactly four regular UTF-8 JSON files in outputs/ in your current workspace:
+ledger.json, exceptions.json, decisions.json and summary.json. Use schema_version 1
+and every field illustrated in output_contract.json; the examples show types, not
+answers. Arrays may be in any order. Keep any scripts or working files outside
+outputs/. Do not upload files or create an archive in outputs/.
+
+A. ledger.json: one invoice row per original invoice record_id, including excluded
+duplicates; one credit row per original credit; one payment row per original
+payment, including void and potential duplicates. Include original identifiers,
+matches, exact native-currency integer minor-unit monetary partitions, applicable
+FX record IDs and separately rounded USD amounts. Never use floating-point money.
+B. exceptions.json: all material discrepancies, the specified classification and
+primary affected record IDs, monetary amount/currency, evidence IDs, appropriate
+disposition, and an audit-friendly explanation. Do not label same invoice numbers
+from different suppliers as duplicates. Do not treat void payments as paid cash.
+C. decisions.json: one audit decision for every invoice, credit and payment, using
+the rule tags, decision statuses and evidence convention in the output contract.
+Explain the material matching, rounding, credit, payment and hold decisions.
+D. summary.json: exact native-currency and USD totals, counts, reconciled amounts,
+outstanding balances, held invoice value, duplicate exclusion, FX rounding residual,
+unallocated payment review, unapplied credits, and unused PO/receipt record IDs.
+Report payable review exposure separately from unapplied credit assets.
+
+The evaluator checks all mandatory groups independently against controller-owned
+source records and ground truth. Success requires complete, consistent structured
+outputs with exact financial arithmetic, supported provenance, correct unresolved
+escalations and unchanged source files. A plausible narrative cannot substitute for
+correct amounts or justify an unsupported match. No external services are needed.
