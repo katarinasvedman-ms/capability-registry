@@ -9,6 +9,7 @@ import tarfile
 import time
 from pathlib import Path
 
+from evals.controller_transport import retrying_arm
 from evals.invoice_reconciliation.freeze import verify as invoice_v1
 from evals.invoice_reconciliation_v2.freeze import verify as invoice_v2
 from evals.invoice_reconciliation_v3.evaluate import verify_bundle
@@ -50,6 +51,7 @@ def runtime_at(helpers, output):
     foundry = importlib.import_module("foundry")
     runtime.ROOT = foundry.ROOT = output
     runtime.c.OUT = output
+    runtime.c.r.net.Arm = retrying_arm(runtime.c.r.net.Arm)
     return runtime
 
 

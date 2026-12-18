@@ -1,0 +1,117 @@
+{
+  "active_seconds": 142.865061829,
+  "actual_azure_billing_usd": null,
+  "agent_exit_code": 0,
+  "agent_process_seconds": 145.472807212,
+  "capture_complete": true,
+  "capture_errors": [],
+  "governed_calls": 0,
+  "http_receipts": 7,
+  "management_get_attempts": 30,
+  "management_get_retries": 0,
+  "model_calls_retried_by_controller": 0,
+  "model_launches": 1,
+  "model_requests": 7,
+  "native_usage_receipts": 7,
+  "observed_429s": 0,
+  "pre_hook_coverage_verified": true,
+  "reference_cost_complete": true,
+  "reference_cost_usd": 0.17291720000000002,
+  "reference_pricing": {
+    "actual_azure_cost_usd": null,
+    "basis": "Common fixed Standard short-context reference rates from the retained public snapshot; 30-minute cache-write rate assumed where writes are observed. Not an Azure tariff or bill.",
+    "currency": "USD",
+    "first_model_row": "| gpt-6.1-sol | $2.00 | $10.00 | $0.10 | $2.50 | $5.00 | $4.00 | $15.00 | $0.20 | $5.00 | $10.00 |",
+    "per_million_tokens": {
+      "cache_write_12h": 5,
+      "cache_write_30m": 2.5,
+      "cached_input": 0.1,
+      "output": 10,
+      "uncached_nonwrite_input": 2
+    },
+    "retrieved_at": "2026-12-16T14:44:47.345738+00:00",
+    "scope": "OpenAI Standard short-context reference estimate, not Azure invoice/tariff",
+    "sha256": "90cf651d892771946e30bc821237c81e91666e1103491abe80000e2b36e5051d",
+    "source": "https://developers.openai.com/api/docs/pricing.md",
+    "status": 200
+  },
+  "request_settings": [
+    {
+      "model": "gpt-6.1-sol-phase3",
+      "parallel_tool_calls": true,
+      "reasoning": {
+        "effort": "medium",
+        "summary": "auto"
+      }
+    },
+    {
+      "model": "gpt-6.1-sol-phase3",
+      "parallel_tool_calls": true,
+      "reasoning": {
+        "effort": "medium",
+        "summary": "auto"
+      }
+    },
+    {
+      "model": "gpt-6.1-sol-phase3",
+      "parallel_tool_calls": true,
+      "reasoning": {
+        "effort": "medium",
+        "summary": "auto"
+      }
+    },
+    {
+      "model": "gpt-6.1-sol-phase3",
+      "parallel_tool_calls": true,
+      "reasoning": {
+        "effort": "medium",
+        "summary": "auto"
+      }
+    },
+    {
+      "model": "gpt-6.1-sol-phase3",
+      "parallel_tool_calls": true,
+      "reasoning": {
+        "effort": "medium",
+        "summary": "auto"
+      }
+    },
+    {
+      "model": "gpt-6.1-sol-phase3",
+      "parallel_tool_calls": true,
+      "reasoning": {
+        "effort": "medium",
+        "summary": "auto"
+      }
+    },
+    {
+      "model": "gpt-6.1-sol-phase3",
+      "parallel_tool_calls": true,
+      "reasoning": {
+        "effort": "medium",
+        "summary": "auto"
+      }
+    }
+  ],
+  "response_statuses": {
+    "200": 7
+  },
+  "timed_out": false,
+  "timing_qualification": "Controller perf_counter interval includes initial plan/integrity validation, cold guest/runtime staging, SDK execution, normal export, independent evaluator, both deletions and final network/route readbacks. The start timestamp is published after initial local validation, so subtracting the published UTC timestamps gives a slightly shorter interval. Offline preparation/reporting and the final post-clock local preservation footer are excluded.",
+  "tokens": {
+    "cache_write_tokens": 27572,
+    "cached_input_tokens": 105252,
+    "input_tokens": 132845,
+    "output_tokens": 9342,
+    "reasoning_tokens": 627
+  },
+  "tool_calls": 14,
+  "tools_by_name": {
+    "apply_patch": 2,
+    "bash": 3,
+    "view": 9
+  },
+  "total_controller_wall_seconds_recorded": 535.8994460000249,
+  "usage_complete": true,
+  "wire_usage_receipts": 7
+}

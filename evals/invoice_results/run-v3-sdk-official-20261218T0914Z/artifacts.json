@@ -1,0 +1,43 @@
+{
+  "all_hashes_matched_in_independent_evaluator": true,
+  "cleanup": [
+    {
+      "delete_status": 204,
+      "followup_get_status": 404,
+      "private_receipt_sha256": "ad33cad64b4fd7ebdb85868a482003264464b90af9e4d6dc725201b5b16836af",
+      "role": "agent"
+    },
+    {
+      "delete_status": 204,
+      "followup_get_status": 404,
+      "private_receipt_sha256": "e36c65449a31a52d4f4bdc23e4385fc96c012d92d5b782f0a3f48bf2665a7361",
+      "role": "evaluator"
+    }
+  ],
+  "historical_files_hashed": 467,
+  "historical_hashes_unchanged": true,
+  "output_sha256": {
+    "decisions.json": "25ef2abdbbfee2f58d84a56629ea7e17e82820e8db2e0514a20db55212e32ad0",
+    "exceptions.json": "11752293c99ea823e38f853958b55ecd2cf50a235f32dc89c307b0c77ab65bb7",
+    "ledger.json": "2f7cae4a1bbb18bc548aae86a2db0bf6f2132c1fa8aa3534acaed2866b6773ae",
+    "summary.json": "fd17adbdcb090de416434594e72c46d1c738d64d5fed30cc8e53210575e4a193"
+  },
+  "payload_bytes": 907758,
+  "payload_files": 17,
+  "private_evidence_sha256": {
+    "full_metrics": "3f4b2873578325d182483f644fba88f9a08a93af09dad9a7b8379c03a978d6f3",
+    "full_telemetry": "3c091383863f1a91f6e0cdb9487ffcd0d70da026cdbbfecf5c47c7d898c704c3",
+    "official_report": "1195cee133d473a773ad0ca55ec1029d964d44c5b016b7f594409d5bbbbdb807",
+    "original_comparison": "dab7317d1e9ac8444ef3729401dc91bdff6febdaa1a428c6b65fa662ae3b9ca3",
+    "run_state": "dd90bf0aac6ab697598740f0dad02cc4d91d328b28d1af3f351187ececd3b18a",
+    "source_integrity_receipt": "d0220ceb3617a29562569716b7a00080def474c9ca1ac71e28bfee7f09f23bd3"
+  },
+  "raw_cloud_responses_transcripts_archives_and_host_paths_published": false,
+  "raw_four_output_bytes": 51167,
+  "raw_private_export_manifest_bytes": 2982,
+  "raw_private_export_manifest_sha256": "b0244d03f5cacdec65ee8d0ac93c3a794617ed97809417bd34cf2438e1094cba",
+  "recovery_needed": false,
+  "total_bytes_including_manifest": 910740,
+  "total_files_including_manifest": 18,
+  "workspace_archive_sha256": "2faeb3ba35d9be9c5e2b45ebed396e094e1a8c9e48d98b34cf76bfd5c4375094"
+}

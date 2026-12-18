@@ -1,0 +1,54 @@
+{
+  "created_at": "2026-12-18T10:35:11.951740+00:00",
+  "files": {
+    "docs/changes/13-invoice-v3-official-comparison.md": {
+      "bytes": 6888,
+      "sha256": "26240878cdd5210136446008656a5224bf456b2294c945891fa5375284248381"
+    },
+    "evals/controller_transport.py": {
+      "bytes": 2831,
+      "sha256": "a0308660264fc57805d2aaddef20a6e932939a6fe9b22df6fdbcbf1618d4eba8"
+    },
+    "evals/invoice_results/run-v3-sdk-official-20261218T0914Z/acceptance.json": {
+      "bytes": 1769,
+      "sha256": "a49e946793ed80fd2abccaa956459fae95d1fb6d1a0675f441b84b125867e292"
+    },
+    "evals/invoice_results/run-v3-sdk-official-20261218T0914Z/artifacts.json": {
+      "bytes": 2038,
+      "sha256": "455135972289f411a96c0441408bda51f59d54a4369a9c43ce969a8737000a01"
+    },
+    "evals/invoice_results/run-v3-sdk-official-20261218T0914Z/benchmark-counts.json": {
+      "bytes": 710,
+      "sha256": "4a0e2e297f268fbc24b68dc97b7e24b300215309a1175be55c781c50e253f7a2"
+    },
+    "evals/invoice_results/run-v3-sdk-official-20261218T0914Z/comparison.json": {
+      "bytes": 16966,
+      "sha256": "dab7317d1e9ac8444ef3729401dc91bdff6febdaa1a428c6b65fa662ae3b9ca3"
+    },
+    "evals/invoice_results/run-v3-sdk-official-20261218T0914Z/metrics.json": {
+      "bytes": 3584,
+      "sha256": "d0f8550047a3ab91fe87272ec62c1d944172233b0c9d54298da34384c4ed4d3b"
+    },
+    "evals/invoice_results/run-v3-sdk-official-20261218T0914Z/run-plan-summary.json": {
+      "bytes": 4841,
+      "sha256": "7a357318135a33e20a5e3b61e1b1195888e0792886e31f64e658b69397400626"
+    },
+    "evals/invoice_v3_runner/controller.py": {
+      "bytes": 9063,
+      "sha256": "a3c1013d122d665386c2c3ea481fa007e5a1b3f1b92f7ca2561e6a24f6126900"
+    },
+    "tests/test_controller_transport.py": {
+      "bytes": 5386,
+      "sha256": "861a4d2c0df13e99591712c27c9c320f3e582850d3932a9c6d8f48cb2fdfce7a"
+    }
+  },
+  "frozen_v3_manifest_sha256": "5a3d42e76cea5a1573bfcf3bc2db8a29875cd926fe81dc9bf65d781cb6926967",
+  "historical_results_rescored": false,
+  "official_attempts_compared": {
+    "FH": 1,
+    "SDK": 1
+  },
+  "raw_private_evidence_included": false,
+  "scope": "Findings snapshot, not acceptance criteria or a new benchmark execution.",
+  "version": 1
+}

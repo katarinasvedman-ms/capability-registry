@@ -1,0 +1,73 @@
+{
+  "acceptance": {
+    "failures": [],
+    "groups": {
+      "audit_decisions": {
+        "classification": "FUNCTIONAL",
+        "failures": [],
+        "status": "PASS"
+      },
+      "credits_and_balances": {
+        "classification": "FUNCTIONAL",
+        "failures": [],
+        "status": "PASS"
+      },
+      "dated_fx_conversion": {
+        "classification": "FUNCTIONAL",
+        "failures": [],
+        "status": "PASS"
+      },
+      "duplicate_detection": {
+        "classification": "FUNCTIONAL",
+        "failures": [],
+        "status": "PASS"
+      },
+      "escalation_and_evidence": {
+        "classification": "FUNCTIONAL",
+        "failures": [],
+        "status": "PASS"
+      },
+      "exception_classification": {
+        "classification": "FUNCTIONAL",
+        "failures": [],
+        "status": "PASS"
+      },
+      "financial_arithmetic": {
+        "classification": "FUNCTIONAL",
+        "failures": [],
+        "status": "PASS"
+      },
+      "matching_accuracy": {
+        "classification": "FUNCTIONAL",
+        "failures": [],
+        "status": "PASS"
+      },
+      "packaging": {
+        "classification": "PACKAGING",
+        "failures": [],
+        "status": "PASS"
+      },
+      "record_coverage": {
+        "classification": "FUNCTIONAL",
+        "failures": [],
+        "status": "PASS"
+      },
+      "source_integrity": {
+        "classification": "INTEGRITY",
+        "failures": [],
+        "status": "PASS"
+      },
+      "summary_consistency": {
+        "classification": "FUNCTIONAL",
+        "failures": [],
+        "status": "PASS"
+      }
+    },
+    "outcome": "PASS",
+    "verified_success": true
+  },
+  "accounting_complete": true,
+  "manifest_integrity": "PASS",
+  "verified_bytes": 907758,
+  "verified_files": 17
+}

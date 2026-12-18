@@ -1,0 +1,28 @@
+{
+  "basis": "Original scheduled attempts; not distinct task counts or pooled acceptance versions.",
+  "earlier_benchmarks": [
+    {
+      "FH": 5,
+      "SDK": 5,
+      "report": "docs/changes/09-sdk-agent-and-fh-comparison.md",
+      "task": "release-1842 repair"
+    },
+    {
+      "FH": 5,
+      "SDK": 5,
+      "report": "docs/changes/10-invoice-reconciliation-benchmark.md",
+      "task": "invoice v1"
+    }
+  ],
+  "earlier_total_per_harness": {
+    "FH": 10,
+    "SDK": 10
+  },
+  "invoice_v3_official_comparison": {
+    "FH": 1,
+    "SDK": 1
+  },
+  "no_historical_rescoring": true,
+  "original_aborted_sdk_and_supporting_0847Z_result_preserved_separately": true,
+  "versions_must_not_be_pooled": true
+}

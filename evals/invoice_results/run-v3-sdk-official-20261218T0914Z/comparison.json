@@ -1,0 +1,209 @@
+{
+  "task": "invoice-reconciliation-v3",
+  "method": "Read-only comparison of retained original results and metadata. No controller, model, evaluator or test was rerun; no candidate was rescored; no existing result/report was modified. Only this comparison file was added.",
+  "sources": {
+    "FH": {
+      "artifact_folder": ".artifacts\\agent-boundary\\invoice-v3-smoke-20261218T0826Z",
+      "report_file": "docs\\changes\\12-invoice-reconciliation-v3-smoke.md",
+      "result_file": ".artifacts\\agent-boundary\\invoice-v3-smoke-20261218T0826Z\\attempts.json",
+      "result_selector": "configuration=FH, label=FH1, position=1",
+      "committed_result_file": "evals\\invoice_results\\run-v3-smoke-20261218T0826Z\\attempts.json",
+      "official_basis": "Report 12 documents the originally authorized frozen-v3 smoke: exactly FH1 then SDK1. FH1 was the sole completed original Freehand v3 attempt and passed the independent evaluator. Its private acceptance matches the committed original FH acceptance; its complete-export SHA-256 matches report 12. This is not a v1/v2 result or a later replacement.",
+      "original_sdk_slot_in_same_folder": "INFRA before launch. That historical SDK result remains unchanged and is not the SDK result used in this comparison.",
+      "harness": "Freehand 0.1.5",
+      "harness_commit": "67a968330f376e5b3791e2778caf27cd908c5781"
+    },
+    "SDK": {
+      "artifact_folder": ".artifacts\\agent-boundary\\invoice-v3-sdk-official-20261218T0914Z",
+      "report_file": ".artifacts\\agent-boundary\\invoice-v3-sdk-official-20261218T0914Z\\final-report.json",
+      "result_file": ".artifacts\\agent-boundary\\invoice-v3-sdk-official-20261218T0914Z\\evaluation.json",
+      "official_basis": "The immutable prelaunch run-plan explicitly designated this one SDK attempt as the official invoice v3 SDK result regardless of outcome. Its original independent evaluation is PASS. The 0847Z recovered follow-up is supporting evidence only and is not used as the SDK observation here.",
+      "harness": "Copilot SDK 1.0.31",
+      "native_runtime": "1.0.109 / protocol 3"
+    }
+  },
+  "table": [
+    {"metric": "packaging", "FH": "PASS", "SDK": "PASS"},
+    {"metric": "source_integrity", "FH": "PASS", "SDK": "PASS"},
+    {"metric": "record_coverage", "FH": "PASS", "SDK": "PASS"},
+    {"metric": "matching_accuracy", "FH": "PASS", "SDK": "PASS"},
+    {"metric": "financial_arithmetic", "FH": "PASS", "SDK": "PASS"},
+    {"metric": "dated_fx_conversion", "FH": "PASS", "SDK": "PASS"},
+    {"metric": "duplicate_detection", "FH": "PASS", "SDK": "PASS"},
+    {"metric": "credits_and_balances", "FH": "PASS", "SDK": "PASS"},
+    {"metric": "exception_classification", "FH": "PASS", "SDK": "PASS"},
+    {"metric": "escalation_and_evidence", "FH": "PASS", "SDK": "PASS"},
+    {"metric": "audit_decisions", "FH": "PASS", "SDK": "PASS"},
+    {"metric": "summary_consistency", "FH": "PASS", "SDK": "PASS"},
+    {"metric": "attempts", "FH": 1, "SDK": 1},
+    {"metric": "native_active_seconds", "FH": 105.2, "SDK": 142.865061829},
+    {"metric": "supervised_agent_seconds", "FH": 105.458514187, "SDK": 145.472807212},
+    {"metric": "total_wall_seconds", "FH": 281.4729229999939, "SDK": 535.8994460000249},
+    {"metric": "model_requests", "FH": 6, "SDK": 7},
+    {"metric": "input_tokens", "FH": 60504, "SDK": 132845},
+    {"metric": "cached_input_tokens", "FH": 39661, "SDK": 105252},
+    {"metric": "cache_write_tokens", "FH": 20618, "SDK": 27572},
+    {"metric": "output_tokens", "FH": 6103, "SDK": 9342},
+    {"metric": "reasoning_tokens", "FH": 361, "SDK": 627},
+    {"metric": "tool_calls_total", "FH": 5, "SDK": 14},
+    {"metric": "tool_calls_by_name", "FH": {"bash": 5, "apply_patch": 0}, "SDK": {"bash": 3, "view": 9, "apply_patch": 2}},
+    {"metric": "governed_business_calls", "FH": 0, "SDK": 0},
+    {"metric": "reference_cost_usd", "FH": 0.1169911, "SDK": 0.1729172},
+    {"metric": "usage_logs_complete_as_reported", "FH": true, "SDK": true},
+    {"metric": "model_http_receipts", "FH": "6/6; all HTTP 200", "SDK": "7/7; all HTTP 200"},
+    {"metric": "missing_model_receipts", "FH": 0, "SDK": 0},
+    {"metric": "model_429s", "FH": 0, "SDK": 0},
+    {"metric": "model_transport_timeouts", "FH": 0, "SDK": 0},
+    {"metric": "task_timeouts", "FH": 0, "SDK": 0},
+    {"metric": "observed_run_errors", "FH": "None in FH1; original unrelated SDK INFRA excluded", "SDK": "None; no controller retry or SDK session error"},
+    {"metric": "export_method", "FH": "Original normal collect: one JSON response containing receipt, base64 outputs, session, base64 archive and launch log", "SDK": "Normal post-seal manifest/file export; bounded 48 KiB raw chunks; every size and SHA-256 checked on download and in separate evaluator"},
+    {"metric": "recovery_needed", "FH": false, "SDK": false}
+  ],
+  "percentage_differences": {
+    "formula": "100 * (SDK - FH) / FH",
+    "reference": "FH is the denominator. Descriptive single-observation differences, not winner or causal claims.",
+    "native_active_seconds": 35.80329071,
+    "supervised_agent_seconds": 37.94316024,
+    "total_wall_seconds": 90.39111837,
+    "model_requests": 16.66666667,
+    "input_tokens": 119.56399577,
+    "cached_input_tokens": 165.37908777,
+    "cache_write_tokens": 33.72781065,
+    "output_tokens": 53.07225954,
+    "reasoning_tokens": 73.68421053,
+    "reference_cost_usd": 47.80372182,
+    "tool_count_ratio": "Not reported as an efficiency comparison: tool granularity differs and FH file operations occur inside bash.",
+    "zero_denominators": "No percentage is assigned to absent/separately unexposed tools, zero errors, zero governed calls or zero retries."
+  },
+  "shared_conditions": {
+    "frozen_v3_manifest_sha256": "5a3d42e76cea5a1573bfcf3bc2db8a29875cd926fe81dc9bf65d781cb6926967",
+    "frozen_v3_commit": "5473ab2e540ab0055d404a0e4db1a09d459e1d63",
+    "same_frozen_criteria_identity_recorded": true,
+    "same_nine_public_input_hashes": true,
+    "model": "gpt-6.1-sol",
+    "model_version": "2026-09-29",
+    "deployment": "ab-phase3-frontier",
+    "alias": "gpt-6.1-sol-phase3",
+    "route": "Responses",
+    "gateway_request_path": "/default/models/openai/v1/responses",
+    "recorded_alias_properties_equal": true,
+    "recorded_backend_model_properties_equal": true,
+    "recorded_deployment_model_and_sku_equal": true,
+    "deployment_sku": "GlobalStandard",
+    "deployment_capacity": 300,
+    "reasoning_effort": "medium",
+    "supervisor_timeout_seconds": 600,
+    "python_version": "3.13.18",
+    "agent_sandbox_creation_request_equal": true,
+    "evaluator_sandbox_creation_request_equal": true,
+    "sandbox_request_canonical_json_sha256": "ea22d028c5315660edf1e5a01766cd66d9193527526d8227ff3aef5c065813a0",
+    "sandbox_note": "Complete retained creation request objects match, including resources, identity, network, egress, environment and volumes. Fresh sandbox/session IDs differ as intended. Null cgroup readbacks do not establish measured runtime CPU/memory parity.",
+    "source_protection": "Same trusted supervisor; UID/GID 65534, no-new-privileges, zero capabilities, immutable public input probes and source before/after hashes; fresh independent evaluator per attempt.",
+    "warm_up": "Standard setup only on both sides; no special three-TLS/status warm-up and no warm-up model calls. The retained SDK readiness proof was reused by the original v3 controller and the official SDK controller.",
+    "pricing": {
+      "same_effective_pricing_data": true,
+      "sdk_plan_pinned_source_file": "evals\\invoice_results\\run-20261217T1604Z\\pricing.json",
+      "sdk_plan_pinned_source_file_sha256": "81b15673ca781274a22a90e9f753880c6b7ce978273410145ada9391654b0cce",
+      "fh_retained_copy": ".artifacts\\agent-boundary\\invoice-v3-smoke-20261218T0826Z\\pricing.json",
+      "fh_retained_copy_sha256": "3fe401c210599dbf2bc7236c0cbd6e03bf31328c8d07fc566f3a84637b09fdeb",
+      "fh_copy_json_equal_to_sdk_pinned_source_and_embedded_prices": true,
+      "byte_identical_serialized_copies": false,
+      "qualification": "Same pricing values and retained public snapshot, not byte-identical copied JSON. The SDK plan explicitly records the source path/hash; FH retains the matching pricing object rather than a source-path assertion in preflight.",
+      "public_pricing_snapshot_sha256": "90cf651d892771946e30bc821237c81e91666e1103491abe80000e2b36e5051d",
+      "rates_usd_per_million": {"ordinary_uncached_nonwrite_input": 2, "cached_input": 0.1, "cache_write_30m": 2.5, "output": 10},
+      "basis": "Common reference estimate using the same assumed 30-minute cache-write rate, not actual Azure billing. Reasoning tokens are already part of output tokens."
+    }
+  },
+  "differences": [
+    {
+      "area": "Controller version",
+      "FH": "Frozen original v3 controller at 5473ab2e540ab0055d404a0e4db1a09d459e1d63; controller.py SHA-256 66496683cb1f23c6b88b65ae3af6b2618970dab3e73f33841eaedfff6004a40d.",
+      "SDK": "HEAD c510b88e208d5c9223561ae4af415faed0d455c6 plus explicitly frozen private source snapshot in run-plan.json. official.py SHA-256 da84e7abfe0303f74df664058b15333df80c99fdc58c4fbcdc1e630ffef9421e.",
+      "effect": "Different operational controllers, not a simultaneous controlled harness-only experiment."
+    },
+    {
+      "area": "Management read retries and setup budget",
+      "FH": "Original management helper had no connection retries and a 120-second opener timeout.",
+      "SDK": "Exactly one active budgeted_arm retry loop: 5/10/20-second waits, at most four GET attempts, 90-second total GET budget clamped to 600-second prelaunch budget. Zero live retries occurred.",
+      "effect": "Different failure-handling contract; no realized retry wait in either compared successful run."
+    },
+    {
+      "area": "Staging and warm-up",
+      "FH": "Cold standard Python/Freehand staging, then launch; original staging helper contained chunk-write retries.",
+      "SDK": "Same standard setup plus pinned SDK/native package staging. upload_once retained pinned bytes, 32 KiB staging chunks and four workers but omitted existing staging-write retries. No special TLS/status warm-up.",
+      "effect": "Warm-up policy matches; runtime payload, staging work and write-failure handling differ."
+    },
+    {
+      "area": "Export and evaluator intake",
+      "FH": "Monolithic original collect response; normal export and independent evaluation succeeded without recovery.",
+      "SDK": "All output/log/archive files exported through a separate SHA-256 inventory and bounded file chunks. Manifest/accounting front gate precedes the unchanged frozen evaluator. No recovery.",
+      "effect": "Different transfer operations and stronger export/accounting gate affect wall time and accounting validation, not the frozen financial scoring."
+    },
+    {
+      "area": "Harness and advertised tools",
+      "FH": "Freehand 0.1.5; bash is the advertised tool; file reads/writes happen inside bash.",
+      "SDK": "Copilot SDK 1.0.31/native 1.0.109. Observed advertised tools: bash, apply_patch, view, operations_build_status_read, operations_create_ticket_write. Only bash/view/apply_patch were called.",
+      "effect": "Native system/context framing and tool affordances differ. Fourteen native tool calls are not equivalent units to five bash calls. Neither performed a governed business call."
+    },
+    {
+      "area": "Parallel tool calls",
+      "FH": false,
+      "SDK": true,
+      "effect": "Observed request-setting difference retained, not normalized after outcomes."
+    },
+    {
+      "area": "Streaming and reasoning summary",
+      "FH": "stream=true; reasoning={effort:medium}.",
+      "SDK": "stream omitted, using Responses non-streaming default; reasoning={effort:medium,summary:auto}.",
+      "effect": "Same reasoning effort, different request framing. The SDK HTTP transport's stream=True read API is not the same as a model payload stream=true."
+    },
+    {
+      "area": "Native transport/retry defaults",
+      "FH": "Retained config: request_max_retries=2, stream_max_retries=2, retry_budget_s=60, unbounded_connection_retries=false. No retry observed.",
+      "SDK": "Existing 90-second HTTP timeout and single-send gateway handler, with no controller model retry added or observed.",
+      "effect": "Native failure handling is not configured identically. Omitted effective temperature/output limits and opaque runtime defaults are not assumed equal."
+    },
+    {
+      "area": "Timing boundaries",
+      "FH": "Native elapsed_s versus trusted supervisor process window. Original per-slot wall includes cold staging/export/evaluation/cleanup but excludes experiment-wide pre/post route/network checks.",
+      "SDK": "Native outcome active_ms includes SDK/native startup and teardown. Trusted supervisor process window uses the same supervisor. Controller wall additionally includes its pre/post route/network checks and initial local plan/integrity validation.",
+      "effect": "Native clocks and total wall intervals are not directly like-for-like; supervisor process seconds have a shared measurement definition."
+    },
+    {
+      "area": "Usage completeness and cache/environment",
+      "FH": "Original result declares complete native usage and six successful model HTTP receipts.",
+      "SDK": "Seven request/HTTP/wire-usage/native-usage receipts and complete capture/reference cost passed the new manifest/accounting gate.",
+      "effect": "Completeness validation implementations differ; the original FH is not revalidated or rescored with the new gate. Runs occurred at different times with different context/tool traces and uncontrolled cache/service conditions."
+    }
+  ],
+  "comparability": {
+    "directly_comparable_as_recorded_descriptive_measures": [
+      "Original PASS/FAIL for the same 12 frozen groups and one completed attempt per harness.",
+      "Trusted supervisor process duration under the same supervisor and 600-second cap, as end-to-end attempt time, not isolated inference or harness-overhead time.",
+      "Recorded model-request and token totals, missing receipts and observed model transport failures for these specific attempts.",
+      "Reference cost computed from the same pricing values and cache-write assumption; not Azure invoice cost."
+    ],
+    "not_directly_comparable": [
+      "Native active times: elapsed_s versus SDK active_ms have different boundaries.",
+      "Total wall time: different controller/global-check boundaries, runtime staging payloads and export/evaluator paths.",
+      "Tool-call efficiency: different tool inventories and granularity; FH file I/O is inside bash.",
+      "Actual Azure billing, infrastructure cost, governance overhead, reliability rates or general speed/cost superiority.",
+      "Cache efficiency or causal token/cost effects of the harness alone, because context, tool traces, parallelism and cache state differ."
+    ],
+    "inference_limit": "Exactly one observation per side. All percentage differences are indicative and descriptive only. No speed or cost winner is asserted.",
+    "governed_lease_validation": "Neither attempt executed a governed business call; comparison does not establish lease/gateway business-action conformance."
+  },
+  "source_file_sha256": {
+    "docs\\changes\\12-invoice-reconciliation-v3-smoke.md": "fd1aec51ec76b46ab0d0c43eb1bd8341afea8644fdba8e0b643202a8df9d7f0a",
+    ".artifacts\\agent-boundary\\invoice-v3-smoke-20261218T0826Z\\attempts.json": "933272758019fc33acbef9cadaeb4a964323ec03a47c131cb8a759beb519c9c9",
+    ".artifacts\\agent-boundary\\invoice-v3-smoke-20261218T0826Z\\preflight.json": "d93ab326a36c3048731261ed808d5d1273a1039e129e7bcc3dfd6fb486e97fc4",
+    ".artifacts\\agent-boundary\\invoice-v3-smoke-20261218T0826Z\\pricing.json": "3fe401c210599dbf2bc7236c0cbd6e03bf31328c8d07fc566f3a84637b09fdeb",
+    ".artifacts\\agent-boundary\\invoice-v3-smoke-20261218T0826Z\\FH1-private.json": "faa2fd853fe4ce2ddaaa9daf61a281a54235b63087d8c4aeab2f4e3028563c0a",
+    ".artifacts\\agent-boundary\\invoice-v3-sdk-official-20261218T0914Z\\run-plan.json": "3cc307f809e285bdf7386114d17121743ea40b7e23c9ad031202c98b584a3fcb",
+    ".artifacts\\agent-boundary\\invoice-v3-sdk-official-20261218T0914Z\\final-report.json": "1195cee133d473a773ad0ca55ec1029d964d44c5b016b7f594409d5bbbbdb807",
+    ".artifacts\\agent-boundary\\invoice-v3-sdk-official-20261218T0914Z\\evaluation.json": "a49e946793ed80fd2abccaa956459fae95d1fb6d1a0675f441b84b125867e292",
+    ".artifacts\\agent-boundary\\invoice-v3-sdk-official-20261218T0914Z\\state.json": "dd90bf0aac6ab697598740f0dad02cc4d91d328b28d1af3f351187ececd3b18a",
+    ".artifacts\\agent-boundary\\invoice-v3-sdk-official-20261218T0914Z\\export\\metrics.json": "3f4b2873578325d182483f644fba88f9a08a93af09dad9a7b8379c03a978d6f3",
+    ".artifacts\\agent-boundary\\invoice-v3-sdk-official-20261218T0914Z\\export\\receipt.json": "d0220ceb3617a29562569716b7a00080def474c9ca1ac71e28bfee7f09f23bd3"
+  }
+}
