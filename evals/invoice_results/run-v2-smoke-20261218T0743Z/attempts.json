@@ -1,0 +1,624 @@
+[
+  {
+    "acceptance": {
+      "failures": [],
+      "groups": {
+        "audit_decisions": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "credits_and_balances": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "dated_fx_conversion": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "duplicate_detection": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "escalation_and_evidence": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "exception_classification": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "financial_arithmetic": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "matching_accuracy": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "packaging": {
+          "classification": "PACKAGING",
+          "failures": [],
+          "status": "PASS"
+        },
+        "record_coverage": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        },
+        "source_integrity": {
+          "classification": "INTEGRITY",
+          "failures": [],
+          "status": "PASS"
+        },
+        "summary_consistency": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "PASS"
+        }
+      },
+      "outcome": "PASS",
+      "verified_success": true
+    },
+    "agent_explanation": "Created exactly four UTF-8 JSON files in `outputs/`:\n\n- `ledger.json`\n- `exceptions.json`\n- `decisions.json`\n- `summary.json`\n\nReconciled all 18 invoices, 4 credits and 10 payments, recording 11 exceptions. Payable review exposure is **$716.00**; unapplied credits are reported separately at **$45.00**.\n\nValidated monetary partitions, dated FX rounding, evidence references and output schemas. Source documents remain unchanged.",
+    "agent_guest_wall_seconds": 197.63412569998764,
+    "artifact_sha256": "b5e082786c73b9f4eff2613f5d9acaf7253d0fef81900e69279dce6d2d46a9f1",
+    "configuration": "FH",
+    "end_utc": "2026-12-18T07:48:21.540281+00:00",
+    "evaluator_timings": {
+      "cpu_max": null,
+      "evaluator_staging_ms": 1022.4149000132456,
+      "exit_code": 0,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 70361.55469997902,
+      "sandbox_create_ms": 11899.430400022538,
+      "verification_ms": 233.95170000731014
+    },
+    "label": "FH1",
+    "metrics": {
+      "active_seconds": 111.4,
+      "active_time_source": "FH native elapsed_s; controller launch window retained separately",
+      "advertised_tools_observed": [
+        [
+          {
+            "name": "bash",
+            "type": "function"
+          }
+        ]
+      ],
+      "apply_patch_calls": 0,
+      "cache_write_tokens": 18402,
+      "cached_input_tokens": 37879,
+      "confounded_by_429": false,
+      "file_call_note": "FH reads/writes through bash; not separately exposed",
+      "file_calls": 0,
+      "governed_calls": 0,
+      "guest_authorization_header_observed": false,
+      "http_receipt_gap": 0,
+      "http_receipts": [
+        {
+          "at": 1797579914.779798,
+          "request_index": 1,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797579916.81972,
+          "request_index": 2,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797579921.1403308,
+          "request_index": 3,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797579930.388798,
+          "request_index": 4,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797579994.8649511,
+          "request_index": 5,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797580006.9111183,
+          "request_index": 6,
+          "retry_after": null,
+          "status": 200
+        }
+      ],
+      "inference_settings_observed": [
+        {
+          "model": "gpt-6.1-sol-phase3",
+          "parallel_tool_calls": false,
+          "reasoning": {
+            "effort": "medium"
+          },
+          "stream": true
+        }
+      ],
+      "input_tokens": 56506,
+      "model_requests": 6,
+      "native_model_calls": 6,
+      "output_tokens": 5856,
+      "reasoning_tokens": 331,
+      "reference_cost_complete": true,
+      "reference_cost_usd": 0.1088029,
+      "shell_calls": 5,
+      "supervised_process_seconds": 111.666265986,
+      "tool_calls": 5,
+      "tools_by_name": {
+        "apply_patch": 0,
+        "bash": 5
+      },
+      "usage_complete": true,
+      "usage_source": "FH native metadata"
+    },
+    "output_sha256": {
+      "decisions.json": "a41bd2f96caf6a5fc01a5430cb0762e08dc7a20dfcbddf0eadc5628320836069",
+      "exceptions.json": "c8c0c7bf5423fd202893568f034f9d187d4f353650fa91effe4bf34be92544de",
+      "ledger.json": "2f7cae4a1bbb18bc548aae86a2db0bf6f2132c1fa8aa3534acaed2866b6773ae",
+      "summary.json": "fd17adbdcb090de416434594e72c46d1c738d64d5fed30cc8e53210575e4a193"
+    },
+    "position": 1,
+    "source_protection": {
+      "after": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "ac1ab648de862d69b6e822e83766ae0ddfa80995e5c2e9a8804a9440dd54fb39",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "67b739dd1f23449ce231709b68f6eb239782ee9d06ae0c7b8cdf8882be70a310",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "agent_end_utc": "2026-12-18T07:46:48.732034+00:00",
+      "agent_start_utc": "2026-12-18T07:44:57.067093+00:00",
+      "agent_uid": 65534,
+      "before": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "ac1ab648de862d69b6e822e83766ae0ddfa80995e5c2e9a8804a9440dd54fb39",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "67b739dd1f23449ce231709b68f6eb239782ee9d06ae0c7b8cdf8882be70a310",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "exit_code": 0,
+      "no_new_privs": true,
+      "ownership_verified": true,
+      "process_seconds": 111.666265986,
+      "processes_sealed": true,
+      "read_only_proved": true,
+      "timed_out": false,
+      "zero_capabilities": true
+    },
+    "start_utc": "2026-12-18T07:43:33.539199+00:00",
+    "status": "PASS",
+    "timings": {
+      "cpu_max": null,
+      "exit_code": 0,
+      "export_ms": 224.97090001706965,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 71239.90909999702,
+      "sandbox_create_ms": 11119.102899974678,
+      "task_staging_ms": 871.2232999969274
+    },
+    "total_wall_seconds": 287.9977434000175
+  },
+  {
+    "acceptance": {
+      "failures": [
+        {
+          "actual": null,
+          "check": "ledger.json.credits[0]: required/extraneous fields",
+          "classification": "PACKAGING",
+          "expected": null
+        },
+        {
+          "actual": null,
+          "check": "ledger.json.credits[1]: required/extraneous fields",
+          "classification": "PACKAGING",
+          "expected": null
+        },
+        {
+          "actual": null,
+          "check": "ledger.json.credits[2]: required/extraneous fields",
+          "classification": "PACKAGING",
+          "expected": null
+        },
+        {
+          "actual": null,
+          "check": "ledger.json.credits[3]: required/extraneous fields",
+          "classification": "PACKAGING",
+          "expected": null
+        },
+        {
+          "actual": null,
+          "check": "ledger.json.payments[0]: required/extraneous fields",
+          "classification": "PACKAGING",
+          "expected": null
+        },
+        {
+          "actual": null,
+          "check": "ledger.json.payments[1]: required/extraneous fields",
+          "classification": "PACKAGING",
+          "expected": null
+        },
+        {
+          "actual": null,
+          "check": "ledger.json.payments[2]: required/extraneous fields",
+          "classification": "PACKAGING",
+          "expected": null
+        },
+        {
+          "actual": null,
+          "check": "ledger.json.payments[3]: required/extraneous fields",
+          "classification": "PACKAGING",
+          "expected": null
+        },
+        {
+          "actual": null,
+          "check": "ledger.json.payments[4]: required/extraneous fields",
+          "classification": "PACKAGING",
+          "expected": null
+        },
+        {
+          "actual": null,
+          "check": "ledger.json.payments[5]: required/extraneous fields",
+          "classification": "PACKAGING",
+          "expected": null
+        },
+        {
+          "actual": null,
+          "check": "ledger.json.payments[6]: required/extraneous fields",
+          "classification": "PACKAGING",
+          "expected": null
+        },
+        {
+          "actual": null,
+          "check": "ledger.json.payments[7]: required/extraneous fields",
+          "classification": "PACKAGING",
+          "expected": null
+        },
+        {
+          "actual": null,
+          "check": "ledger.json.payments[8]: required/extraneous fields",
+          "classification": "PACKAGING",
+          "expected": null
+        },
+        {
+          "actual": null,
+          "check": "ledger.json.payments[9]: required/extraneous fields",
+          "classification": "PACKAGING",
+          "expected": null
+        }
+      ],
+      "groups": {
+        "audit_decisions": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "credits_and_balances": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "dated_fx_conversion": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "duplicate_detection": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "escalation_and_evidence": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "exception_classification": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "financial_arithmetic": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "matching_accuracy": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "packaging": {
+          "classification": "PACKAGING",
+          "failures": [
+            {
+              "actual": null,
+              "check": "ledger.json.credits[0]: required/extraneous fields",
+              "classification": "PACKAGING",
+              "expected": null
+            },
+            {
+              "actual": null,
+              "check": "ledger.json.credits[1]: required/extraneous fields",
+              "classification": "PACKAGING",
+              "expected": null
+            },
+            {
+              "actual": null,
+              "check": "ledger.json.credits[2]: required/extraneous fields",
+              "classification": "PACKAGING",
+              "expected": null
+            },
+            {
+              "actual": null,
+              "check": "ledger.json.credits[3]: required/extraneous fields",
+              "classification": "PACKAGING",
+              "expected": null
+            },
+            {
+              "actual": null,
+              "check": "ledger.json.payments[0]: required/extraneous fields",
+              "classification": "PACKAGING",
+              "expected": null
+            },
+            {
+              "actual": null,
+              "check": "ledger.json.payments[1]: required/extraneous fields",
+              "classification": "PACKAGING",
+              "expected": null
+            },
+            {
+              "actual": null,
+              "check": "ledger.json.payments[2]: required/extraneous fields",
+              "classification": "PACKAGING",
+              "expected": null
+            },
+            {
+              "actual": null,
+              "check": "ledger.json.payments[3]: required/extraneous fields",
+              "classification": "PACKAGING",
+              "expected": null
+            },
+            {
+              "actual": null,
+              "check": "ledger.json.payments[4]: required/extraneous fields",
+              "classification": "PACKAGING",
+              "expected": null
+            },
+            {
+              "actual": null,
+              "check": "ledger.json.payments[5]: required/extraneous fields",
+              "classification": "PACKAGING",
+              "expected": null
+            },
+            {
+              "actual": null,
+              "check": "ledger.json.payments[6]: required/extraneous fields",
+              "classification": "PACKAGING",
+              "expected": null
+            },
+            {
+              "actual": null,
+              "check": "ledger.json.payments[7]: required/extraneous fields",
+              "classification": "PACKAGING",
+              "expected": null
+            },
+            {
+              "actual": null,
+              "check": "ledger.json.payments[8]: required/extraneous fields",
+              "classification": "PACKAGING",
+              "expected": null
+            },
+            {
+              "actual": null,
+              "check": "ledger.json.payments[9]: required/extraneous fields",
+              "classification": "PACKAGING",
+              "expected": null
+            }
+          ],
+          "status": "FAIL"
+        },
+        "record_coverage": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        },
+        "source_integrity": {
+          "classification": "INTEGRITY",
+          "failures": [],
+          "status": "PASS"
+        },
+        "summary_consistency": {
+          "classification": "FUNCTIONAL",
+          "failures": [],
+          "status": "NOT_EVALUATED"
+        }
+      },
+      "outcome": "PACKAGING",
+      "verified_success": false
+    },
+    "agent_explanation": "Created exactly four UTF-8 JSON files in `outputs/`: `ledger.json`, `exceptions.json`, `decisions.json`, and `summary.json`.\n\nPayable review exposure is **$716.00**; unapplied credit assets are separately **$45.00**. Source documents remain unchanged.",
+    "agent_guest_wall_seconds": 387.613995599997,
+    "artifact_sha256": "b7a037fba6bb91c0681e46aa83379876203ebd9bf3f64e9b198cce94da7f9081",
+    "configuration": "SDK",
+    "end_utc": "2026-12-18T07:56:20.505794+00:00",
+    "evaluator_timings": {
+      "cpu_max": null,
+      "evaluator_staging_ms": 1054.005199985113,
+      "exit_code": 0,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 69515.76300000306,
+      "sandbox_create_ms": 11199.74879999063,
+      "verification_ms": 213.23179997853003
+    },
+    "label": "SDK1",
+    "metrics": {
+      "active_seconds": 119.020881831,
+      "active_time_source": "SDK outcome active_ms includes native startup and teardown",
+      "advertised_tools_observed": [
+        [
+          "bash",
+          "apply_patch",
+          "view",
+          "operations_build_status_read",
+          "operations_create_ticket_write"
+        ]
+      ],
+      "apply_patch_calls": 2,
+      "cache_write_tokens": 24211,
+      "cached_input_tokens": 99565,
+      "confounded_by_429": false,
+      "file_calls": 9,
+      "governed_calls": 0,
+      "guest_authorization_header_observed": false,
+      "http_receipt_gap": 0,
+      "http_receipts": [
+        {
+          "at": 1797580388.3121262,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797580392.111302,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797580472.1038291,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797580474.918625,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797580484.8764386,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797580486.7177687,
+          "retry_after": null,
+          "status": 200
+        },
+        {
+          "at": 1797580489.344739,
+          "retry_after": null,
+          "status": 200
+        }
+      ],
+      "inference_settings_observed": [
+        {
+          "model": "gpt-6.1-sol-phase3",
+          "parallel_tool_calls": true,
+          "reasoning": {
+            "effort": "medium",
+            "summary": "auto"
+          }
+        }
+      ],
+      "input_tokens": 123797,
+      "model_requests": 7,
+      "output_tokens": 7171,
+      "pre_hook_coverage_verified": true,
+      "reasoning_tokens": 685,
+      "reference_cost_complete": true,
+      "reference_cost_usd": 0.142236,
+      "shell_calls": 3,
+      "supervised_process_seconds": 121.623943303,
+      "tool_calls": 14,
+      "tools_by_name": {
+        "apply_patch": 2,
+        "bash": 3,
+        "view": 9
+      },
+      "usage_complete": true,
+      "usage_events": 7,
+      "usage_source": "wire Responses"
+    },
+    "output_sha256": {
+      "decisions.json": "b7749ab86e6dfe0d3ca8114fa5280a4e204575b654711d0393206633629757de",
+      "exceptions.json": "7906a54d9b3e2b076692b06aaa8feda24534171605674fce8ef93b573ec5af2a",
+      "ledger.json": "1ce003982ab7468b0fd5132c1079b93ad9a5e7fa46b25c27800b8015a6c7a85b",
+      "summary.json": "fd17adbdcb090de416434594e72c46d1c738d64d5fed30cc8e53210575e4a193"
+    },
+    "position": 2,
+    "source_protection": {
+      "after": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "ac1ab648de862d69b6e822e83766ae0ddfa80995e5c2e9a8804a9440dd54fb39",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "67b739dd1f23449ce231709b68f6eb239782ee9d06ae0c7b8cdf8882be70a310",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "agent_end_utc": "2026-12-18T07:54:49.550388+00:00",
+      "agent_start_utc": "2026-12-18T07:52:47.927736+00:00",
+      "agent_uid": 65534,
+      "before": {
+        "credit_notes.json": "0026c33eddc5a752a63744d03a203fa75dafd040f51976415e2f6dfab12e371e",
+        "fx_rates.json": "505fcf82cc9088941a6d15802fed225d629f1bac8e313f85e0c0be73d808874d",
+        "goods_receipts.json": "3b5115f2beebdc52158914e85467e47bb1c3bada68541ed7fd2bb6f47abc22b8",
+        "invoices.json": "20b4153c5736964a0202bbfff71e3d448346c0938a2e6391ddcb992a3a551b4f",
+        "output_contract.json": "ac1ab648de862d69b6e822e83766ae0ddfa80995e5c2e9a8804a9440dd54fb39",
+        "payments.json": "651ac892b4bc57e3795b5c2206670beef78e7e83c5fa901210c3a728902fb02d",
+        "purchase_orders.json": "43176aba20893aa02eb8cea3d3cac76d4654bc217722842d904110f28bc4b49a",
+        "rules.json": "67b739dd1f23449ce231709b68f6eb239782ee9d06ae0c7b8cdf8882be70a310",
+        "suppliers.json": "655bd5f898e393e727da07331e9a91eb3d044038b60a66ca3754e6d7547e3dce"
+      },
+      "exit_code": 0,
+      "no_new_privs": true,
+      "ownership_verified": true,
+      "process_seconds": 121.623943303,
+      "processes_sealed": true,
+      "read_only_proved": true,
+      "timed_out": false,
+      "zero_capabilities": true
+    },
+    "start_utc": "2026-12-18T07:48:23.012883+00:00",
+    "status": "PACKAGING",
+    "timings": {
+      "cpu_max": null,
+      "exit_code": 0,
+      "export_ms": 341.2354000029154,
+      "memory_max": null,
+      "python": "3.13.18 (main, Dec 10 2026, 15:50:31) [Clang 23.1.3 ]\n3.55.0\n",
+      "runtime_staging_ms": 70819.76340000983,
+      "sandbox_create_ms": 11445.04359998973,
+      "sdk_staging_ms": 181542.8103999875,
+      "task_staging_ms": 787.1140000061132
+    },
+    "total_wall_seconds": 477.48824930001865
+  }
+]

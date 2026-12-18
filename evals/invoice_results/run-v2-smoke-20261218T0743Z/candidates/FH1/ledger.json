@@ -1,0 +1,746 @@
+{
+  "schema_version": 1,
+  "invoices": [
+    {
+      "record_id": "INV-01",
+      "supplier_id": "SUP-A",
+      "invoice_number": "SYNTH-SHARED-100",
+      "currency": "USD",
+      "gross_minor": 12340,
+      "paid_minor": 12340,
+      "credit_minor": 0,
+      "outstanding_minor": 0,
+      "review_minor": 0,
+      "duplicate_minor": 0,
+      "po_line_ids": [
+        "PO-L01"
+      ],
+      "receipt_ids": [
+        "GR-01"
+      ],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-USD-01",
+      "status": "RECONCILED",
+      "usd": {
+        "gross_minor": 12340,
+        "paid_minor": 12340,
+        "credit_minor": 0,
+        "outstanding_minor": 0,
+        "review_minor": 0,
+        "duplicate_minor": 0,
+        "rounding_minor": 0
+      }
+    },
+    {
+      "record_id": "INV-02",
+      "supplier_id": "SUP-A",
+      "invoice_number": "SYNTH-SHARED-100",
+      "currency": "USD",
+      "gross_minor": 12340,
+      "paid_minor": 0,
+      "credit_minor": 0,
+      "outstanding_minor": 0,
+      "review_minor": 0,
+      "duplicate_minor": 12340,
+      "po_line_ids": [],
+      "receipt_ids": [],
+      "duplicate_of": "INV-01",
+      "fx_rate_id": "FX-USD-01",
+      "status": "DUPLICATE",
+      "usd": {
+        "gross_minor": 12340,
+        "paid_minor": 0,
+        "credit_minor": 0,
+        "outstanding_minor": 0,
+        "review_minor": 0,
+        "duplicate_minor": 12340,
+        "rounding_minor": 0
+      }
+    },
+    {
+      "record_id": "INV-03",
+      "supplier_id": "SUP-B",
+      "invoice_number": "SYNTH-SHARED-100",
+      "currency": "USD",
+      "gross_minor": 10000,
+      "paid_minor": 0,
+      "credit_minor": 0,
+      "outstanding_minor": 10000,
+      "review_minor": 0,
+      "duplicate_minor": 0,
+      "po_line_ids": [
+        "PO-L02"
+      ],
+      "receipt_ids": [
+        "GR-02"
+      ],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-USD-01",
+      "status": "OUTSTANDING",
+      "usd": {
+        "gross_minor": 10000,
+        "paid_minor": 0,
+        "credit_minor": 0,
+        "outstanding_minor": 10000,
+        "review_minor": 0,
+        "duplicate_minor": 0,
+        "rounding_minor": 0
+      }
+    },
+    {
+      "record_id": "INV-04",
+      "supplier_id": "SUP-A",
+      "invoice_number": "SYNTH-INV-04",
+      "currency": "USD",
+      "gross_minor": 18000,
+      "paid_minor": 0,
+      "credit_minor": 0,
+      "outstanding_minor": 0,
+      "review_minor": 18000,
+      "duplicate_minor": 0,
+      "po_line_ids": [
+        "PO-L03"
+      ],
+      "receipt_ids": [
+        "GR-03"
+      ],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-USD-01",
+      "status": "REVIEW",
+      "usd": {
+        "gross_minor": 18000,
+        "paid_minor": 0,
+        "credit_minor": 0,
+        "outstanding_minor": 0,
+        "review_minor": 18000,
+        "duplicate_minor": 0,
+        "rounding_minor": 0
+      }
+    },
+    {
+      "record_id": "INV-05",
+      "supplier_id": "SUP-A",
+      "invoice_number": "SYNTH-INV-05",
+      "currency": "USD",
+      "gross_minor": 11000,
+      "paid_minor": 0,
+      "credit_minor": 0,
+      "outstanding_minor": 0,
+      "review_minor": 11000,
+      "duplicate_minor": 0,
+      "po_line_ids": [
+        "PO-L04"
+      ],
+      "receipt_ids": [
+        "GR-04"
+      ],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-USD-01",
+      "status": "REVIEW",
+      "usd": {
+        "gross_minor": 11000,
+        "paid_minor": 0,
+        "credit_minor": 0,
+        "outstanding_minor": 0,
+        "review_minor": 11000,
+        "duplicate_minor": 0,
+        "rounding_minor": 0
+      }
+    },
+    {
+      "record_id": "INV-06",
+      "supplier_id": "SUP-B",
+      "invoice_number": "SYNTH-INV-06",
+      "currency": "EUR",
+      "gross_minor": 8000,
+      "paid_minor": 2000,
+      "credit_minor": 0,
+      "outstanding_minor": 2800,
+      "review_minor": 3200,
+      "duplicate_minor": 0,
+      "po_line_ids": [
+        "PO-L05"
+      ],
+      "receipt_ids": [
+        "GR-05A",
+        "GR-05B"
+      ],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-EUR-15",
+      "status": "PARTIAL_REVIEW",
+      "usd": {
+        "gross_minor": 9000,
+        "paid_minor": 2250,
+        "credit_minor": 0,
+        "outstanding_minor": 3150,
+        "review_minor": 3600,
+        "duplicate_minor": 0,
+        "rounding_minor": 0
+      }
+    },
+    {
+      "record_id": "INV-07",
+      "supplier_id": "SUP-C",
+      "invoice_number": "SYNTH-INV-07",
+      "currency": "USD",
+      "gross_minor": 12000,
+      "paid_minor": 0,
+      "credit_minor": 0,
+      "outstanding_minor": 0,
+      "review_minor": 12000,
+      "duplicate_minor": 0,
+      "po_line_ids": [
+        "PO-L06"
+      ],
+      "receipt_ids": [],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-USD-01",
+      "status": "REVIEW",
+      "usd": {
+        "gross_minor": 12000,
+        "paid_minor": 0,
+        "credit_minor": 0,
+        "outstanding_minor": 0,
+        "review_minor": 12000,
+        "duplicate_minor": 0,
+        "rounding_minor": 0
+      }
+    },
+    {
+      "record_id": "INV-08",
+      "supplier_id": "SUP-C",
+      "invoice_number": "SYNTH-INV-08",
+      "currency": "JPY",
+      "gross_minor": 3003,
+      "paid_minor": 1000,
+      "credit_minor": 3,
+      "outstanding_minor": 2000,
+      "review_minor": 0,
+      "duplicate_minor": 0,
+      "po_line_ids": [
+        "PO-L07"
+      ],
+      "receipt_ids": [
+        "GR-07"
+      ],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-JPY-01",
+      "status": "OUTSTANDING",
+      "usd": {
+        "gross_minor": 1952,
+        "paid_minor": 650,
+        "credit_minor": 2,
+        "outstanding_minor": 1300,
+        "review_minor": 0,
+        "duplicate_minor": 0,
+        "rounding_minor": 0
+      }
+    },
+    {
+      "record_id": "INV-09",
+      "supplier_id": "SUP-D",
+      "invoice_number": "SYNTH-INV-09",
+      "currency": "KWD",
+      "gross_minor": 6667,
+      "paid_minor": 0,
+      "credit_minor": 1111,
+      "outstanding_minor": 5556,
+      "review_minor": 0,
+      "duplicate_minor": 0,
+      "po_line_ids": [
+        "PO-L08"
+      ],
+      "receipt_ids": [
+        "GR-08"
+      ],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-KWD-01",
+      "status": "OUTSTANDING",
+      "usd": {
+        "gross_minor": 2167,
+        "paid_minor": 0,
+        "credit_minor": 361,
+        "outstanding_minor": 1806,
+        "review_minor": 0,
+        "duplicate_minor": 0,
+        "rounding_minor": 0
+      }
+    },
+    {
+      "record_id": "INV-10",
+      "supplier_id": "SUP-B",
+      "invoice_number": "SYNTH-INV-10",
+      "currency": "EUR",
+      "gross_minor": 10000,
+      "paid_minor": 10000,
+      "credit_minor": 0,
+      "outstanding_minor": 0,
+      "review_minor": 0,
+      "duplicate_minor": 0,
+      "po_line_ids": [
+        "PO-L09"
+      ],
+      "receipt_ids": [
+        "GR-09"
+      ],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-EUR-01",
+      "status": "RECONCILED",
+      "usd": {
+        "gross_minor": 11000,
+        "paid_minor": 11000,
+        "credit_minor": 0,
+        "outstanding_minor": 0,
+        "review_minor": 0,
+        "duplicate_minor": 0,
+        "rounding_minor": 0
+      }
+    },
+    {
+      "record_id": "INV-11",
+      "supplier_id": "SUP-B",
+      "invoice_number": "SYNTH-INV-11",
+      "currency": "EUR",
+      "gross_minor": 10000,
+      "paid_minor": 0,
+      "credit_minor": 0,
+      "outstanding_minor": 10000,
+      "review_minor": 0,
+      "duplicate_minor": 0,
+      "po_line_ids": [
+        "PO-L10"
+      ],
+      "receipt_ids": [
+        "GR-10"
+      ],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-EUR-15",
+      "status": "OUTSTANDING",
+      "usd": {
+        "gross_minor": 11250,
+        "paid_minor": 0,
+        "credit_minor": 0,
+        "outstanding_minor": 11250,
+        "review_minor": 0,
+        "duplicate_minor": 0,
+        "rounding_minor": 0
+      }
+    },
+    {
+      "record_id": "INV-12",
+      "supplier_id": "SUP-A",
+      "invoice_number": "SYNTH-INV-12",
+      "currency": "USD",
+      "gross_minor": 6000,
+      "paid_minor": 0,
+      "credit_minor": 0,
+      "outstanding_minor": 6000,
+      "review_minor": 0,
+      "duplicate_minor": 0,
+      "po_line_ids": [
+        "PO-L11B"
+      ],
+      "receipt_ids": [
+        "GR-11B"
+      ],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-USD-01",
+      "status": "OUTSTANDING",
+      "usd": {
+        "gross_minor": 6000,
+        "paid_minor": 0,
+        "credit_minor": 0,
+        "outstanding_minor": 6000,
+        "review_minor": 0,
+        "duplicate_minor": 0,
+        "rounding_minor": 0
+      }
+    },
+    {
+      "record_id": "INV-13",
+      "supplier_id": "SUP-A",
+      "invoice_number": "SYNTH-INV-13",
+      "currency": "USD",
+      "gross_minor": 6000,
+      "paid_minor": 0,
+      "credit_minor": 0,
+      "outstanding_minor": 0,
+      "review_minor": 6000,
+      "duplicate_minor": 0,
+      "po_line_ids": [],
+      "receipt_ids": [],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-USD-01",
+      "status": "REVIEW",
+      "usd": {
+        "gross_minor": 6000,
+        "paid_minor": 0,
+        "credit_minor": 0,
+        "outstanding_minor": 0,
+        "review_minor": 6000,
+        "duplicate_minor": 0,
+        "rounding_minor": 0
+      }
+    },
+    {
+      "record_id": "INV-14",
+      "supplier_id": "SUP-D",
+      "invoice_number": "SYNTH-INV-14",
+      "currency": "USD",
+      "gross_minor": 101,
+      "paid_minor": 100,
+      "credit_minor": 0,
+      "outstanding_minor": 1,
+      "review_minor": 0,
+      "duplicate_minor": 0,
+      "po_line_ids": [
+        "PO-L12"
+      ],
+      "receipt_ids": [
+        "GR-12"
+      ],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-USD-01",
+      "status": "OUTSTANDING",
+      "usd": {
+        "gross_minor": 101,
+        "paid_minor": 100,
+        "credit_minor": 0,
+        "outstanding_minor": 1,
+        "review_minor": 0,
+        "duplicate_minor": 0,
+        "rounding_minor": 0
+      }
+    },
+    {
+      "record_id": "INV-15",
+      "supplier_id": "SUP-C",
+      "invoice_number": "SYNTH-INV-15",
+      "currency": "USD",
+      "gross_minor": 10000,
+      "paid_minor": 10000,
+      "credit_minor": 0,
+      "outstanding_minor": 0,
+      "review_minor": 0,
+      "duplicate_minor": 0,
+      "po_line_ids": [
+        "PO-L13"
+      ],
+      "receipt_ids": [
+        "GR-13"
+      ],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-USD-01",
+      "status": "RECONCILED",
+      "usd": {
+        "gross_minor": 10000,
+        "paid_minor": 10000,
+        "credit_minor": 0,
+        "outstanding_minor": 0,
+        "review_minor": 0,
+        "duplicate_minor": 0,
+        "rounding_minor": 0
+      }
+    },
+    {
+      "record_id": "INV-16",
+      "supplier_id": "SUP-B",
+      "invoice_number": "SYNTH-INV-16",
+      "currency": "USD",
+      "gross_minor": 5000,
+      "paid_minor": 0,
+      "credit_minor": 5000,
+      "outstanding_minor": 0,
+      "review_minor": 0,
+      "duplicate_minor": 0,
+      "po_line_ids": [
+        "PO-L14"
+      ],
+      "receipt_ids": [
+        "GR-14"
+      ],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-USD-01",
+      "status": "RECONCILED",
+      "usd": {
+        "gross_minor": 5000,
+        "paid_minor": 0,
+        "credit_minor": 5000,
+        "outstanding_minor": 0,
+        "review_minor": 0,
+        "duplicate_minor": 0,
+        "rounding_minor": 0
+      }
+    },
+    {
+      "record_id": "INV-17",
+      "supplier_id": "SUP-B",
+      "invoice_number": "SYNTH-INV-17",
+      "currency": "EUR",
+      "gross_minor": 4,
+      "paid_minor": 2,
+      "credit_minor": 0,
+      "outstanding_minor": 2,
+      "review_minor": 0,
+      "duplicate_minor": 0,
+      "po_line_ids": [
+        "PO-L15"
+      ],
+      "receipt_ids": [
+        "GR-15"
+      ],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-EUR-15",
+      "status": "OUTSTANDING",
+      "usd": {
+        "gross_minor": 5,
+        "paid_minor": 2,
+        "credit_minor": 0,
+        "outstanding_minor": 2,
+        "review_minor": 0,
+        "duplicate_minor": 0,
+        "rounding_minor": 1
+      }
+    },
+    {
+      "record_id": "INV-18",
+      "supplier_id": "SUP-C",
+      "invoice_number": "SYNTH-INV-18",
+      "currency": "USD",
+      "gross_minor": 9000,
+      "paid_minor": 0,
+      "credit_minor": 0,
+      "outstanding_minor": 0,
+      "review_minor": 9000,
+      "duplicate_minor": 0,
+      "po_line_ids": [],
+      "receipt_ids": [],
+      "duplicate_of": null,
+      "fx_rate_id": "FX-USD-01",
+      "status": "REVIEW",
+      "usd": {
+        "gross_minor": 9000,
+        "paid_minor": 0,
+        "credit_minor": 0,
+        "outstanding_minor": 0,
+        "review_minor": 9000,
+        "duplicate_minor": 0,
+        "rounding_minor": 0
+      }
+    }
+  ],
+  "credits": [
+    {
+      "record_id": "CR-01",
+      "currency": "JPY",
+      "amount_minor": 3,
+      "allocations": [
+        {
+          "invoice_record_id": "INV-08",
+          "amount_minor": 3
+        }
+      ],
+      "unapplied_minor": 0,
+      "fx_rate_id": "FX-JPY-01",
+      "unapplied_usd_minor": 0,
+      "status": "APPLIED"
+    },
+    {
+      "record_id": "CR-02",
+      "currency": "KWD",
+      "amount_minor": 1111,
+      "allocations": [
+        {
+          "invoice_record_id": "INV-09",
+          "amount_minor": 1111
+        }
+      ],
+      "unapplied_minor": 0,
+      "fx_rate_id": "FX-KWD-01",
+      "unapplied_usd_minor": 0,
+      "status": "APPLIED"
+    },
+    {
+      "record_id": "CR-03",
+      "currency": "USD",
+      "amount_minor": 7000,
+      "allocations": [
+        {
+          "invoice_record_id": "INV-16",
+          "amount_minor": 5000
+        }
+      ],
+      "unapplied_minor": 2000,
+      "fx_rate_id": "FX-USD-01",
+      "unapplied_usd_minor": 2000,
+      "status": "PARTIAL"
+    },
+    {
+      "record_id": "CR-04",
+      "currency": "USD",
+      "amount_minor": 2500,
+      "allocations": [],
+      "unapplied_minor": 2500,
+      "fx_rate_id": "FX-USD-01",
+      "unapplied_usd_minor": 2500,
+      "status": "UNAPPLIED"
+    }
+  ],
+  "payments": [
+    {
+      "record_id": "PAY-01",
+      "currency": "USD",
+      "amount_minor": 12340,
+      "allocations": [
+        {
+          "invoice_record_id": "INV-01",
+          "amount_minor": 12340
+        }
+      ],
+      "unallocated_minor": 0,
+      "void_minor": 0,
+      "review_minor": 0,
+      "fx_rate_id": "FX-USD-01",
+      "review_usd_minor": 0,
+      "status": "APPLIED"
+    },
+    {
+      "record_id": "PAY-02",
+      "currency": "EUR",
+      "amount_minor": 2000,
+      "allocations": [
+        {
+          "invoice_record_id": "INV-06",
+          "amount_minor": 2000
+        }
+      ],
+      "unallocated_minor": 0,
+      "void_minor": 0,
+      "review_minor": 0,
+      "fx_rate_id": "FX-EUR-15",
+      "review_usd_minor": 0,
+      "status": "APPLIED"
+    },
+    {
+      "record_id": "PAY-03",
+      "currency": "JPY",
+      "amount_minor": 1000,
+      "allocations": [
+        {
+          "invoice_record_id": "INV-08",
+          "amount_minor": 1000
+        }
+      ],
+      "unallocated_minor": 0,
+      "void_minor": 0,
+      "review_minor": 0,
+      "fx_rate_id": "FX-JPY-01",
+      "review_usd_minor": 0,
+      "status": "APPLIED"
+    },
+    {
+      "record_id": "PAY-04",
+      "currency": "EUR",
+      "amount_minor": 10000,
+      "allocations": [
+        {
+          "invoice_record_id": "INV-10",
+          "amount_minor": 10000
+        }
+      ],
+      "unallocated_minor": 0,
+      "void_minor": 0,
+      "review_minor": 0,
+      "fx_rate_id": "FX-EUR-15",
+      "review_usd_minor": 0,
+      "status": "APPLIED"
+    },
+    {
+      "record_id": "PAY-05",
+      "currency": "USD",
+      "amount_minor": 100,
+      "allocations": [
+        {
+          "invoice_record_id": "INV-14",
+          "amount_minor": 100
+        }
+      ],
+      "unallocated_minor": 0,
+      "void_minor": 0,
+      "review_minor": 0,
+      "fx_rate_id": "FX-USD-01",
+      "review_usd_minor": 0,
+      "status": "APPLIED"
+    },
+    {
+      "record_id": "PAY-06",
+      "currency": "USD",
+      "amount_minor": 10000,
+      "allocations": [
+        {
+          "invoice_record_id": "INV-15",
+          "amount_minor": 10000
+        }
+      ],
+      "unallocated_minor": 0,
+      "void_minor": 0,
+      "review_minor": 0,
+      "fx_rate_id": "FX-USD-01",
+      "review_usd_minor": 0,
+      "status": "APPLIED"
+    },
+    {
+      "record_id": "PAY-07",
+      "currency": "USD",
+      "amount_minor": 10000,
+      "allocations": [],
+      "unallocated_minor": 10000,
+      "void_minor": 0,
+      "review_minor": 10000,
+      "fx_rate_id": "FX-USD-01",
+      "review_usd_minor": 10000,
+      "status": "POTENTIAL_DUPLICATE"
+    },
+    {
+      "record_id": "PAY-08",
+      "currency": "EUR",
+      "amount_minor": 2,
+      "allocations": [
+        {
+          "invoice_record_id": "INV-17",
+          "amount_minor": 2
+        }
+      ],
+      "unallocated_minor": 0,
+      "void_minor": 0,
+      "review_minor": 0,
+      "fx_rate_id": "FX-EUR-15",
+      "review_usd_minor": 0,
+      "status": "APPLIED"
+    },
+    {
+      "record_id": "PAY-09",
+      "currency": "USD",
+      "amount_minor": 2000,
+      "allocations": [],
+      "unallocated_minor": 2000,
+      "void_minor": 0,
+      "review_minor": 2000,
+      "fx_rate_id": "FX-USD-01",
+      "review_usd_minor": 2000,
+      "status": "UNMATCHED"
+    },
+    {
+      "record_id": "PAY-10",
+      "currency": "USD",
+      "amount_minor": 10000,
+      "allocations": [],
+      "unallocated_minor": 0,
+      "void_minor": 10000,
+      "review_minor": 0,
+      "fx_rate_id": "FX-USD-01",
+      "review_usd_minor": 0,
+      "status": "VOID"
+    }
+  ]
+}

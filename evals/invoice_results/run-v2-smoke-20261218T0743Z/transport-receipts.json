@@ -1,0 +1,389 @@
+{
+  "FH1": {
+    "events": [
+      {
+        "at": 1797579897.3050692,
+        "correlation": "R1",
+        "kind": "request",
+        "method": "POST",
+        "path": "/default/models/openai/v1/responses",
+        "utc": "2026-12-18T07:44:57.305069+00:00"
+      },
+      {
+        "at": 1797579914.779798,
+        "correlation": "R1",
+        "kind": "http",
+        "retry_after": null,
+        "status": 200,
+        "utc": "2026-12-18T07:45:14.779798+00:00"
+      },
+      {
+        "at": 1797579916.26353,
+        "correlation": "R2",
+        "kind": "request",
+        "method": "POST",
+        "path": "/default/models/openai/v1/responses",
+        "utc": "2026-12-18T07:45:16.263530+00:00"
+      },
+      {
+        "at": 1797579916.81972,
+        "correlation": "R2",
+        "kind": "http",
+        "retry_after": null,
+        "status": 200,
+        "utc": "2026-12-18T07:45:16.819720+00:00"
+      },
+      {
+        "at": 1797579920.753276,
+        "correlation": "R3",
+        "kind": "request",
+        "method": "POST",
+        "path": "/default/models/openai/v1/responses",
+        "utc": "2026-12-18T07:45:20.753276+00:00"
+      },
+      {
+        "at": 1797579921.1403308,
+        "correlation": "R3",
+        "kind": "http",
+        "retry_after": null,
+        "status": 200,
+        "utc": "2026-12-18T07:45:21.140331+00:00"
+      },
+      {
+        "at": 1797579930.0198019,
+        "correlation": "R4",
+        "kind": "request",
+        "method": "POST",
+        "path": "/default/models/openai/v1/responses",
+        "utc": "2026-12-18T07:45:30.019802+00:00"
+      },
+      {
+        "at": 1797579930.388798,
+        "correlation": "R4",
+        "kind": "http",
+        "retry_after": null,
+        "status": 200,
+        "utc": "2026-12-18T07:45:30.388798+00:00"
+      },
+      {
+        "at": 1797579994.3269796,
+        "correlation": "R5",
+        "kind": "request",
+        "method": "POST",
+        "path": "/default/models/openai/v1/responses",
+        "utc": "2026-12-18T07:46:34.326980+00:00"
+      },
+      {
+        "at": 1797579994.8649511,
+        "correlation": "R5",
+        "kind": "http",
+        "retry_after": null,
+        "status": 200,
+        "utc": "2026-12-18T07:46:34.864951+00:00"
+      },
+      {
+        "at": 1797580006.5911603,
+        "correlation": "R6",
+        "kind": "request",
+        "method": "POST",
+        "path": "/default/models/openai/v1/responses",
+        "utc": "2026-12-18T07:46:46.591160+00:00"
+      },
+      {
+        "at": 1797580006.9111183,
+        "correlation": "R6",
+        "kind": "http",
+        "retry_after": null,
+        "status": 200,
+        "utc": "2026-12-18T07:46:46.911118+00:00"
+      }
+    ],
+    "missing_receipt_policy": "No error code, usage or retry cause is reconstructed for unreceipted requests. Correlation IDs are pseudonyms; gateway request identifiers are omitted.",
+    "observed_http_receipts": 6,
+    "observed_request_starts": 6,
+    "private_export_sha256": "6c4f9c9249d0a4a7111b943219335b7f8fb1dc46d5e98a807634ac8e606b028c",
+    "raw_transport_journal_sha256": "1a66d360dbc11f83316360c5b30037e86a2253aeb0478740f12ce5b548fce18e"
+  },
+  "SDK1": {
+    "events": [
+      {
+        "at": 1797580370.5225213,
+        "correlation": "R1",
+        "kind": "request",
+        "method": "POST",
+        "path": "/default/models/openai/v1/responses",
+        "utc": "2026-12-18T07:52:50.522521+00:00"
+      },
+      {
+        "at": 1797580388.3121262,
+        "correlation": "R1",
+        "kind": "http",
+        "retry_after": null,
+        "status": 200,
+        "utc": "2026-12-18T07:53:08.312126+00:00"
+      },
+      {
+        "at": 1797580388.3140452,
+        "correlation": "R1",
+        "kind": "response",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 5897,
+          "input_tokens_details": {
+            "cache_write_tokens": 5894,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 5894
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 86,
+          "output_tokens_details": {
+            "reasoning_tokens": 11
+          },
+          "total_tokens": 5983
+        },
+        "utc": "2026-12-18T07:53:08.314045+00:00"
+      },
+      {
+        "at": 1797580388.4086852,
+        "correlation": "R2",
+        "kind": "request",
+        "method": "POST",
+        "path": "/default/models/openai/v1/responses",
+        "utc": "2026-12-18T07:53:08.408685+00:00"
+      },
+      {
+        "at": 1797580392.111302,
+        "correlation": "R2",
+        "kind": "http",
+        "retry_after": null,
+        "status": 200,
+        "utc": "2026-12-18T07:53:12.111302+00:00"
+      },
+      {
+        "at": 1797580392.112993,
+        "correlation": "R2",
+        "kind": "response",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 6374,
+          "input_tokens_details": {
+            "cache_write_tokens": 477,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 477
+            },
+            "cached_tokens": 5894
+          },
+          "output_tokens": 215,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 6589
+        },
+        "utc": "2026-12-18T07:53:12.112993+00:00"
+      },
+      {
+        "at": 1797580392.1818242,
+        "correlation": "R3",
+        "kind": "request",
+        "method": "POST",
+        "path": "/default/models/openai/v1/responses",
+        "utc": "2026-12-18T07:53:12.181824+00:00"
+      },
+      {
+        "at": 1797580472.1038291,
+        "correlation": "R3",
+        "kind": "http",
+        "retry_after": null,
+        "status": 200,
+        "utc": "2026-12-18T07:54:32.103829+00:00"
+      },
+      {
+        "at": 1797580472.1064117,
+        "correlation": "R3",
+        "kind": "response",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 16716,
+          "input_tokens_details": {
+            "cache_write_tokens": 10342,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 10342
+            },
+            "cached_tokens": 6371
+          },
+          "output_tokens": 6250,
+          "output_tokens_details": {
+            "reasoning_tokens": 428
+          },
+          "total_tokens": 22966
+        },
+        "utc": "2026-12-18T07:54:32.106412+00:00"
+      },
+      {
+        "at": 1797580472.1432629,
+        "correlation": "R4",
+        "kind": "request",
+        "method": "POST",
+        "path": "/default/models/openai/v1/responses",
+        "utc": "2026-12-18T07:54:32.143263+00:00"
+      },
+      {
+        "at": 1797580474.918625,
+        "correlation": "R4",
+        "kind": "http",
+        "retry_after": null,
+        "status": 200,
+        "utc": "2026-12-18T07:54:34.918625+00:00"
+      },
+      {
+        "at": 1797580474.9193513,
+        "correlation": "R4",
+        "kind": "response",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 22999,
+          "input_tokens_details": {
+            "cache_write_tokens": 6283,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 6283
+            },
+            "cached_tokens": 16713
+          },
+          "output_tokens": 30,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 23029
+        },
+        "utc": "2026-12-18T07:54:34.919351+00:00"
+      },
+      {
+        "at": 1797580474.9886334,
+        "correlation": "R5",
+        "kind": "request",
+        "method": "POST",
+        "path": "/default/models/openai/v1/responses",
+        "utc": "2026-12-18T07:54:34.988633+00:00"
+      },
+      {
+        "at": 1797580484.8764386,
+        "correlation": "R5",
+        "kind": "http",
+        "retry_after": null,
+        "status": 200,
+        "utc": "2026-12-18T07:54:44.876439+00:00"
+      },
+      {
+        "at": 1797580484.8773,
+        "correlation": "R5",
+        "kind": "response",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 23551,
+          "input_tokens_details": {
+            "cache_write_tokens": 552,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 552
+            },
+            "cached_tokens": 22996
+          },
+          "output_tokens": 462,
+          "output_tokens_details": {
+            "reasoning_tokens": 227
+          },
+          "total_tokens": 24013
+        },
+        "utc": "2026-12-18T07:54:44.877300+00:00"
+      },
+      {
+        "at": 1797580484.8989286,
+        "correlation": "R6",
+        "kind": "request",
+        "method": "POST",
+        "path": "/default/models/openai/v1/responses",
+        "utc": "2026-12-18T07:54:44.898929+00:00"
+      },
+      {
+        "at": 1797580486.7177687,
+        "correlation": "R6",
+        "kind": "http",
+        "retry_after": null,
+        "status": 200,
+        "utc": "2026-12-18T07:54:46.717769+00:00"
+      },
+      {
+        "at": 1797580486.7186787,
+        "correlation": "R6",
+        "kind": "response",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 24046,
+          "input_tokens_details": {
+            "cache_write_tokens": 495,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 495
+            },
+            "cached_tokens": 23548
+          },
+          "output_tokens": 42,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 24088
+        },
+        "utc": "2026-12-18T07:54:46.718679+00:00"
+      },
+      {
+        "at": 1797580486.7872646,
+        "correlation": "R7",
+        "kind": "request",
+        "method": "POST",
+        "path": "/default/models/openai/v1/responses",
+        "utc": "2026-12-18T07:54:46.787265+00:00"
+      },
+      {
+        "at": 1797580489.344739,
+        "correlation": "R7",
+        "kind": "http",
+        "retry_after": null,
+        "status": 200,
+        "utc": "2026-12-18T07:54:49.344739+00:00"
+      },
+      {
+        "at": 1797580489.3455312,
+        "correlation": "R7",
+        "kind": "response",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 24214,
+          "input_tokens_details": {
+            "cache_write_tokens": 168,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 168
+            },
+            "cached_tokens": 24043
+          },
+          "output_tokens": 86,
+          "output_tokens_details": {
+            "reasoning_tokens": 19
+          },
+          "total_tokens": 24300
+        },
+        "utc": "2026-12-18T07:54:49.345531+00:00"
+      }
+    ],
+    "missing_receipt_policy": "No error code, usage or retry cause is reconstructed for unreceipted requests. Correlation IDs are pseudonyms; gateway request identifiers are omitted.",
+    "observed_http_receipts": 7,
+    "observed_request_starts": 7,
+    "private_export_sha256": "9b55171d094876a59a15d0d160608c5597918ba7a3d51390e061c6b365a1bf38",
+    "raw_transport_journal_sha256": "27a30f6187c1edfa66ca6c1e1749d4c8d5cd0c41f79430e3963c9a9ab6040009"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "FH1": {
+    "output_sha256": {
+      "decisions.json": "a41bd2f96caf6a5fc01a5430cb0762e08dc7a20dfcbddf0eadc5628320836069",
+      "exceptions.json": "c8c0c7bf5423fd202893568f034f9d187d4f353650fa91effe4bf34be92544de",
+      "ledger.json": "2f7cae4a1bbb18bc548aae86a2db0bf6f2132c1fa8aa3534acaed2866b6773ae",
+      "summary.json": "fd17adbdcb090de416434594e72c46d1c738d64d5fed30cc8e53210575e4a193"
+    },
+    "retained_private_archive": "FH1-workspace.tar.gz",
+    "retained_private_evidence": "FH1-private.json",
+    "workspace_archive_sha256": "b5e082786c73b9f4eff2613f5d9acaf7253d0fef81900e69279dce6d2d46a9f1"
+  },
+  "SDK1": {
+    "output_sha256": {
+      "decisions.json": "b7749ab86e6dfe0d3ca8114fa5280a4e204575b654711d0393206633629757de",
+      "exceptions.json": "7906a54d9b3e2b076692b06aaa8feda24534171605674fce8ef93b573ec5af2a",
+      "ledger.json": "1ce003982ab7468b0fd5132c1079b93ad9a5e7fa46b25c27800b8015a6c7a85b",
+      "summary.json": "fd17adbdcb090de416434594e72c46d1c738d64d5fed30cc8e53210575e4a193"
+    },
+    "retained_private_archive": "SDK1-workspace.tar.gz",
+    "retained_private_evidence": "SDK1-private.json",
+    "workspace_archive_sha256": "b7a037fba6bb91c0681e46aa83379876203ebd9bf3f64e9b198cce94da7f9081"
+  }
+}
